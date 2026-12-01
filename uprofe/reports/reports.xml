@@ -5,7 +5,7 @@
         <field name="model">uprofe.financiacion</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">uprofe.uprofe_financiacion_template</field>
-        <field name="print_report_name">'Financiacion - %s' % (Object.name)</field>
+        <field name="print_report_name">'Financiacion - %s' % (object.name)</field>
         <field name="binding_model_id" ref="model_uprofe_financiacion" />
         <field name="binding_type">report</field>
     </record>
@@ -15,7 +15,7 @@
         <field name="model">uprofe.proyecto_investigacion</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">uprofe.uprofe_proyecto_investigacion_template</field>
-        <field name="print_report_name">'Proyecto de investigación - %s' % (Object.sTitulo)</field>
+        <field name="print_report_name">'Proyecto de investigación - %s' % (object.sTitulo)</field>
         <field name="binding_model_id" ref="model_uprofe_proyecto_investigacion" />
         <field name="binding_type">report</field>
     </record>
