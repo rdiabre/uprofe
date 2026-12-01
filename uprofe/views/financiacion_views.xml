@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="uprofe_financiacion_pivot_view" model="ir.ui.view">
         <field name="name">uprofe.financiacion.pivot</field>

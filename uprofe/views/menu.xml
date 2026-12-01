@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem name="Uprofe" id="main_uprofe_menu" groups="group_uprofe_manager"/>
 
