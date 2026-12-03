@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="uprofe_proyecto_investigacion_calendar_view" model="ir.ui.view">
         <field name="name">uprofe.proyecto_investigacion.calendar</field>
@@ -21,6 +22,9 @@
         <field name="model">uprofe.proyecto_investigacion</field>
         <field name="arch" type="xml">
             <form string="Proyectos de investigación">
+                <header>
+                    <button name="action_print_class" string="Imprimir clase (PDF)" type="object" class="btn-primary"/>
+                </header>
                 <sheet layout="auto">
                     <group>
                         <field name="name" />

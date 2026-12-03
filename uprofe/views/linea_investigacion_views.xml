@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="uprofe_linea_investigacion_kanban_view" model="ir.ui.view">
         <field name="name">uprofe.linea_investigacion.kanban</field>
