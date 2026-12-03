@@ -21,17 +21,11 @@
                         <group>
                             <field name="sIsbn"/>
                             <field name="tipo"/>
-<<<<<<< HEAD
-                            <!--<field name="prestamo_id"/>-->
-=======
-<<<<<<< Updated upstream
                             <field name="prestamo_id"/>
-=======
+                            <field name="prestamo_id"/>
                             <field name="ejemplares_totales"/>
                             <field name="ejemplares_disponibles"/>
                             <field name="total_prestamos"/>
->>>>>>> Stashed changes
->>>>>>> e36402e ([feature/carlos-libro] modelo y vistas actualizado)
                         </group>
                     </group>
                     <group string="Historial de Préstamos">
