@@ -6,17 +6,36 @@
         <field name="model">uprofe.libro</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_marcar_descatalogado" string="Descatalogar" type="object"/>
+                    <button name="action_reactivar_libro" string="Reactivar" type="object"/>
+                    <field name="estado" widget="statusbar"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
                             <field name="name"/>
                             <field name="sAutor"/>
+                            <field name="anio_publicacion"/>
                         </group>
                         <group>
                             <field name="sIsbn"/>
                             <field name="tipo"/>
+<<<<<<< HEAD
                             <!--<field name="prestamo_id"/>-->
+=======
+<<<<<<< Updated upstream
+                            <field name="prestamo_id"/>
+=======
+                            <field name="ejemplares_totales"/>
+                            <field name="ejemplares_disponibles"/>
+                            <field name="total_prestamos"/>
+>>>>>>> Stashed changes
+>>>>>>> e36402e ([feature/carlos-libro] modelo y vistas actualizado)
                         </group>
+                    </group>
+                    <group string="Historial de Préstamos">
+                        <field name="prestamo_id"/>
                     </group>
                 </sheet>
             </form>
@@ -32,8 +51,34 @@
                 <field name="sIsbn"/>
                 <field name="name"/>
                 <field name="sAutor"/>
+                <field name="anio_publicacion"/>
                 <field name="tipo"/>
+                <field name="ejemplares_totales"/>
+                <field name="ejemplares_disponibles"/>
+                <field name="total_prestamos"/>
+                <field name="estado"/>
             </list>
+        </field>
+    </record>
+
+    <!-- BÚSQUEDA AVANZADA -->
+    <record id="view_libro_search" model="ir.ui.view">
+        <field name="name">uprofe.libro.search</field>
+        <field name="model">uprofe.libro</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="sAutor"/>
+                <field name="sIsbn"/>
+                <filter string="Disponibles" name="disponibles" domain="[('estado', '=', 'disponible')]"/>
+                <filter string="Agotados" name="agotados" domain="[('estado', '=', 'agotado')]"/>
+                <filter string="Descatalogados" name="descatalogados" domain="[('estado', '=', 'descatalogado')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Tipo" name="group_tipo" context="{'group_by': 'tipo'}"/>
+                    <filter string="Estado" name="group_estado" context="{'group_by': 'estado'}"/>
+                    <filter string="Autor" name="group_autor" context="{'group_by': 'sAutor'}"/>
+                </group>
+            </search>
         </field>
     </record>
 
@@ -46,12 +91,14 @@
                 <field name="name"/>
                 <field name="sAutor"/>
                 <field name="tipo"/>
+                <field name="estado"/>
                 <templates>
                     <t t-name="kanban-box">
                         <div class="oe_kanban_global_click">
                             <strong><field name="name"/></strong>
                             <div>Autor: <field name="sAutor"/></div>
                             <div>Tipo: <field name="tipo"/></div>
+                            <div>Estado: <field name="estado"/></div>
                         </div>
                     </t>
                 </templates>
@@ -59,10 +106,22 @@
         </field>
     </record>
 
+    <!-- VISTA AVANZADA: GRAPH -->
+    <record id="view_libro_graph" model="ir.ui.view">
+        <field name="name">uprofe.libro.graph</field>
+        <field name="model">uprofe.libro</field>
+        <field name="arch" type="xml">
+            <graph string="Préstamos por Tipo de Libro">
+                <field name="tipo"/>
+                <field name="total_prestamos" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
     <!-- ACCIÓN -->
     <record id="action_uprofe_libro" model="ir.actions.act_window">
         <field name="name">Libros</field>
         <field name="res_model">uprofe.libro</field>
-        <field name="view_mode">list,kanban,form</field>
+        <field name="view_mode">list,kanban,graph,form</field>
     </record>
 </odoo>
