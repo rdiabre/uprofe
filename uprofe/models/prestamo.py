@@ -38,10 +38,13 @@ class Prestamo(models.Model):
 
     # Comprueba si el libro tiene un préstamo asignado
     @api.constrains('libro_id')
-    def _check_libro_unico(self):
+    def _check_disponibilidad_libro(self):
         for record in self:
-            if len(record.libro_id.prestamo_id) > 1:
-                raise ValidationError("Este libro ya tiene un préstamo registrado")
+            if record.libro_id.estado == 'descatalogado':
+                raise ValidationError("No se puede prestar un libro descatalogado.")
+            prestamos_activos = len(record.libro_id.prestamo_id.filtered(lambda p: not p.dFechaDevolucion))
+            if prestamos_activos > record.libro_id.ejemplares_totales:
+                raise ValidationError("No quedan ejemplares disponibles de este libro.")
 
     # 3. Comprueba la validez de la fecha de devolución
     @api.constrains('dFechaPrestamo', 'dFechaDevolucion')
