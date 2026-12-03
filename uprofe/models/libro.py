@@ -1,5 +1,6 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError, UserError
+import re
 from datetime import date
 
 class Libro(models.Model):
@@ -22,37 +23,25 @@ class Libro(models.Model):
     # Relación con préstamo. 
     prestamo_id = fields.One2many('uprofe.prestamo', 'libro_id', string='Historial de préstamos')
 
-    _sql_constraints = [
-        ('prestamo_unique', 'unique(prestamo_id)', 'Este préstamo ya tiene un libro asignado.')
-    ]
-
-    _sql_constraints = [
-        ('prestamo_unique', 'unique(prestamo_id)', 'Este préstamo ya tiene un libro asignado.')
-    ]
+    esta_descatalogado = fields.Boolean(string='Descatalogado', default=False)
 
     estado = fields.Selection([
         ('disponible', 'Disponible'),
         ('agotado', 'Sin ejemplares'),
         ('descatalogado', 'Descatalogado')
-    ], string='Estado', default='disponible')
-
-    # Relación con préstamo. 
-    prestamo_id = fields.One2many('uprofe.prestamo', 'libro_id', string='Historial de préstamos')
+    ], string='Estado', compute='_compute_estado', store=True)
 
     ejemplares_disponibles = fields.Integer(
         string='Ejemplares disponibles',
         compute='_compute_disponibilidad',
         store=True
     )
+    
     total_prestamos = fields.Integer(
         string='Veces prestado',
         compute='_compute_total_prestamos',
         store=True
     )
-
-    _sql_constraints = [
-        ('prestamo_unique', 'unique(prestamo_id)', 'Este préstamo ya tiene un libro asignado.')
-    ]
 
     _sql_constraints = [
         ('isbn_unique', 'UNIQUE(sIsbn)', 'Ya existe un libro registrado con este mismo ISBN.')
@@ -72,7 +61,7 @@ class Libro(models.Model):
     def _check_anio_publicacion(self):
         anio_actual = date.today().year
         for record in self:
-            if record.anio_publicacion and (record.anio_publicacion < 1400 or record.anio_publicacion > anio_actual):
+            if record.anio_publicacion and (record.anio_publicacion < 1450 or record.anio_publicacion > anio_actual):
                 raise ValidationError(f"El año de publicación debe estar entre 1450 y {anio_actual}.")
 
     # Impide guardar un libro con 0 o menos ejemplares totales.
@@ -90,8 +79,7 @@ class Libro(models.Model):
                 raise ValidationError("El título del libro debe tener al menos 2 caracteres.")
 
 
-    # Calcula los ejemplares libres restando los préstamos actuales
-    # y actualiza automáticamente el estado a 'agotado' o 'disponible' si no está descatalogado.
+    # Calcula ÚNICAMENTE los ejemplares disponibles
     @api.depends('ejemplares_totales', 'prestamo_id', 'prestamo_id.dFechaDevolucion')
     def _compute_disponibilidad(self):
         for record in self:
@@ -99,8 +87,17 @@ class Libro(models.Model):
             disponibles = record.ejemplares_totales - prestamos_activos
             record.ejemplares_disponibles = max(disponibles, 0)
 
-            if record.estado != 'descatalogado':
-                record.estado = 'agotado' if record.ejemplares_disponibles == 0 else 'disponible'
+    # Calcula ÚNICAMENTE el estado basándose en los ejemplares y si está descatalogado
+    @api.depends('ejemplares_disponibles', 'esta_descatalogado')
+    def _compute_estado(self):
+        for record in self:
+            if record.esta_descatalogado:
+                record.estado = 'descatalogado'
+            elif record.ejemplares_disponibles == 0:
+                record.estado = 'agotado'
+            else:
+                record.estado = 'disponible'
+
 
     # Contabiliza el histórico total de préstamos del libro.
     @api.depends('prestamo_id')
@@ -128,14 +125,14 @@ class Libro(models.Model):
                 vals['sAutor'] = vals['sAutor'].strip().title()
         return super().create(vals_list)
 
-    # Permite descatalogar un libro desde un botón,
-    # pero bloquea la operación si actualmente hay ejemplares prestados sin devolver.
+
+    def action_reactivar_libro(self):
+        for record in self:
+            record.esta_descatalogado = False
+
+
     def action_marcar_descatalogado(self):
         for record in self:
             if record.ejemplares_disponibles < record.ejemplares_totales:
                 raise UserError("No puedes descatalogar este libro mientras haya ejemplares prestados pendientes de devolución.")
-            record.estado = 'descatalogado'
-
-    def action_reactivar_libro(self):
-        for record in self:
-            record.estado = 'disponible' if record.ejemplares_disponibles > 0 else 'agotado'
+            record.esta_descatalogado = True
