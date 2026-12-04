@@ -221,3 +221,31 @@ class Persona(models.Model):
                 'email': record.email.strip().lower(),
                 'phone': record.phone.replace(' ', ''),
             })
+
+    # Correo de la UPO: iniciales del nombre y tres letras de cada apellido (como jimunsot@alu.upo.es).
+    # Los alumnos tienen @alu.upo.es, y los profesores y los investigadores @upo.es
+    def btn_correo_upo(self):
+        for record in self:
+            # Atributos sencillos
+            if not record.name or not record.sApellidos:
+                raise models.ValidationError("Hacen falta el nombre y los apellidos.")
+            # FK: solo tienen correo de la UPO los alumnos, los profesores y los investigadores (no los tutores externos)
+            if record.selRol in ('ninguno', 'tutor_externo'):
+                raise models.ValidationError(f"{record.name} {record.sApellidos} no es alumno, profesor ni investigador de la UPO.")
+            # Botón: si ya lo tiene, no se cambia
+            if record.email and record.email.endswith('upo.es'):
+                raise models.ValidationError(f"{record.name} {record.sApellidos} ya tiene el correo de la UPO.")
+            usuario = ''
+            for nombre in record.name.split():
+                usuario += nombre[0]
+            for apellido in record.sApellidos.split():
+                usuario += apellido[:3]
+            usuario = usuario.lower()
+            for letra, cambio in [('á', 'a'), ('é', 'e'), ('í', 'i'), ('ó', 'o'), ('ú', 'u'), ('ü', 'u'), ('ñ', 'n'), ("'", ''), ('-', '')]:
+                usuario = usuario.replace(letra, cambio)
+            if record.selRol == 'alumno':
+                correo = usuario + '@alu.upo.es'
+            else:
+                correo = usuario + '@upo.es'
+            # Si el correo ya lo tiene otra persona, salta la validación _check_correo
+            record.write({'email': correo})

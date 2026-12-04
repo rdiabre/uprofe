@@ -26,6 +26,7 @@
                     <button name="btn_quitar_profesor" string="Quitar de profesores" type="object" class="oe_highlight" invisible="selRol != 'profesor'"/>
                     <button name="btn_quitar_alumno" string="Quitar de alumnos" type="object" class="oe_highlight" invisible="selRol != 'alumno'"/>
                     <button name="btn_limpiar_datos" string="Limpiar datos" type="object"/>
+                    <button name="btn_correo_upo" string="Poner correo de la UPO" type="object" invisible="selRol in ('ninguno', 'tutor_externo')"/>
                 </header>
                 <sheet>
                     <group>
