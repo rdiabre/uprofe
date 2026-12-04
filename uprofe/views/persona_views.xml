@@ -68,6 +68,11 @@
                     <filter name="agrupar_rol" string="Rol" context="{'group_by': 'selRol'}"/>
                     <filter name="agrupar_direccion" string="Dirección" context="{'group_by': 'direccion_id'}"/>
                 </group>
+                <!-- Búsqueda avanzada no vista en clase: panel lateral (searchpanel). Se filtra pulsando
+                     en el rol a la izquierda de la lista y del kanban, y enable_counters muestra cuántos hay -->
+                <searchpanel>
+                    <field name="selRol" string="Rol" icon="fa-users" enable_counters="1"/>
+                </searchpanel>
             </search>
         </field>
     </record>
