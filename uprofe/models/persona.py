@@ -191,3 +191,15 @@ class Persona(models.Model):
                 raise models.ValidationError(f"{record.name} {record.sApellidos} imparte sesiones: quítaselas antes.")
             # (2, id): borra el profesor de la base de datos (en lugar de unlink)
             record.write({'profesor_ids': [(2, record.profesor_ids.id)]})
+
+    # Quitar a la persona de alumnos (la persona no se borra)
+    def btn_quitar_alumno(self):
+        for record in self:
+            # Botón
+            if record.selRol != 'alumno':
+                raise models.ValidationError(f"{record.name} {record.sApellidos} no es alumno.")
+            # FK: si está matriculado en sesiones, antes hay que desmatricularlo
+            if record.alumno_ids.sesion_ids:
+                raise models.ValidationError(f"{record.name} {record.sApellidos} está matriculado en sesiones: desmatricúlalo antes.")
+            # (2, id): borra el alumno de la base de datos
+            record.write({'alumno_ids': [(2, record.alumno_ids.id)]})
