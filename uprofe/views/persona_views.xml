@@ -56,6 +56,18 @@
                 <field name="name" string="Nombre"/>
                 <field name="sApellidos"/>
                 <field name="sDni"/>
+                <field name="email" string="Correo electrónico"/>
+                <filter name="filtro_profesores" string="Profesores" domain="[('selRol', '=', 'profesor')]"/>
+                <filter name="filtro_alumnos" string="Alumnos" domain="[('selRol', '=', 'alumno')]"/>
+                <filter name="filtro_investigadores" string="Investigadores" domain="[('selRol', '=', 'investigador')]"/>
+                <filter name="filtro_tutores" string="Tutores externos" domain="[('selRol', '=', 'tutor_externo')]"/>
+                <filter name="filtro_ninguno" string="Sin rol" domain="[('selRol', '=', 'ninguno')]"/>
+                <separator/>
+                <filter name="filtro_correo_upo" string="Con correo de la UPO" domain="[('email', 'ilike', 'upo.es')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="agrupar_rol" string="Rol" context="{'group_by': 'selRol'}"/>
+                    <filter name="agrupar_direccion" string="Dirección" context="{'group_by': 'direccion_id'}"/>
+                </group>
             </search>
         </field>
     </record>
@@ -91,6 +103,7 @@
         <field name="name">Personas</field>
         <field name="res_model">uprofe.persona</field>
         <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_persona_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Crea la primera persona</p>
         </field>
