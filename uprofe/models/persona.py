@@ -31,6 +31,20 @@ class Persona(models.Model):
     inventario_ids = fields.One2many('uprofe.inventario', 'responsable_id', string="Inventarios asociados")
 
     direccion_id = fields.Many2one('uprofe.direccion', string="Dirección", required=True)
+
+    # Lado inverso de la herencia por delegación de Profesor, Alumno, Investigador y Tutor externo.
+    # Una persona solo tiene uno de esos roles (lo comprueban Alumno e Investigador)
+    profesor_ids = fields.One2many('uprofe.profesor', 'persona_id', string="Profesor")
+    alumno_ids = fields.One2many('uprofe.alumno', 'persona_id', string="Alumno")
+    investigador_ids = fields.One2many('uprofe.investigador', 'persona_id', string="Investigador")
+    tutor_externo_ids = fields.One2many('uprofe.tutor_externo', 'persona_id', string="Tutor externo")
+    # Campo computado (store=True para poder usarlo en los filtros y en el panel de búsqueda)
+    selRol = fields.Selection([('ninguno', 'Sin rol'),
+                               ('profesor', 'Profesor'),
+                               ('alumno', 'Alumno'),
+                               ('investigador', 'Investigador'),
+                               ('tutor_externo', 'Tutor externo')],
+                              string="Rol", compute='_compute_rol', store=True)
     
     """Unicidad del DNI: crea un índice sobre la columna, así Postgre no lee la tabla entera para comprobarlo. (El correo y el
     teléfono no se pueden hacer así porque se guardan en la tabla de res.partner, no en la de persona)"""
@@ -132,3 +146,17 @@ class Persona(models.Model):
     def _onchange_telefono(self):
         if self.phone:
             self.phone = self.phone.replace(' ', '')
+
+    @api.depends('profesor_ids', 'alumno_ids', 'investigador_ids', 'tutor_externo_ids')
+    def _compute_rol(self):
+        for record in self:
+            if record.profesor_ids:
+                record.selRol = 'profesor'
+            elif record.alumno_ids:
+                record.selRol = 'alumno'
+            elif record.investigador_ids:
+                record.selRol = 'investigador'
+            elif record.tutor_externo_ids:
+                record.selRol = 'tutor_externo'
+            else:
+                record.selRol = 'ninguno'
