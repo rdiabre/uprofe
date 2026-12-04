@@ -23,6 +23,7 @@
             <form>
                 <header>
                     <button name="btn_hacer_profesor" string="Dar de alta como profesor" type="object" class="oe_highlight" invisible="selRol != 'ninguno'"/>
+                    <button name="btn_quitar_profesor" string="Quitar de profesores" type="object" class="oe_highlight" invisible="selRol != 'profesor'"/>
                 </header>
                 <sheet>
                     <group>

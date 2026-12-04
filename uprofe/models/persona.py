@@ -179,3 +179,15 @@ class Persona(models.Model):
                 raise models.ValidationError(f"{record.name} {record.sApellidos} ya tiene otro rol: una persona solo puede tener uno.")
         # (0, 0, {...}): crea el profesor desde la relación. Un solo write para todos los registros
         self.write({'profesor_ids': [(0, 0, {'bDoctor': False})]})
+
+    # Quitar a la persona de profesores (la persona no se borra)
+    def btn_quitar_profesor(self):
+        for record in self:
+            # Botón
+            if record.selRol != 'profesor':
+                raise models.ValidationError(f"{record.name} {record.sApellidos} no es profesor.")
+            # FK: si imparte sesiones, antes hay que quitárselas
+            if record.profesor_ids.sesion_ids:
+                raise models.ValidationError(f"{record.name} {record.sApellidos} imparte sesiones: quítaselas antes.")
+            # (2, id): borra el profesor de la base de datos (en lugar de unlink)
+            record.write({'profesor_ids': [(2, record.profesor_ids.id)]})
