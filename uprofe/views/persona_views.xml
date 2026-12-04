@@ -10,6 +10,7 @@
                 <field name="sApellidos"/>
                 <field name="email"/>
                 <field name="phone"/>
+                <field name="selRol" widget="badge"/>
             </list>
         </field>
     </record>
@@ -20,6 +21,13 @@
         <field name="model">uprofe.persona</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="btn_hacer_profesor" string="Dar de alta como profesor" type="object" class="oe_highlight" invisible="selRol != 'ninguno'"/>
+                    <button name="btn_quitar_profesor" string="Quitar de profesores" type="object" class="oe_highlight" invisible="selRol != 'profesor'"/>
+                    <button name="btn_quitar_alumno" string="Quitar de alumnos" type="object" class="oe_highlight" invisible="selRol != 'alumno'"/>
+                    <button name="btn_limpiar_datos" string="Limpiar datos" type="object"/>
+                    <button name="btn_correo_upo" string="Poner correo de la UPO" type="object" invisible="selRol in ('ninguno', 'tutor_externo')"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
@@ -31,6 +39,7 @@
                             <field name="email" string="Correo electrónico"/>
                             <field name="phone" string="Teléfono"/>
                             <field name="direccion_id"/>
+                            <field name="selRol"/>
                         </group>
                     </group>
                 </sheet>
@@ -47,6 +56,23 @@
                 <field name="name" string="Nombre"/>
                 <field name="sApellidos"/>
                 <field name="sDni"/>
+                <field name="email" string="Correo electrónico"/>
+                <filter name="filtro_profesores" string="Profesores" domain="[('selRol', '=', 'profesor')]"/>
+                <filter name="filtro_alumnos" string="Alumnos" domain="[('selRol', '=', 'alumno')]"/>
+                <filter name="filtro_investigadores" string="Investigadores" domain="[('selRol', '=', 'investigador')]"/>
+                <filter name="filtro_tutores" string="Tutores externos" domain="[('selRol', '=', 'tutor_externo')]"/>
+                <filter name="filtro_ninguno" string="Sin rol" domain="[('selRol', '=', 'ninguno')]"/>
+                <separator/>
+                <filter name="filtro_correo_upo" string="Con correo de la UPO" domain="[('email', 'ilike', 'upo.es')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="agrupar_rol" string="Rol" context="{'group_by': 'selRol'}"/>
+                    <filter name="agrupar_direccion" string="Dirección" context="{'group_by': 'direccion_id'}"/>
+                </group>
+                <!-- Búsqueda avanzada no vista en clase: panel lateral (searchpanel). Se filtra pulsando
+                     en el rol a la izquierda de la lista y del kanban, y enable_counters muestra cuántos hay -->
+                <searchpanel>
+                    <field name="selRol" string="Rol" icon="fa-users" enable_counters="1"/>
+                </searchpanel>
             </search>
         </field>
     </record>
@@ -82,6 +108,7 @@
         <field name="name">Personas</field>
         <field name="res_model">uprofe.persona</field>
         <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_persona_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Crea la primera persona</p>
         </field>
