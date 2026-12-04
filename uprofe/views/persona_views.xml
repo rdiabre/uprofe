@@ -21,6 +21,9 @@
         <field name="model">uprofe.persona</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="btn_hacer_profesor" string="Dar de alta como profesor" type="object" class="oe_highlight" invisible="selRol != 'ninguno'"/>
+                </header>
                 <sheet>
                     <group>
                         <group>

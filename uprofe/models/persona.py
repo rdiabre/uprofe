@@ -160,3 +160,22 @@ class Persona(models.Model):
                 record.selRol = 'tutor_externo'
             else:
                 record.selRol = 'ninguno'
+
+    """REGLAS DE NEGOCIO (botones de la cabecera del formulario). Como en los btn_submit del gym, pero antes
+    de escribir se valida: los atributos sencillos, las claves ajenas (FK) y el estado (si el botón se puede pulsar).
+    No se usa create() ni unlink(): todo se hace con write() y las tuplas del Tema 6"""
+
+    # Dar de alta a la persona como profesor
+    def btn_hacer_profesor(self):
+        for record in self:
+            # Atributos sencillos
+            if not record.sDni or not record.email:
+                raise models.ValidationError("Rellena el DNI y el correo antes de dar de alta al profesor.")
+            # FK
+            if not record.direccion_id:
+                raise models.ValidationError("La persona tiene que tener una dirección.")
+            # Botón: solo si todavía no tiene ningún rol (alumno, profesor, investigador o tutor externo)
+            if record.selRol != 'ninguno':
+                raise models.ValidationError(f"{record.name} {record.sApellidos} ya tiene otro rol: una persona solo puede tener uno.")
+        # (0, 0, {...}): crea el profesor desde la relación. Un solo write para todos los registros
+        self.write({'profesor_ids': [(0, 0, {'bDoctor': False})]})
