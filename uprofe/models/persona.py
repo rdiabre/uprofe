@@ -203,3 +203,21 @@ class Persona(models.Model):
                 raise models.ValidationError(f"{record.name} {record.sApellidos} está matriculado en sesiones: desmatricúlalo antes.")
             # (2, id): borra el alumno de la base de datos
             record.write({'alumno_ids': [(2, record.alumno_ids.id)]})
+
+    """Los onchange solo actúan en el formulario. Este botón deja igual de limpios los datos de las personas
+    que se han creado de otra forma (desde un CSV o desde Profesor y Alumno)"""
+    def btn_limpiar_datos(self):
+        for record in self:
+            # Atributos sencillos
+            if not record.name or not record.sApellidos or not record.sDni:
+                raise models.ValidationError("El nombre, los apellidos y el DNI no pueden estar vacíos.")
+            if not record.email or not record.phone:
+                raise models.ValidationError("El correo y el teléfono no pueden estar vacíos.")
+            # Cada persona tiene sus propios valores: un write por registro
+            record.write({
+                'sDni': nif.compact(record.sDni),
+                'name': record.name.strip().title(),
+                'sApellidos': record.sApellidos.strip().title(),
+                'email': record.email.strip().lower(),
+                'phone': record.phone.replace(' ', ''),
+            })
