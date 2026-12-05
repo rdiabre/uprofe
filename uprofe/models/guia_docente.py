@@ -160,3 +160,20 @@ class GuiaDocente(models.Model):
             if fields.Date.context_today(self) > date(fin_curso, 8, 31):
                 raise models.ValidationError(f"El curso {record.sCurso_academico} ya ha terminado: su guía no se puede cambiar.")
         self.write({'selEstado': 'borrador', 'dFecha_publicacion': False})
+
+    # Copiar la guía en el curso siguiente (la copia queda en borrador)
+    def btn_copiar_siguiente_curso(self):
+        for record in self:
+            # Botón: solo se copian las guías publicadas
+            if record.selEstado != 'publicada':
+                raise models.ValidationError("Solo se pueden copiar las guías publicadas.")
+            inicio = int(record.sCurso_academico[:4]) + 1
+            curso = f"{inicio}/{inicio + 1}"
+            # FK
+            existe = self.search([('asignatura_id', '=', record.asignatura_id.id), ('sCurso_academico', '=', curso)], limit=1)
+            if existe:
+                raise models.ValidationError(f"Ya existe la guía de {record.asignatura_id.name} del curso {curso}.")
+            # (0, 0, {...}): crea la guía desde la relación de la asignatura (en lugar de create)
+            record.asignatura_id.write({'guia_ids': [(0, 0, {'sCurso_academico': curso,
+                                                              'binFichero': record.binFichero,
+                                                              'sNombre_fichero': record.sNombre_fichero})]})
