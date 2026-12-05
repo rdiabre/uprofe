@@ -22,6 +22,7 @@
                     <button name="btn_restablecer_duracion" string="Duración estándar" type="object"/>
                     <button name="btn_recortar_sesiones" string="Recortar sesiones futuras" type="object"/>
                     <button name="btn_pasar_a_eb" string="Pasar sesiones a Enseñanzas Básicas" type="object" invisible="selTipo != 'otro'"/>
+                    <button name="btn_ver_sesiones" string="Ver sesiones" type="object" class="oe_highlight"/>
                 </header>
                 <sheet>
                     <group>

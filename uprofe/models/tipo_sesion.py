@@ -182,3 +182,16 @@ class TipoSesion(models.Model):
                 raise models.ValidationError(f"{record.name} no tiene sesiones.")
             # Todas las sesiones con el mismo valor: un solo write (opción 3 del Tema 6)
             record.sesion_ids.write({'tipo_sesion_id': eb.id})
+
+    # Abrir las sesiones de este tipo
+    def btn_ver_sesiones(self):
+        self.ensure_one()
+        if not self.sesion_ids:
+            raise models.ValidationError(f"No hay sesiones de {self.name}.")
+        return {
+            'name': self.name,
+            'type': 'ir.actions.act_window',
+            'res_model': 'uprofe.sesion',
+            'view_mode': 'list,calendar,form',
+            'domain': [('tipo_sesion_id', '=', self.id)],
+        }
