@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from datetime import date
 
 from odoo import models, fields, api
 
@@ -120,3 +121,12 @@ class GuiaDocente(models.Model):
                 raise models.ValidationError("Una guía publicada tiene que tener la fecha de publicación.")
             if record.dFecha_publicacion and record.dFecha_publicacion > fields.Date.context_today(self):
                 raise models.ValidationError("La fecha de publicación no puede ser posterior a hoy.")
+
+    # No se puede publicar una guía después de que acabe su curso (31 de agosto del segundo año)
+    @api.constrains('dFecha_publicacion', 'sCurso_academico')
+    def _check_publicacion_curso(self):
+        for record in self:
+            if record.dFecha_publicacion and record.sCurso_academico:
+                fin_curso = int(record.sCurso_academico[5:])
+                if record.dFecha_publicacion > date(fin_curso, 8, 31):
+                    raise models.ValidationError(f"El curso {record.sCurso_academico} ya ha terminado: su guía no se puede publicar.")
