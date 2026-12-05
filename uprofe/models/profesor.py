@@ -7,6 +7,7 @@ MAX_DESPACHO = 30
 # Despacho con el formato edificio.planta.número. Ej: 11.2.14
 REGEX_DESPACHO = r'^\d{1,2}\.\d{1,2}\.\d{1,3}$'
 MAX_POR_DESPACHO = 2      # como mucho dos profesores comparten despacho
+MAX_HORAS = 300           # horas de clase que puede impartir un profesor como máximo
 
 class Profesor(models.Model):
     _name = 'uprofe.profesor'
@@ -92,3 +93,17 @@ class Profesor(models.Model):
                 companeros = self.search([('id', '!=', record.id), ('sDespacho', '=', record.sDespacho.strip())])
                 if len(companeros) >= MAX_POR_DESPACHO:
                     raise models.ValidationError(f"El despacho {record.sDespacho} ya lo comparten {', '.join(companeros.mapped('name'))}.")
+
+    # Solo un doctor puede ser tutor interno
+    @api.constrains('bDoctor', 'bTutor_interno')
+    def _check_tutor_doctor(self):
+        for record in self:
+            if record.bTutor_interno and not record.bDoctor:
+                raise models.ValidationError("Solo un profesor doctor puede ser tutor interno.")
+
+    # Un máximo de horas de clase
+    @api.constrains('sesion_ids')
+    def _check_horas(self):
+        for record in self:
+            if record.fHoras_impartidas > MAX_HORAS:
+                raise models.ValidationError(f"Un profesor no puede impartir más de {MAX_HORAS} horas de clase.")
