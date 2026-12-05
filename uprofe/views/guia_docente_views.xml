@@ -9,6 +9,8 @@
                 <field name="sCurso_academico"/>
                 <field name="sNombre_fichero"/>
                 <field name="bEs_actual"/>
+                <field name="selEstado" widget="badge"/>
+                <field name="dFecha_publicacion" optional="show"/>
             </list>
         </field>
     </record>
@@ -19,12 +21,16 @@
         <field name="model">uprofe.guia_docente</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <field name="selEstado" widget="statusbar"/>
+                </header>
                 <sheet>
                     <group>
                         <group string="Guía docente">
                             <field name="asignatura_id"/>
                             <field name="sCurso_academico"/>
                             <field name="bEs_actual"/>
+                            <field name="dFecha_publicacion"/>
                         </group>
                         <group string="Fichero">
                             <!-- filename: al subir el fichero, Odoo guarda su nombre en sNombre_fichero (así se comprueba que es .pdf) -->

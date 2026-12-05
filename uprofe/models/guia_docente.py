@@ -37,6 +37,12 @@ class GuiaDocente(models.Model):
     # Si la guía es la del curso académico actual (no se guarda)
     bEs_actual = fields.Boolean(string="Curso actual", compute='_compute_es_actual')
 
+    # Una guía se prepara en borrador y después se publica (workflow como el de Users en el gym, EPD 5)
+    selEstado = fields.Selection([('borrador', 'Borrador'),
+                                  ('publicada', 'Publicada')],
+                                 string="Estado", default='borrador')
+    dFecha_publicacion = fields.Date(string="Fecha de publicación", readonly=True)
+
     # Solo puede haber una guía por asignatura y curso académico
     _sql_constraints = [
         ('asignatura_curso_unique', 'unique(asignatura_id, "sCurso_academico")',
