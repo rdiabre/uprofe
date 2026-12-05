@@ -22,6 +22,8 @@
         <field name="arch" type="xml">
             <form>
                 <header>
+                    <button name="btn_submit_to_publicada" string="Publicar" type="object" class="oe_highlight" invisible="selEstado != 'borrador'"/>
+                    <button name="btn_submit_to_borrador" string="Volver a borrador" type="object" invisible="selEstado != 'publicada'"/>
                     <field name="selEstado" widget="statusbar"/>
                 </header>
                 <sheet>

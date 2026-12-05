@@ -130,3 +130,33 @@ class GuiaDocente(models.Model):
                 fin_curso = int(record.sCurso_academico[5:])
                 if record.dFecha_publicacion > date(fin_curso, 8, 31):
                     raise models.ValidationError(f"El curso {record.sCurso_academico} ya ha terminado: su guía no se puede publicar.")
+
+    """REGLAS DE NEGOCIO (botones de la cabecera). Como en los btn_submit del gym, pero antes de escribir
+    se valida: los atributos sencillos, las claves ajenas (FK) y el estado (si el botón se puede pulsar).
+    No se usa create() ni unlink(): todo se hace con write() y las tuplas del Tema 6"""
+
+    # Publicar la guía
+    def btn_submit_to_publicada(self):
+        for record in self:
+            # Botón
+            if record.selEstado == 'publicada':
+                raise models.ValidationError(f"La guía {record.name} ya está publicada.")
+            # Atributo sencillo
+            if not record.sNombre_fichero or not record.sNombre_fichero.lower().endswith('.pdf'):
+                raise models.ValidationError(f"La guía {record.name} tiene que tener un fichero PDF.")
+            # FK: la asignatura tiene que tener las sesiones programadas
+            if not record.asignatura_id.sesion_ids:
+                raise models.ValidationError(f"{record.asignatura_id.name} todavía no tiene sesiones programadas.")
+        self.write({'selEstado': 'publicada', 'dFecha_publicacion': fields.Date.context_today(self)})
+
+    # Volver a borrador para poder cambiarla
+    def btn_submit_to_borrador(self):
+        for record in self:
+            # Botón
+            if record.selEstado == 'borrador':
+                raise models.ValidationError(f"La guía {record.name} ya está en borrador.")
+            # Atributo sencillo: la guía de un curso que ya ha terminado no se cambia
+            fin_curso = int(record.sCurso_academico[5:])
+            if fields.Date.context_today(self) > date(fin_curso, 8, 31):
+                raise models.ValidationError(f"El curso {record.sCurso_academico} ya ha terminado: su guía no se puede cambiar.")
+        self.write({'selEstado': 'borrador', 'dFecha_publicacion': False})
