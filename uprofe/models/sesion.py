@@ -167,3 +167,17 @@ class Sesion(models.Model):
                 raise models.ValidationError(f"No hay alumnos nuevos de {record.asignatura_id.name} que matricular.")
             # (6, 0, ids): la relación pasa a ser esta lista (los que ya estaban y los nuevos)
             record.write({'alumno_ids': [(6, 0, (record.alumno_ids | nuevos).ids)]})
+
+    # Poner los mismos profesores que en la sesión anterior de la asignatura
+    def btn_mismos_profesores(self):
+        for record in self:
+            anterior = self.search([('asignatura_id', '=', record.asignatura_id.id),
+                                    ('dtInicio', '<', record.dtInicio)], order='dtInicio desc', limit=1)
+            # FK
+            if not anterior:
+                raise models.ValidationError(f"No hay ninguna sesión de {record.asignatura_id.name} antes de esta.")
+            # Botón
+            if anterior.profesor_ids == record.profesor_ids:
+                raise models.ValidationError("La sesión ya tiene los mismos profesores que la anterior.")
+            # Si algún profesor tiene otra sesión a esa hora, salta la validación _check_solapamiento
+            record.write({'profesor_ids': [(6, 0, anterior.profesor_ids.ids)]})

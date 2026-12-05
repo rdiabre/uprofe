@@ -27,6 +27,7 @@
                 <header>
                     <button name="btn_desmatricular_alumnos" string="Desmatricular alumnos" type="object"/>
                     <button name="btn_matricular_alumnos" string="Matricular alumnos de la asignatura" type="object" class="oe_highlight"/>
+                    <button name="btn_mismos_profesores" string="Profesores de la sesión anterior" type="object"/>
                 </header>
                 <sheet>
                     <group>
