@@ -6,6 +6,7 @@ from odoo import models, fields, api
 MAX_DESPACHO = 30
 # Despacho con el formato edificio.planta.número. Ej: 11.2.14
 REGEX_DESPACHO = r'^\d{1,2}\.\d{1,2}\.\d{1,3}$'
+MAX_POR_DESPACHO = 2      # como mucho dos profesores comparten despacho
 
 class Profesor(models.Model):
     _name = 'uprofe.profesor'
@@ -82,3 +83,12 @@ class Profesor(models.Model):
         for record in self:
             if record.sDespacho and not re.match(REGEX_DESPACHO, record.sDespacho.strip()):
                 raise models.ValidationError("El despacho debe tener el formato edificio.planta.número (por ejemplo: 11.2.14).")
+
+    # Como mucho dos profesores en el mismo despacho
+    @api.constrains('sDespacho')
+    def _check_ocupacion_despacho(self):
+        for record in self:
+            if record.sDespacho:
+                companeros = self.search([('id', '!=', record.id), ('sDespacho', '=', record.sDespacho.strip())])
+                if len(companeros) >= MAX_POR_DESPACHO:
+                    raise models.ValidationError(f"El despacho {record.sDespacho} ya lo comparten {', '.join(companeros.mapped('name'))}.")
