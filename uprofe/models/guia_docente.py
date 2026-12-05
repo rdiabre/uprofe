@@ -111,3 +111,12 @@ class GuiaDocente(models.Model):
     def _onchange_curso_academico(self):
         if self.sCurso_academico:
             self.sCurso_academico = self.sCurso_academico.replace(' ', '').replace('-', '/')
+
+    # Una guía publicada tiene que tener la fecha de publicación, y esa fecha no puede ser futura
+    @api.constrains('dFecha_publicacion', 'selEstado')
+    def _check_fecha_publicacion(self):
+        for record in self:
+            if record.selEstado == 'publicada' and not record.dFecha_publicacion:
+                raise models.ValidationError("Una guía publicada tiene que tener la fecha de publicación.")
+            if record.dFecha_publicacion and record.dFecha_publicacion > fields.Date.context_today(self):
+                raise models.ValidationError("La fecha de publicación no puede ser posterior a hoy.")
