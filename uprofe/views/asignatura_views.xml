@@ -13,6 +13,7 @@
                 <field name="iNum_sesiones"/>
                 <field name="fHoras_programadas" widget="float_time"/>
                 <field name="guia_actual_id"/>
+                <field name="iNum_alumnos" optional="show"/>
             </list>
         </field>
     </record>
@@ -35,6 +36,7 @@
                             <field name="fCreditos"/>
                             <field name="fHoras_trabajo"/>
                             <field name="iLimite_faltas"/>
+                            <field name="iNum_alumnos"/>
                         </group>
                     </group>
                     <notebook>

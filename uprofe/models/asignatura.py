@@ -40,6 +40,8 @@ class Asignatura(models.Model):
     # Número de sesiones y horas programadas
     iNum_sesiones = fields.Integer(string="Número de sesiones", compute='_compute_sesiones')
     fHoras_programadas = fields.Float(string="Horas programadas", compute='_compute_sesiones')
+    # Alumnos matriculados en alguna sesión de la asignatura
+    iNum_alumnos = fields.Integer(string="Alumnos matriculados", compute='_compute_alumnos')
 
     # Unicidad de la clave con índice en la base de datos
     _sql_constraints = [
@@ -130,3 +132,9 @@ class Asignatura(models.Model):
         if self.name:
             nombre = self.name.strip()
             self.name = nombre[:1].upper() + nombre[1:]
+
+    # Busca en otro modelo con self.env[...] (Tema 6): los alumnos que van a alguna sesión de la asignatura
+    def _compute_alumnos(self):
+        for record in self:
+            alumnos = self.env['uprofe.alumno'].search([('sesion_ids.asignatura_id', '=', record.id)])
+            record.iNum_alumnos = len(alumnos)
