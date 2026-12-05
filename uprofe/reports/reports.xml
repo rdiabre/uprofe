@@ -19,4 +19,14 @@
         <field name="binding_model_id" ref="model_uprofe_proyecto_investigacion" />
         <field name="binding_type">report</field>
     </record>
+
+    <record id="action_uprofe_defensa_tf_report" model="ir.actions.report">
+        <field name="name">Informe</field>
+        <field name="model">uprofe.defensa_tf</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uprofe.uprofe_defensa_tf_template</field>
+        <field name="print_report_name">'Defensa TFG - %s' % (object.sNum_defensa)</field>
+        <field name="binding_model_id" ref="model_uprofe_defensa_tf" />
+        <field name="binding_type">report</field>
+    </record>
 </odoo>
