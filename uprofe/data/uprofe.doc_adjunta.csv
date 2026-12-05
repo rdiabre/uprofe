@@ -1,0 +1,4 @@
+id,name,sNombreFichero,sTipoDocumento,dFechaSubida,solicitud_id:id
+doc_001,DOC-001,solicitud_firmada.pdf,Solicitud firmada,2025-02-10,sol_2025_001
+doc_002,DOC-002,expediente_academico.pdf,Expediente académico,2025-02-10,sol_2025_001
+doc_003,DOC-003,certificado_idioma.pdf,Certificado de idioma,2025-02-12,sol_2025_002
