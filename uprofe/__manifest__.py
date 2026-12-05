@@ -53,6 +53,8 @@ Descripción del módulo
         'reports/reports.xml',
         'reports/financiacion_report.xml',
         'reports/proyecto_investigacion_report.xml',
+        'reports/defensa_tf_report.xml',
+        'reports/tribunal_tf_report.xml',
         #Vistas
         'views/titulacion_views.xml',
         'views/estado_convenio_views.xml',
