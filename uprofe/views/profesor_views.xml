@@ -83,6 +83,19 @@
                 <field name="sDespacho"/>
                 <filter name="filtro_doctor" string="Doctores" domain="[('bDoctor', '=', True)]"/>
                 <filter name="filtro_tutor_interno" string="Tutores internos" domain="[('bTutor_interno', '=', True)]"/>
+                <field name="departamento_id"/>
+                <separator/>
+                <filter name="filtro_sin_despacho" string="Sin despacho" domain="[('sDespacho', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="agrupar_departamento" string="Departamento" context="{'group_by': 'departamento_id'}"/>
+                    <filter name="agrupar_doctor" string="Doctor" context="{'group_by': 'selDoctor'}"/>
+                </group>
+                <!-- Búsqueda avanzada no vista en clase: panel lateral (searchpanel) con los departamentos
+                     y si es doctor (select="multi" deja marcar varios a la vez) -->
+                <searchpanel>
+                    <field name="departamento_id" icon="fa-building" enable_counters="1"/>
+                    <field name="selDoctor" select="multi" icon="fa-graduation-cap" enable_counters="1"/>
+                </searchpanel>
             </search>
         </field>
     </record>
@@ -106,6 +119,7 @@
         <field name="name">Profesores</field>
         <field name="res_model">uprofe.profesor</field>
         <field name="view_mode">list,form,pivot</field>
+        <field name="search_view_id" ref="view_profesor_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Crea el primer profesor</p>
         </field>
