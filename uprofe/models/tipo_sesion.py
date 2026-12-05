@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import re
+from datetime import timedelta
 
 from odoo import models, fields, api
 
@@ -153,3 +154,15 @@ class TipoSesion(models.Model):
                 raise models.ValidationError(f"Hay {len(largas)} sesiones futuras de más de {DURACION_ESTANDAR} horas: recórtalas antes.")
         # Todos con el mismo valor: un solo write (opción 3 del Tema 6)
         self.write({'fDuracion_max': DURACION_ESTANDAR})
+
+    # Recortar las sesiones futuras que duran más que la duración máxima
+    def btn_recortar_sesiones(self):
+        hoy = fields.Datetime.now()
+        for record in self:
+            largas = record.sesion_ids.filtered(lambda s: s.dtInicio > hoy and s.fDuracion > record.fDuracion_max)
+            # FK
+            if not largas:
+                raise models.ValidationError(f"No hay sesiones futuras de más de {record.fDuracion_max} horas.")
+            # Cada sesión acaba a una hora distinta: un write por sesión (timedelta, Tema 6)
+            for sesion in largas:
+                sesion.write({'dtFin': sesion.dtInicio + timedelta(hours=record.fDuracion_max)})

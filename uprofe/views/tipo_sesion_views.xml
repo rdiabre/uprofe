@@ -20,6 +20,7 @@
                 <header>
                     <button name="btn_ajustar_duracion" string="Ajustar a la sesión más larga" type="object" class="oe_highlight"/>
                     <button name="btn_restablecer_duracion" string="Duración estándar" type="object"/>
+                    <button name="btn_recortar_sesiones" string="Recortar sesiones futuras" type="object"/>
                 </header>
                 <sheet>
                     <group>
