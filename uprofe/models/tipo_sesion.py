@@ -87,6 +87,20 @@ class TipoSesion(models.Model):
             record.iNum_sesiones = len(record.sesion_ids) # Cuántas sesiones hay
             record.fHoras = sum(record.sesion_ids.mapped('fDuracion'))
 
+    # Campos calculados que no se guardan
+    iNum_profesores = fields.Integer(string="Nº de profesores", compute='_compute_profesores')
+    fDuracion_media = fields.Float(string="Duración media (horas)", compute='_compute_profesores')
+
+    @api.depends('sesion_ids.profesor_ids', 'sesion_ids.fDuracion')
+    def _compute_profesores(self):
+        for record in self:
+            # mapped() junta los profesores de todas las sesiones sin repetirlos
+            record.iNum_profesores = len(record.sesion_ids.mapped('profesor_ids'))
+            if record.sesion_ids:
+                record.fDuracion_media = sum(record.sesion_ids.mapped('fDuracion')) / len(record.sesion_ids)
+            else:
+                record.fDuracion_media = 0
+
     # El nombre solo puede tener letras y espacios
     @api.constrains('name')
     def _check_solo_letras(self):

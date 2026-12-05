@@ -25,6 +25,12 @@
                                invisible="selTipo != 'otro'" required="selTipo == 'otro'"/>
                         <field name="fDuracion_max" widget="float_time"/>
                     </group>
+                    <group string="Estadísticas">
+                        <field name="iNum_sesiones"/>
+                        <field name="fHoras" widget="float_time"/>
+                        <field name="fDuracion_media" widget="float_time"/>
+                        <field name="iNum_profesores"/>
+                    </group>
                 </sheet>
             </form>
         </field>
