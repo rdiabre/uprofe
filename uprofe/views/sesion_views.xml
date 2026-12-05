@@ -75,11 +75,19 @@
                 <filter name="filtro_cortas" string="1 hora o menos" domain="[('fDuracion', '&lt;=', 1)]"/> <!-- lt porque no se puede usar '<'-->
                 <separator/>
                 <filter name="filtro_fecha" string="Fecha" date="dtInicio"/>
+                <filter name="filtro_proximas" string="Próximas" domain="[('dtInicio', '>=', time.strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter name="filtro_sin_aula" string="Sin aula" domain="[('aula_id', '=', False)]"/>
                 <group expand="0" string="Agrupar por">
                     <filter name="agrupar_asignatura" string="Asignatura" context="{'group_by': 'asignatura_id'}"/>
                     <filter name="agrupar_tipo" string="Tipo de sesión" context="{'group_by': 'tipo_sesion_id'}"/>
                     <filter name="agrupar_semana" string="Semana" context="{'group_by': 'dtInicio:week'}"/>
                 </group>
+                <!-- Búsqueda avanzada no vista en clase: panel lateral (searchpanel) con las asignaturas
+                     y los tipos de sesión (select="multi" deja marcar varios tipos a la vez) -->
+                <searchpanel>
+                    <field name="asignatura_id" icon="fa-book" enable_counters="1"/>
+                    <field name="tipo_sesion_id" select="multi" icon="fa-tags" enable_counters="1"/>
+                </searchpanel>
             </search>
         </field>
     </record>
@@ -103,6 +111,7 @@
         <field name="name">Sesiones</field>
         <field name="res_model">uprofe.sesion</field>
         <field name="view_mode">calendar,list,form</field>
+        <field name="search_view_id" ref="view_sesion_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Programa la primera sesión</p>
         </field>
