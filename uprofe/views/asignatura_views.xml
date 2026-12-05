@@ -29,6 +29,7 @@
                     <button name="btn_copiar_guia" string="Copiar guía al curso actual" type="object" class="oe_highlight"/>
                     <button name="btn_borrar_guias_antiguas" string="Borrar guías antiguas" type="object"/>
                     <button name="btn_calcular_limite_faltas" string="Calcular límite de faltas" type="object" class="oe_highlight"/>
+                    <button name="btn_asignar_aula" string="Poner aula a las sesiones" type="object"/>
                 </header>
                 <sheet>
                     <group>
@@ -59,6 +60,7 @@
                                     <field name="tipo_sesion_id"/>
                                     <field name="profesor_ids" widget="many2many_tags"/>
                                     <field name="fDuracion" widget="float_time"/>
+                                    <field name="aula_id"/>
                                 </list>
                             </field>
                         </page>

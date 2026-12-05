@@ -202,3 +202,18 @@ class Asignatura(models.Model):
                 raise models.ValidationError(f"El límite de faltas ya es {limite}.")
             # Cada asignatura tiene su valor: un write por registro
             record.write({'iLimite_faltas': limite})
+
+    # Poner a las sesiones sin aula el aula de la primera sesión que sí la tiene
+    def btn_asignar_aula(self):
+        for record in self:
+            con_aula = record.sesion_ids.filtered(lambda s: s.aula_id)
+            sin_aula = record.sesion_ids - con_aula
+            # FK
+            if not sin_aula:
+                raise models.ValidationError("Todas las sesiones ya tienen aula.")
+            if not con_aula:
+                raise models.ValidationError("Ninguna sesión tiene aula: pon el aula a mano en alguna.")
+            # sorted() del Tema 6: la primera sesión por fecha
+            aula = con_aula.sorted(key=lambda s: s.dtInicio)[0].aula_id
+            # Todas las sesiones sin aula con el mismo valor: un solo write (opción 3 del Tema 6)
+            sin_aula.write({'aula_id': aula.id})
