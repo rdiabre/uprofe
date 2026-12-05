@@ -95,10 +95,15 @@
                 <filter name="filtro_anual" string="Anuales" domain="[('selCuatrimestre', '=', 'anual')]"/>
                 <separator/>
                 <filter name="filtro_creditos" string="Más de 6 créditos" domain="[('fCreditos', '>', 6)]"/>
+                <filter name="filtro_sin_faltas" string="Sin límite de faltas" domain="[('iLimite_faltas', '=', 0)]"/>
                 <group expand="0" string="Agrupar por">
                     <filter name="agrupar_curso" string="Curso" context="{'group_by': 'iCurso'}"/>
                     <filter name="agrupar_cuatrimestre" string="Cuatrimestre" context="{'group_by': 'selCuatrimestre'}"/>
                 </group>
+                <!-- Búsqueda avanzada no vista en clase: panel lateral (searchpanel) por cuatrimestre -->
+                <searchpanel>
+                    <field name="selCuatrimestre" string="Cuatrimestre" icon="fa-calendar" enable_counters="1"/>
+                </searchpanel>
             </search>
         </field>
     </record>
@@ -123,6 +128,7 @@
         <field name="name">Asignaturas</field>
         <field name="res_model">uprofe.asignatura</field>
         <field name="view_mode">list,form,graph</field>
+        <field name="search_view_id" ref="view_asignatura_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Crea la primera asignatura</p>
         </field>
