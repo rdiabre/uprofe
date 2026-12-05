@@ -197,3 +197,24 @@ class Sesion(models.Model):
                 raise models.ValidationError(f"La semana siguiente ya está la sesión {ocupada.name} a esa hora.")
             # Cada sesión tiene sus fechas: un write por registro (timedelta, Tema 6)
             record.write({'dtInicio': inicio, 'dtFin': record.dtFin + timedelta(days=7)})
+
+    # Repetir la sesión la semana siguiente: crea otra igual 7 días después
+    def btn_repetir_semana(self):
+        for record in self:
+            inicio = record.dtInicio + timedelta(days=7)
+            # FK: la asignatura no puede tener ya otra sesión a esa hora
+            ocupada = self.search([('asignatura_id', '=', record.asignatura_id.id), ('dtInicio', '=', inicio)], limit=1)
+            if ocupada:
+                raise models.ValidationError(f"La semana siguiente ya está la sesión {ocupada.name} a esa hora.")
+            # Atributo sencillo: el siguiente número de sesión de la asignatura (como en _onchange_asignatura)
+            ultima = self.search([('asignatura_id', '=', record.asignatura_id.id)], order='iN_sesion desc', limit=1)
+            # (0, 0, {...}): crea la sesión desde la relación de la asignatura (en lugar de create)
+            record.asignatura_id.write({'sesion_ids': [(0, 0, {
+                'iN_sesion': ultima.iN_sesion + 1,
+                'tipo_sesion_id': record.tipo_sesion_id.id,
+                'profesor_ids': [(6, 0, record.profesor_ids.ids)],
+                'aula_id': record.aula_id.id,
+                'alumno_ids': [(6, 0, record.alumno_ids.ids)],
+                'dtInicio': inicio,
+                'dtFin': record.dtFin + timedelta(days=7),
+            })]})
