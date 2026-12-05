@@ -24,6 +24,9 @@
         <field name="model">uprofe.sesion</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="btn_desmatricular_alumnos" string="Desmatricular alumnos" type="object"/>
+                </header>
                 <sheet>
                     <group>
                         <group string="Sesión">

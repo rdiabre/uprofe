@@ -135,3 +135,20 @@ class Sesion(models.Model):
     def _compute_num_alumnos(self):
         for record in self:
             record.iNum_alumnos = len(record.alumno_ids)
+
+    """REGLAS DE NEGOCIO (botones de la cabecera). Como en los btn_submit del gym, pero antes de escribir
+    se valida: los atributos sencillos, las claves ajenas (FK) y el estado (si el botón se puede pulsar).
+    No se usa create() ni unlink(): todo se hace con write() y las tuplas del Tema 6"""
+
+    # Desmatricular a todos los alumnos (como btn_desapuntarSocios del gym en la EPD 6)
+    def btn_desmatricular_alumnos(self):
+        hoy = fields.Datetime.now()
+        for record in self:
+            # Botón: una sesión que ya se ha dado no se cambia
+            if record.dtInicio < hoy:
+                raise models.ValidationError(f"La sesión {record.name} ya se ha dado.")
+            # FK
+            if not record.alumno_ids:
+                raise models.ValidationError(f"La sesión {record.name} no tiene alumnos.")
+        # (5,): quita todos los alumnos de la relación. Un solo write para todas las sesiones
+        self.write({'alumno_ids': [(5,)]})
