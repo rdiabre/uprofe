@@ -13,6 +13,7 @@
                 <field name="tipo_sesion_ids" widget="many2many_tags"/>
                 <field name="bDoctor"/>
                 <field name="bTutor_interno"/>
+                <field name="departamento_id" optional="show"/>
             </list>
         </field>
     </record>
@@ -42,6 +43,8 @@
                             <field name="sDespacho"/>
                             <field name="bDoctor"/>
                             <field name="bTutor_interno"/>
+                            <field name="departamento_id"/>
+                            <field name="fHoras_impartidas" widget="float_time"/>
                         </group>
                     </group>
                 </sheet>
