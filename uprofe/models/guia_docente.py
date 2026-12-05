@@ -177,3 +177,17 @@ class GuiaDocente(models.Model):
             record.asignatura_id.write({'guia_ids': [(0, 0, {'sCurso_academico': curso,
                                                               'binFichero': record.binFichero,
                                                               'sNombre_fichero': record.sNombre_fichero})]})
+
+    # Poner al fichero el nombre estándar: GD_código_curso.pdf (por ejemplo GD_702023_2026-2027.pdf)
+    def btn_nombre_estandar(self):
+        for record in self:
+            # Botón: una guía publicada no se cambia
+            if record.selEstado == 'publicada':
+                raise models.ValidationError("La guía está publicada: pásala a borrador para cambiarla.")
+            # Atributo sencillo
+            if not record.binFichero:
+                raise models.ValidationError("La guía no tiene fichero.")
+            nombre = f"GD_{record.asignatura_id.sCod_asig}_{record.sCurso_academico.replace('/', '-')}.pdf"
+            if record.sNombre_fichero == nombre:
+                raise models.ValidationError("El fichero ya tiene el nombre estándar.")
+            record.write({'sNombre_fichero': nombre})
