@@ -27,6 +27,7 @@
                 <header>
                     <button name="btn_borrar_sesiones_futuras" string="Borrar sesiones futuras" type="object"/>
                     <button name="btn_copiar_guia" string="Copiar guía al curso actual" type="object" class="oe_highlight"/>
+                    <button name="btn_borrar_guias_antiguas" string="Borrar guías antiguas" type="object"/>
                 </header>
                 <sheet>
                     <group>

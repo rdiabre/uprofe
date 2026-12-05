@@ -8,6 +8,7 @@ MAX_CURSO = 6             # un grado tiene 4 cursos, a veces hasta 6
 MAX_CREDITOS = 30         # el TFG puede tener más de 6
 HORAS_POR_CREDITO = 25    # 1 crédito ECTS equivale a 25-30 horas de trabajo del alumno
 REGEX_CODIGO = r'^[A-Z0-9]+$'  # letras mayúsculas y números, sin espacios. Ej: 702023
+CURSOS_GUIA = 5           # se guardan las guías de los últimos 5 cursos
 
 
 class Asignatura(models.Model):
@@ -172,5 +173,18 @@ class Asignatura(models.Model):
             if not record.guia_actual_id.binFichero:
                 raise models.ValidationError("La guía docente que se quiere copiar no tiene fichero.")
             # (0, 0, {...}): crea la guía nueva desde la relación (en lugar de create)
-            record.write({'guia_ids': [(0, 0, {'sCurso_academico': curso,'binFichero': record.guia_actual_id.binFichero,
+            record.write({'guia_ids': [(0, 0, {'sCurso_academico': curso,
+                                                'binFichero': record.guia_actual_id.binFichero,
                                                 'sNombre_fichero': record.guia_actual_id.sNombre_fichero})]})
+
+    # Borrar las guías de hace más de 5 cursos (nunca la vigente)
+    def btn_borrar_guias_antiguas(self):
+        inicio_actual = int(self.env['uprofe.guia_docente']._curso_actual()[:4])
+        for record in self:
+            antiguas = record.guia_ids.filtered(lambda g: int(g.sCurso_academico[:4]) <= inicio_actual - CURSOS_GUIA
+                                                and g != record.guia_actual_id)
+            # FK
+            if not antiguas:
+                raise models.ValidationError(f"{record.name} no tiene guías de hace más de {CURSOS_GUIA} cursos.")
+            # (2, id): borra cada guía
+            record.write({'guia_ids': [(2, guia.id) for guia in antiguas]})
