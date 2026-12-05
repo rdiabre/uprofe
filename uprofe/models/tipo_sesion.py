@@ -6,6 +6,8 @@ from odoo import models, fields, api
 MAX_NOMBRE = 50
 # Solo letras (con tildes, ñ y ü) y espacios. Ej: "Seminario", "Tutoría colectiva"
 REGEX_NOMBRE = r"^[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+$"
+# Nombres de los tipos predefinidos del desplegable
+NOMBRES = {'eb': 'Enseñanzas Básicas', 'epd': 'Enseñanzas Prácticas y de Desarrollo'}
 
 class TipoSesion(models.Model):
     _name = 'uprofe.tipo_sesion'
@@ -84,3 +86,12 @@ class TipoSesion(models.Model):
         for record in self:
             if record.name and not re.match(REGEX_NOMBRE, record.name.strip()):
                 raise models.ValidationError("El tipo de sesión solo puede tener letras y espacios.")
+
+    # Si se elige "Otro", no se puede escribir el nombre de un tipo predefinido
+    @api.constrains('selTipo', 'name')
+    def _check_otro(self):
+        for record in self:
+            if record.selTipo == 'otro' and record.name:
+                for nombre in NOMBRES.values():
+                    if record.name.strip().lower() == nombre.lower():
+                        raise models.ValidationError(f'"{nombre}" ya está en el desplegable: elígelo ahí en lugar de "Otro".')
