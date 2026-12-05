@@ -166,3 +166,19 @@ class TipoSesion(models.Model):
             # Cada sesión acaba a una hora distinta: un write por sesión (timedelta, Tema 6)
             for sesion in largas:
                 sesion.write({'dtFin': sesion.dtInicio + timedelta(hours=record.fDuracion_max)})
+
+    # Pasar las sesiones de un tipo "Otro" a Enseñanzas Básicas (por ejemplo, si ese tipo ya no se usa)
+    def btn_pasar_a_eb(self):
+        eb = self.search([('selTipo', '=', 'eb')], limit=1)
+        # FK
+        if not eb:
+            raise models.ValidationError("No existe el tipo Enseñanzas Básicas.")
+        for record in self:
+            # Botón
+            if record.selTipo != 'otro':
+                raise models.ValidationError('Solo se pueden pasar las sesiones de un tipo "Otro".')
+            # FK
+            if not record.sesion_ids:
+                raise models.ValidationError(f"{record.name} no tiene sesiones.")
+            # Todas las sesiones con el mismo valor: un solo write (opción 3 del Tema 6)
+            record.sesion_ids.write({'tipo_sesion_id': eb.id})
