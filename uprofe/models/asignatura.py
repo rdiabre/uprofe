@@ -157,3 +157,20 @@ class Asignatura(models.Model):
                 raise models.ValidationError(f"Hay {len(alumnos)} alumnos matriculados en las sesiones futuras: desmatricúlalos antes.")
             # (2, id): borra cada sesión (en lugar de unlink). Todas las tuplas en un solo write
             record.write({'sesion_ids': [(2, sesion.id) for sesion in futuras]})
+
+    # Copiar la guía docente más reciente en el curso académico actual
+    def btn_copiar_guia(self):
+        for record in self:
+            curso = self.env['uprofe.guia_docente']._curso_actual()
+            # FK
+            if not record.guia_actual_id:
+                raise models.ValidationError(f"{record.name} no tiene ninguna guía docente que copiar.")
+            # Botón: si ya existe la del curso actual, no se copia
+            if record.guia_actual_id.sCurso_academico == curso:
+                raise models.ValidationError(f"Ya existe la guía docente del curso {curso}.")
+            # Atributo sencillo
+            if not record.guia_actual_id.binFichero:
+                raise models.ValidationError("La guía docente que se quiere copiar no tiene fichero.")
+            # (0, 0, {...}): crea la guía nueva desde la relación (en lugar de create)
+            record.write({'guia_ids': [(0, 0, {'sCurso_academico': curso,'binFichero': record.guia_actual_id.binFichero,
+                                                'sNombre_fichero': record.guia_actual_id.sNombre_fichero})]})
