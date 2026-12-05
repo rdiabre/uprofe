@@ -8,6 +8,10 @@ MAX_NOMBRE = 50
 REGEX_NOMBRE = r"^[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+$"
 # Nombres de los tipos predefinidos del desplegable
 NOMBRES = {'eb': 'Enseñanzas Básicas', 'epd': 'Enseñanzas Prácticas y de Desarrollo'}
+# Duración máxima de una sesión de este tipo (en horas), igual que en Sesión
+DURACION_MIN = 0.5
+DURACION_MAX = 6.0
+DURACION_ESTANDAR = 2.0
 
 class TipoSesion(models.Model):
     _name = 'uprofe.tipo_sesion'
@@ -24,6 +28,9 @@ class TipoSesion(models.Model):
 
     # Lista de todas las sesiones de un tipo de sesión
     sesion_ids = fields.One2many('uprofe.sesion', 'tipo_sesion_id', string="Sesiones")
+
+    # Lo que puede durar como mucho una sesión de este tipo
+    fDuracion_max = fields.Float(string="Duración máxima (horas)", default=DURACION_ESTANDAR)
     
     # Unicidad de la clave primaria con índice en la base de datos
     _sql_constraints = [
@@ -95,3 +102,10 @@ class TipoSesion(models.Model):
                 for nombre in NOMBRES.values():
                     if record.name.strip().lower() == nombre.lower():
                         raise models.ValidationError(f'"{nombre}" ya está en el desplegable: elígelo ahí en lugar de "Otro".')
+
+    # La duración máxima entre media hora y 6 horas
+    @api.constrains('fDuracion_max')
+    def _check_duracion_max(self):
+        for record in self:
+            if record.fDuracion_max < DURACION_MIN or record.fDuracion_max > DURACION_MAX:
+                raise models.ValidationError(f"La duración máxima debe estar entre {DURACION_MIN} y {DURACION_MAX} horas.")

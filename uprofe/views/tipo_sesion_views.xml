@@ -6,6 +6,7 @@
         <field name="arch" type="xml">
             <list>
                 <field name="name"/>
+                <field name="fDuracion_max" widget="float_time"/>
             </list>
         </field>
     </record>
@@ -22,6 +23,7 @@
                         <!-- Si le damos a Otro -->
                         <field name="name" string="Otro tipo"
                                invisible="selTipo != 'otro'" required="selTipo == 'otro'"/>
+                        <field name="fDuracion_max" widget="float_time"/>
                     </group>
                 </sheet>
             </form>
