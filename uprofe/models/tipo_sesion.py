@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
+import re
 
 from odoo import models, fields, api
 
 MAX_NOMBRE = 50
+# Solo letras (con tildes, ñ y ü) y espacios. Ej: "Seminario", "Tutoría colectiva"
+REGEX_NOMBRE = r"^[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+$"
 
 class TipoSesion(models.Model):
     _name = 'uprofe.tipo_sesion'
@@ -74,3 +77,10 @@ class TipoSesion(models.Model):
         for record in self:
             record.iNum_sesiones = len(record.sesion_ids) # Cuántas sesiones hay
             record.fHoras = sum(record.sesion_ids.mapped('fDuracion'))
+
+    # El nombre solo puede tener letras y espacios
+    @api.constrains('name')
+    def _check_solo_letras(self):
+        for record in self:
+            if record.name and not re.match(REGEX_NOMBRE, record.name.strip()):
+                raise models.ValidationError("El tipo de sesión solo puede tener letras y espacios.")
