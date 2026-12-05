@@ -27,3 +27,41 @@ class solicitud(models.Model):
         for record in self:
             if len(record.name.strip()) == 0:
                 raise ValidationError("El número de solicitud no puede estar vacío.")
+
+    def obtener_solicitudes_en_revision(self):
+        return self.filtered(
+            lambda solicitud: solicitud.estado_solicitud_id.name == 'En revisión'
+        )
+
+    def obtener_estados_solicitudes(self):
+        return self.mapped('estado_solicitud_id.name')
+
+    def ordenar_solicitudes_por_fecha(self):
+        return self.sorted(key=lambda solicitud: solicitud.dFechaSolicitud)
+
+    def combinar_solicitudes(self, otras_solicitudes):
+        return self | otras_solicitudes
+
+    def obtener_solicitudes_comunes(self, otras_solicitudes):
+        return self & otras_solicitudes
+
+    def obtener_solicitudes_exclusivas(self, otras_solicitudes):
+        return self - otras_solicitudes
+
+    def comprobar_pertenencia(self, solicitud):
+        return solicitud in self
+
+    def comprobar_no_pertenencia(self, solicitud):
+        return solicitud not in self
+
+    def comprobar_subconjunto(self, otras_solicitudes):
+        return self <= otras_solicitudes
+
+    def comprobar_subconjunto_estricto(self, otras_solicitudes):
+        return self < otras_solicitudes
+
+    def comprobar_superconjunto(self, otras_solicitudes):
+        return self >= otras_solicitudes
+
+    def comprobar_superconjunto_estricto(self, otras_solicitudes):
+        return self > otras_solicitudes
