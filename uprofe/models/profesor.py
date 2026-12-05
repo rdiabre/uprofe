@@ -152,6 +152,20 @@ class Profesor(models.Model):
             # FK: las sesiones en las que es el único profesor se quedarían sin nadie
             solo_el = futuras.filtered(lambda s: len(s.profesor_ids) == 1)
             if solo_el:
-                raise models.ValidationError(f"{record.name} es el único profesor de {', '.join(solo_el.mapped('name'))}: asigna antes otro profesor a esas sesiones.")
+                raise models.ValidationError(f"{record.name} es el único profesor de {', '.join(solo_el.mapped('name'))}: "
+                                             "asigna antes otro profesor a esas sesiones.")
             # (3, id): quita la relación sin borrar la sesión. Todas las tuplas en un solo write
             record.write({'sesion_ids': [(3, sesion.id) for sesion in futuras]})
+
+    # Abrir el calendario con las sesiones del profesor
+    def btn_ver_sesiones(self):
+        self.ensure_one()
+        if not self.sesion_ids:
+            raise models.ValidationError(f"{self.name} {self.sApellidos} no tiene sesiones.")
+        return {
+            'name': f"Sesiones de {self.name}",
+            'type': 'ir.actions.act_window',
+            'res_model': 'uprofe.sesion',
+            'view_mode': 'calendar,list,form',
+            'domain': [('profesor_ids', 'in', self.ids)],
+        }
