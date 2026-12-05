@@ -13,6 +13,7 @@
                 <field name="profesor_ids" widget="many2many_tags"/>
                 <!-- sum: total de horas al pie de la lista (y de cada grupo) -->
                 <field name="fDuracion" widget="float_time" sum="Total de horas" optional="show"/>
+                <field name="iNum_alumnos" optional="show"/>
             </list>
         </field>
     </record>
@@ -37,6 +38,18 @@
                             <field name="fDuracion" widget="float_time"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page name="alumnos" string="Alumnos">
+                            <field name="alumno_ids">
+                                <list>
+                                    <field name="sDni"/>
+                                    <field name="name" string="Nombre"/>
+                                    <field name="sApellidos"/>
+                                    <field name="iCursoActual"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

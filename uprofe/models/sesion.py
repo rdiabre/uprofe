@@ -33,6 +33,11 @@ class Sesion(models.Model):
     name = fields.Char(string="Sesión", compute='_compute_name')
     fDuracion = fields.Float(string="Duración (horas)", compute='_compute_duracion', store=True) # Se usa para calcular las estadísticas del graph de Tipo_Sesion
 
+    # Alumnos matriculados en la sesión. Es el otro lado del Many2many sesion_ids de Alumno: como no se indica
+    # la tabla, Odoo usa la misma para los dos lados (uprofe_alumno_uprofe_sesion_rel)
+    alumno_ids = fields.Many2many('uprofe.alumno', string="Alumnos")
+    iNum_alumnos = fields.Integer(string="Nº de alumnos", compute='_compute_num_alumnos')
+
     # El número de sesión no se puede repetir dentro de una asignatura
     _sql_constraints = [
         ('asignatura_n_sesion_unique', 'unique(asignatura_id, "iN_sesion")',
@@ -125,3 +130,8 @@ class Sesion(models.Model):
                 self.iN_sesion = ultima.iN_sesion + 1
             else:
                 self.iN_sesion = 1
+
+    @api.depends('alumno_ids')
+    def _compute_num_alumnos(self):
+        for record in self:
+            record.iNum_alumnos = len(record.alumno_ids)
