@@ -107,3 +107,28 @@ class Profesor(models.Model):
         for record in self:
             if record.fHoras_impartidas > MAX_HORAS:
                 raise models.ValidationError(f"Un profesor no puede impartir más de {MAX_HORAS} horas de clase.")
+
+    """REGLAS DE NEGOCIO (botones de la cabecera). Como en los btn_submit del gym, pero antes de escribir
+    se valida: los atributos sencillos, las claves ajenas (FK) y el estado (si el botón se puede pulsar)"""
+
+    # Nombrar tutor interno
+    def btn_hacer_tutor(self):
+        for record in self:
+            # Atributo sencillo: solo un doctor puede ser tutor interno
+            if not record.bDoctor:
+                raise models.ValidationError(f"{record.name} {record.sApellidos} no es doctor: no puede ser tutor interno.")
+            # FK: tiene que ser de un departamento
+            if not record.departamento_id:
+                raise models.ValidationError(f"Asigna un departamento a {record.name} {record.sApellidos} antes de hacerlo tutor interno.")
+            # Botón
+            if record.bTutor_interno:
+                raise models.ValidationError(f"{record.name} {record.sApellidos} ya es tutor interno.")
+        # Todos con el mismo valor: un solo write para todos los registros (opción 3 del Tema 6)
+        self.write({'bTutor_interno': True})
+
+    # Quitar de tutor interno
+    def btn_quitar_tutor(self):
+        for record in self:
+            if not record.bTutor_interno:
+                raise models.ValidationError(f"{record.name} {record.sApellidos} no es tutor interno.")
+        self.write({'bTutor_interno': False})

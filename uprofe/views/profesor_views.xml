@@ -24,6 +24,10 @@
         <field name="model">uprofe.profesor</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="btn_hacer_tutor" string="Nombrar tutor interno" type="object" class="oe_highlight" invisible="bTutor_interno or not bDoctor"/>
+                    <button name="btn_quitar_tutor" string="Quitar tutor interno" type="object" invisible="not bTutor_interno"/>
+                </header>
                 <sheet>
                     <group>
                         <!-- Herencia de Persona -->
