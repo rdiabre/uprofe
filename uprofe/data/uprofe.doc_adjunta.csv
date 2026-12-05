@@ -2,3 +2,10 @@ id,name,sNombreFichero,sTipoDocumento,dFechaSubida,solicitud_id:id
 doc_001,DOC-001,solicitud_firmada.pdf,Solicitud firmada,2025-02-10,sol_2025_001
 doc_002,DOC-002,expediente_academico.pdf,Expediente académico,2025-02-10,sol_2025_001
 doc_003,DOC-003,certificado_idioma.pdf,Certificado de idioma,2025-02-12,sol_2025_002
+doc_004,DOC-004,carta_motivacion.pdf,Carta de motivación,2025-02-12,sol_2025_002
+doc_005,DOC-005,solicitud_firmada.pdf,Solicitud firmada,2025-02-20,sol_2025_003
+doc_006,DOC-006,expediente_academico.pdf,Expediente académico,2025-02-20,sol_2025_003
+doc_007,DOC-007,documento_identidad.pdf,Documento de identidad,2025-02-20,sol_2025_003
+doc_008,DOC-008,solicitud_firmada.pdf,Solicitud firmada,2025-02-25,sol_2026_001
+doc_009,DOC-009,certificado_idioma.pdf,Certificado de idioma,2025-02-25,sol_2026_001
+doc_010,DOC-010,carta_motivacion.pdf,Carta de motivación,2025-02-25,sol_2026_001
