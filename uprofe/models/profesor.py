@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
+import re
 
 from odoo import models, fields, api
 
 MAX_DESPACHO = 30
+# Despacho con el formato edificio.planta.número. Ej: 11.2.14
+REGEX_DESPACHO = r'^\d{1,2}\.\d{1,2}\.\d{1,3}$'
 
 class Profesor(models.Model):
     _name = 'uprofe.profesor'
@@ -72,3 +75,10 @@ class Profesor(models.Model):
         if self.sDespacho:
             self.sDespacho = self.sDespacho.strip()
             
+
+    # Formato del despacho: edificio.planta.número
+    @api.constrains('sDespacho')
+    def _check_formato_despacho(self):
+        for record in self:
+            if record.sDespacho and not re.match(REGEX_DESPACHO, record.sDespacho.strip()):
+                raise models.ValidationError("El despacho debe tener el formato edificio.planta.número (por ejemplo: 11.2.14).")
