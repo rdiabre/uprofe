@@ -140,3 +140,18 @@ class Profesor(models.Model):
                 raise models.ValidationError(f"{record.name} {record.sApellidos} no es doctor.")
         # Los dos campos en la misma operación
         self.write({'bDoctor': False, 'bTutor_interno': False})
+
+    # Quitar al profesor de las sesiones que aún no se han dado (como btn_submit_to_cancelado del gym en la EPD 6)
+    def btn_quitar_sesiones_futuras(self):
+        hoy = fields.Datetime.now()
+        for record in self:
+            futuras = record.sesion_ids.filtered(lambda s: s.dtInicio > hoy)
+            # FK
+            if not futuras:
+                raise models.ValidationError(f"{record.name} {record.sApellidos} no tiene sesiones futuras.")
+            # FK: las sesiones en las que es el único profesor se quedarían sin nadie
+            solo_el = futuras.filtered(lambda s: len(s.profesor_ids) == 1)
+            if solo_el:
+                raise models.ValidationError(f"{record.name} es el único profesor de {', '.join(solo_el.mapped('name'))}: asigna antes otro profesor a esas sesiones.")
+            # (3, id): quita la relación sin borrar la sesión. Todas las tuplas en un solo write
+            record.write({'sesion_ids': [(3, sesion.id) for sesion in futuras]})
