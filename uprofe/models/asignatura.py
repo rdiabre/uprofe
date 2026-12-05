@@ -9,6 +9,7 @@ MAX_CREDITOS = 30         # el TFG puede tener más de 6
 HORAS_POR_CREDITO = 25    # 1 crédito ECTS equivale a 25-30 horas de trabajo del alumno
 REGEX_CODIGO = r'^[A-Z0-9]+$'  # letras mayúsculas y números, sin espacios. Ej: 702023
 CURSOS_GUIA = 5           # se guardan las guías de los últimos 5 cursos
+PORCENTAJE_FALTAS = 20    # se puede faltar al 20 % de las sesiones
 
 
 class Asignatura(models.Model):
@@ -188,3 +189,16 @@ class Asignatura(models.Model):
                 raise models.ValidationError(f"{record.name} no tiene guías de hace más de {CURSOS_GUIA} cursos.")
             # (2, id): borra cada guía
             record.write({'guia_ids': [(2, guia.id) for guia in antiguas]})
+
+    # El límite de faltas es el 20 % de las sesiones programadas
+    def btn_calcular_limite_faltas(self):
+        for record in self:
+            # FK
+            if not record.sesion_ids:
+                raise models.ValidationError(f"{record.name} no tiene sesiones programadas.")
+            # Atributo sencillo: // es la división entera (12 sesiones -> 2 faltas)
+            limite = record.iNum_sesiones * PORCENTAJE_FALTAS // 100
+            if limite == record.iLimite_faltas:
+                raise models.ValidationError(f"El límite de faltas ya es {limite}.")
+            # Cada asignatura tiene su valor: un write por registro
+            record.write({'iLimite_faltas': limite})
