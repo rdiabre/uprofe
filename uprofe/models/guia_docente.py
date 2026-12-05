@@ -191,3 +191,20 @@ class GuiaDocente(models.Model):
             if record.sNombre_fichero == nombre:
                 raise models.ValidationError("El fichero ya tiene el nombre estándar.")
             record.write({'sNombre_fichero': nombre})
+
+    # Publicar de una vez todas las guías del curso actual que siguen en borrador
+    def btn_publicar_curso_actual(self):
+        borradores = self.search([('selEstado', '=', 'borrador'), ('sCurso_academico', '=', self._curso_actual())])
+        # FK
+        if not borradores:
+            raise models.ValidationError("No hay guías del curso actual en borrador.")
+        # Atributo sencillo: todas tienen que tener un PDF
+        sin_pdf = borradores.filtered(lambda g: not g.sNombre_fichero or not g.sNombre_fichero.lower().endswith('.pdf'))
+        if sin_pdf:
+            raise models.ValidationError(f"Estas guías no tienen un PDF: {', '.join(sin_pdf.mapped('name'))}.")
+        # FK: sus asignaturas tienen que tener las sesiones programadas
+        sin_sesiones = borradores.filtered(lambda g: not g.asignatura_id.sesion_ids)
+        if sin_sesiones:
+            raise models.ValidationError(f"Estas asignaturas no tienen sesiones: {', '.join(sin_sesiones.mapped('asignatura_id.name'))}.")
+        # Todas con los mismos valores: un solo write (opción 3 del Tema 6)
+        borradores.write({'selEstado': 'publicada', 'dFecha_publicacion': fields.Date.context_today(self)})

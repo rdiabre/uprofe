@@ -26,6 +26,7 @@
                     <button name="btn_submit_to_borrador" string="Volver a borrador" type="object" invisible="selEstado != 'publicada'"/>
                     <button name="btn_copiar_siguiente_curso" string="Copiar al curso siguiente" type="object" invisible="selEstado != 'publicada'"/>
                     <button name="btn_nombre_estandar" string="Nombre estándar del fichero" type="object" invisible="selEstado != 'borrador'"/>
+                    <button name="btn_publicar_curso_actual" string="Publicar todas las del curso actual" type="object"/>
                     <field name="selEstado" widget="statusbar"/>
                 </header>
                 <sheet>
