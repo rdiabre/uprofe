@@ -152,3 +152,18 @@ class Sesion(models.Model):
                 raise models.ValidationError(f"La sesión {record.name} no tiene alumnos.")
         # (5,): quita todos los alumnos de la relación. Un solo write para todas las sesiones
         self.write({'alumno_ids': [(5,)]})
+
+    # Matricular a los alumnos que ya van a otras sesiones de la misma asignatura
+    def btn_matricular_alumnos(self):
+        hoy = fields.Datetime.now()
+        for record in self:
+            # Botón
+            if record.dtInicio < hoy:
+                raise models.ValidationError(f"La sesión {record.name} ya se ha dado.")
+            alumnos = self.env['uprofe.alumno'].search([('sesion_ids.asignatura_id', '=', record.asignatura_id.id)])
+            nuevos = alumnos - record.alumno_ids
+            # FK
+            if not nuevos:
+                raise models.ValidationError(f"No hay alumnos nuevos de {record.asignatura_id.name} que matricular.")
+            # (6, 0, ids): la relación pasa a ser esta lista (los que ya estaban y los nuevos)
+            record.write({'alumno_ids': [(6, 0, (record.alumno_ids | nuevos).ids)]})
