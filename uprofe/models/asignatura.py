@@ -138,3 +138,22 @@ class Asignatura(models.Model):
         for record in self:
             alumnos = self.env['uprofe.alumno'].search([('sesion_ids.asignatura_id', '=', record.id)])
             record.iNum_alumnos = len(alumnos)
+
+    """REGLAS DE NEGOCIO (botones de la cabecera). Como en los btn_submit del gym, pero antes de escribir
+    se valida: los atributos sencillos, las claves ajenas (FK) y el estado (si el botón se puede pulsar).
+    No se usa create() ni unlink(): todo se hace con write() y las tuplas del Tema 6"""
+
+    # Borrar las sesiones que aún no se han dado
+    def btn_borrar_sesiones_futuras(self):
+        hoy = fields.Datetime.now()
+        for record in self:
+            futuras = record.sesion_ids.filtered(lambda s: s.dtInicio > hoy)
+            # FK
+            if not futuras:
+                raise models.ValidationError(f"{record.name} no tiene sesiones futuras.")
+            # FK: si hay alumnos matriculados en ellas, antes hay que desmatricularlos
+            alumnos = self.env['uprofe.alumno'].search([('sesion_ids', 'in', futuras.ids)])
+            if alumnos:
+                raise models.ValidationError(f"Hay {len(alumnos)} alumnos matriculados en las sesiones futuras: desmatricúlalos antes.")
+            # (2, id): borra cada sesión (en lugar de unlink). Todas las tuplas en un solo write
+            record.write({'sesion_ids': [(2, sesion.id) for sesion in futuras]})

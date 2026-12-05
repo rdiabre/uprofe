@@ -24,6 +24,9 @@
         <field name="model">uprofe.asignatura</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="btn_borrar_sesiones_futuras" string="Borrar sesiones futuras" type="object"/>
+                </header>
                 <sheet>
                     <group>
                         <group string="Datos de la asignatura">
