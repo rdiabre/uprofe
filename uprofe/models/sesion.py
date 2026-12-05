@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from datetime import timedelta
 
 from odoo import models, fields, api
 
@@ -181,3 +182,18 @@ class Sesion(models.Model):
                 raise models.ValidationError("La sesión ya tiene los mismos profesores que la anterior.")
             # Si algún profesor tiene otra sesión a esa hora, salta la validación _check_solapamiento
             record.write({'profesor_ids': [(6, 0, anterior.profesor_ids.ids)]})
+
+    # Mover la sesión a la misma hora de la semana siguiente
+    def btn_mover_semana_siguiente(self):
+        hoy = fields.Datetime.now()
+        for record in self:
+            # Botón
+            if record.dtInicio < hoy:
+                raise models.ValidationError(f"La sesión {record.name} ya se ha dado: no se puede mover.")
+            # FK: la asignatura no puede tener ya otra sesión a esa hora
+            inicio = record.dtInicio + timedelta(days=7)
+            ocupada = self.search([('asignatura_id', '=', record.asignatura_id.id), ('dtInicio', '=', inicio)], limit=1)
+            if ocupada:
+                raise models.ValidationError(f"La semana siguiente ya está la sesión {ocupada.name} a esa hora.")
+            # Cada sesión tiene sus fechas: un write por registro (timedelta, Tema 6)
+            record.write({'dtInicio': inicio, 'dtFin': record.dtFin + timedelta(days=7)})
