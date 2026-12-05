@@ -17,6 +17,10 @@
         <field name="model">uprofe.tipo_sesion</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="btn_ajustar_duracion" string="Ajustar a la sesión más larga" type="object" class="oe_highlight"/>
+                    <button name="btn_restablecer_duracion" string="Duración estándar" type="object"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="selTipo"/>
