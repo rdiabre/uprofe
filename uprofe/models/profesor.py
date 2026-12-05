@@ -132,3 +132,11 @@ class Profesor(models.Model):
             if not record.bTutor_interno:
                 raise models.ValidationError(f"{record.name} {record.sApellidos} no es tutor interno.")
         self.write({'bTutor_interno': False})
+
+    # Quitar el doctorado (si se marcó por error): también deja de ser tutor interno
+    def btn_quitar_doctor(self):
+        for record in self:
+            if not record.bDoctor:
+                raise models.ValidationError(f"{record.name} {record.sApellidos} no es doctor.")
+        # Los dos campos en la misma operación
+        self.write({'bDoctor': False, 'bTutor_interno': False})

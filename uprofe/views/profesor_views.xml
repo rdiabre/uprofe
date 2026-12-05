@@ -27,6 +27,7 @@
                 <header>
                     <button name="btn_hacer_tutor" string="Nombrar tutor interno" type="object" class="oe_highlight" invisible="bTutor_interno or not bDoctor"/>
                     <button name="btn_quitar_tutor" string="Quitar tutor interno" type="object" invisible="not bTutor_interno"/>
+                    <button name="btn_quitar_doctor" string="Quitar doctorado" type="object" invisible="not bDoctor"/>
                 </header>
                 <sheet>
                     <group>
