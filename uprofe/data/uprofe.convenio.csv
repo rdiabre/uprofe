@@ -1,0 +1,5 @@
+id,name,dFechaFirma,dFechaFin,estado_convenio_id:id
+convenio_roma,CONV-ROMA-2025,2025-03-01,2029-02-28,estado_convenio_vigente
+convenio_paris,CONV-PARIS-2025,2025-04-10,2029-04-09,estado_convenio_vigente
+convenio_berlin,CONV-BERLIN-2022,2022-02-01,2026-01-31,estado_convenio_caducado
+convenio_bolonia,CONV-BOLONIA-2026,2026-09-01,2030-08-31,estado_convenio_borrador
