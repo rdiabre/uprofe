@@ -94,6 +94,11 @@
                     <filter name="agrupar_estado" string="Estado" context="{'group_by': 'selEstado'}"/>
                     <filter name="agrupar_mes" string="Mes" context="{'group_by': 'dFecha:month'}"/>
                 </group>
+                <!-- Búsqueda avanzada no vista en clase: panel lateral (searchpanel) con el estado y las asignaturas -->
+                <searchpanel>
+                    <field name="selEstado" string="Estado" icon="fa-check-square-o" enable_counters="1"/>
+                    <field name="asignatura_id" icon="fa-book" enable_counters="1"/>
+                </searchpanel>
             </search>
         </field>
     </record>

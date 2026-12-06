@@ -71,6 +71,11 @@
                     <filter name="agrupar_alumno" string="Alumno" context="{'group_by': 'alumno_id'}"/>
                     <filter name="agrupar_calificacion" string="Calificación" context="{'group_by': 'selCalificacion'}"/>
                 </group>
+                <!-- Búsqueda avanzada no vista en clase: panel lateral (searchpanel) con la calificación y las asignaturas -->
+                <searchpanel>
+                    <field name="selCalificacion" string="Calificación" select="multi" icon="fa-star" enable_counters="1"/>
+                    <field name="asignatura_id" icon="fa-book" enable_counters="1"/>
+                </searchpanel>
             </search>
         </field>
     </record>
