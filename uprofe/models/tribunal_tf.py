@@ -2,6 +2,7 @@
 import re
 
 from odoo import models, fields, api
+from .defensa_tf import SEPARACION_DEFENSAS, formatear_hora
 
 MAX_NUM_TRIBUNAL = 20
 #letras mayúsculas, números y guiones, sin espacios. Ej: TRIB-2026-01
@@ -70,6 +71,7 @@ class TribunalTF(models.Model):
             if len(record.profesor_ids) < MIN_PROFESORES:
                 raise models.ValidationError(f"Un tribunal debe tener al menos {MIN_PROFESORES} profesores.")
 
+    #el tribunal es el mismo, solo cambian las personas que lo componen. Compruebo que los nuevos integrantes sean miembros existan y estén 'activos'
     @api.constrains('profesor_ids', 'investigador_ids')
     def _check_miembros_validos(self):
         for record in self:
@@ -82,27 +84,34 @@ class TribunalTF(models.Model):
 
 
     #comprobamos que no haya conflicto de intereses (que el tutor no sea parte del tribunal de defensa del TFG) ni que tengan defensas a las mismas horas el mismo día
-    @api.constrains('profesor_ids', 'investigador_ids')
-    def _check_miembros_vs_defensas(self):
+    def _comprobar_miembros_vs_defensas(self):
         for record in self:
             for defensa in record.defensa_tf_ids:
                 tutor = defensa.trabajo_final_id.profesor_id
                 if tutor and tutor in record.profesor_ids:
                     raise models.ValidationError(
-                        f"{tutor.name} {tutor.sApellidos} es el tutor del trabajo {defensa.trabajo_final_id.sNum_tf} "
-                        f"y no puede formar parte del tribunal que lo juzga.")
+                        f"{tutor.name} {tutor.sApellidos} es el tutor del trabajo {defensa.trabajo_final_id.sNum_tf} y no puede formar parte del tribunal que lo juzga.")
+                #defensas de OTROS tribunales ese mismo día que tienen algún miembro en común con este
                 otras = self.env['uprofe.defensa_tf'].search([
                     ('id', '!=', defensa.id),
                     ('tribunal_tf_id', '!=', record.id),
                     ('dFecha', '=', defensa.dFecha),
-                    ('fHora', '=', defensa.fHora),
+                    '|',
+                    ('tribunal_tf_id.profesor_ids', 'in', record.profesor_ids.ids),
+                    ('tribunal_tf_id.investigador_ids', 'in', record.investigador_ids.ids),
                 ])
                 for otra in otras:
+                    #solo cuentan las que están a menos de 45 minutos de esta
+                    if abs(otra.fHora - defensa.fHora) >= SEPARACION_DEFENSAS:
+                        continue
                     comunes = [f"{m.name} {m.sApellidos}" for m in otra.tribunal_tf_id.profesor_ids & record.profesor_ids]
                     comunes += [f"{m.name} {m.sApellidos}" for m in otra.tribunal_tf_id.investigador_ids & record.investigador_ids]
                     if comunes:
                         raise models.ValidationError(
-                            f"{', '.join(comunes)} ya está en la defensa {otra.sNum_defensa} (tribunal {otra.tribunal_tf_id.sNum_tribunal}) a esa misma fecha y hora.")
+                            f"{', '.join(comunes)} ya está en la defensa {otra.sNum_defensa} (tribunal "
+                            f"{otra.tribunal_tf_id.sNum_tribunal}) a las {formatear_hora(otra.fHora)}. Entre dos defensas del "
+                            f"mismo miembro tienen que pasar al menos {round(SEPARACION_DEFENSAS * 60)} minutos "
+                            f"(esta defensa es a las {formatear_hora(defensa.fHora)}).")
 
     def write(self, vals):
             if 'profesor_ids' in vals or 'investigador_ids' in vals:
