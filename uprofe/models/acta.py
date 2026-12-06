@@ -164,3 +164,18 @@ class Acta(models.Model):
             if record.selEstado != 'publicada':
                 raise models.ValidationError("Solo se puede pasar a borrador un acta publicada.")
         self.write({'selEstado': 'borrador'})
+
+    # Vaciar el acta (deshacer "Cargar alumnos") si todavía no hay ninguna nota puesta
+    def btn_vaciar_acta(self):
+        for record in self:
+            # Botón
+            if record.selEstado != 'borrador':
+                raise models.ValidationError("Solo se puede vaciar un acta en borrador.")
+            # FK
+            if not record.linea_ids:
+                raise models.ValidationError("El acta ya está vacía.")
+            # Atributo sencillo: si ya hay notas puestas, no se borra nada
+            if record.linea_ids.filtered(lambda l: l.fNota > 0):
+                raise models.ValidationError("Ya hay notas puestas: quita a mano los alumnos que sobren.")
+        # (5,): quita todas las líneas. Como una línea no existe sin su acta (ondelete='cascade'), se borran
+        self.write({'linea_ids': [(5,)]})
