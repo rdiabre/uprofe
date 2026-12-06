@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
+from datetime import timedelta
 
 from odoo import models, fields, api
 
 NOTA_APROBADO = 5
+# Plazo para reclamar desde la fecha del acta y mínimo de caracteres del motivo
+DIAS_PLAZO = 10
+MIN_MOTIVO = 20
 
 
 class Reclamacion(models.Model):
@@ -86,3 +90,31 @@ class Reclamacion(models.Model):
     def _onchange_linea(self):
         if self.linea_id:
             self.fNota_nueva = self.linea_id.fNota
+
+    # El motivo tiene que explicar algo (un mínimo de caracteres)
+    @api.constrains('sMotivo')
+    def _check_motivo(self):
+        for record in self:
+            motivo = record.sMotivo
+            if not motivo or len(motivo.strip()) < MIN_MOTIVO:
+                raise models.ValidationError(f"El motivo debe tener al menos {MIN_MOTIVO} caracteres.")
+
+    # Solo se reclama sobre un acta publicada, y la nota tiene que ser de esa acta
+    @api.constrains('acta_id', 'linea_id')
+    def _check_acta(self):
+        for record in self:
+            if record.selEstado == 'pendiente' and record.acta_id.selEstado != 'publicada':
+                raise models.ValidationError("Solo se puede reclamar sobre un acta publicada.")
+            if record.linea_id.acta_id != record.acta_id:
+                raise models.ValidationError("El alumno elegido no está en esa acta.")
+
+    # La fecha: no futura, no anterior al acta y dentro del plazo (10 días desde la fecha del acta)
+    @api.constrains('dFecha', 'acta_id')
+    def _check_fecha(self):
+        for record in self:
+            if record.dFecha > fields.Date.today():
+                raise models.ValidationError("La fecha de la reclamación no puede ser posterior a hoy.")
+            if record.dFecha < record.acta_id.dFecha:
+                raise models.ValidationError("La reclamación no puede ser anterior a la fecha del acta.")
+            if record.dFecha > record.acta_id.dFecha + timedelta(days=DIAS_PLAZO):
+                raise models.ValidationError(f"El plazo de reclamación es de {DIAS_PLAZO} días desde la fecha del acta.")
