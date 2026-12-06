@@ -1,0 +1,28 @@
+.uprofe-bloque {
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+
+    .uprofe-barra-fila {
+        margin-bottom: 10px;
+    }
+
+    .uprofe-barra-etiqueta {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 3px;
+    }
+
+    .uprofe-barra {
+        height: 14px;
+        background: #e9ecef;
+        border-radius: 7px;
+        overflow: hidden;
+    }
+
+    .uprofe-barra-relleno {
+        height: 100%;
+        background: #00694b;
+    }
+}

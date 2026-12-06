@@ -141,7 +141,8 @@ Descripción del módulo
         'views/linea_acta_views.xml',
         'views/reclamacion_views.xml',
         'views/owl_views.xml',
-        'views/menu.xml'
+        'views/menu.xml',
+        'views/owl_panel_views.xml'
     ],
     # only loaded in demonstration mode
     'demo': [

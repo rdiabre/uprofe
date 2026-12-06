@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.BuscadorSolicitudes" owl="1">
+        <div class="uprofe-bloque">
+            <h4 class="uprofe-owl-titulo">Buscador de solicitudes</h4>
+            <input t-ref="caja" type="text" class="form-control mb-2"
+                   placeholder="Busca por número o por estado" t-on-input="onInput"/>
+            <table t-if="resultados.length" class="table table-sm uprofe-tabla">
+                <thead>
+                    <tr>
+                        <th>Número</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="resultados" t-as="s" t-key="s.id">
+                        <td t-esc="s.name"/>
+                        <td t-esc="s.dFechaSolicitud"/>
+                        <td t-esc="s.estado_solicitud_id ? s.estado_solicitud_id[1] : '-'"/>
+                    </tr>
+                </tbody>
+            </table>
+            <p t-else="" class="text-muted">Sin resultados.</p>
+        </div>
+    </t>
+</templates>

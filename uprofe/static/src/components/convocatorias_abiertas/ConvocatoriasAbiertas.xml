@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.ConvocatoriasAbiertas" owl="1">
+        <div class="uprofe-bloque">
+            <h4 class="uprofe-owl-titulo">Convocatorias abiertas</h4>
+            <table t-if="props.convocatorias.length" class="table table-sm uprofe-tabla">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Apertura</th>
+                        <th>Cierre</th>
+                        <th>Días restantes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="props.convocatorias" t-as="conv" t-key="conv.id" t-att-class="claseDias(conv)">
+                        <td t-esc="conv.name"/>
+                        <td t-esc="conv.dtFechaApertura"/>
+                        <td t-esc="conv.dtFechaCierre"/>
+                        <td t-esc="diasRestantes(conv)"/>
+                    </tr>
+                </tbody>
+            </table>
+            <p t-else="" class="text-muted">No hay convocatorias abiertas.</p>
+        </div>
+    </t>
+</templates>
