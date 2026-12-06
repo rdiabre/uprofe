@@ -53,11 +53,11 @@ class Proyecto_investigacion(models.Model):
     @api.constrains('sTitulo')
     def _check_titulo_valido(self):
         for record in self:
-            if len((record.sTitle or '').strip()) == 0:
+            if len((record.sTitutlo or '').strip()) == 0:
                 raise ValidationError("El título no puede estar vacío.")
             
     @api.constrains('fPresupuesto')
-    def _check_titulo_valido(self):
+    def _check_presupuesto_valido(self):
         for record in self:
             if record.fPresupuesto <= 0:
                 raise ValidationError("El presupuesto debe ser mayor a 0.")
