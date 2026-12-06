@@ -202,3 +202,17 @@ class Reclamacion(models.Model):
                 if cambia:
                     record.linea_id.btn_actualizar_expediente()
             record.write({'selEstado': 'pendiente'})
+
+    # Poner como profesor que resuelve al que firmó el acta
+    def btn_profesor_del_acta(self):
+        for record in self:
+            # Botón
+            if record.selEstado != 'pendiente':
+                raise models.ValidationError(f"La {record.name} ya está resuelta.")
+            # FK
+            if not record.acta_id.profesor_id:
+                raise models.ValidationError("El acta no tiene profesor.")
+            # Atributo sencillo
+            if record.profesor_id == record.acta_id.profesor_id:
+                raise models.ValidationError("Ya está puesto el profesor que firmó el acta.")
+            record.write({'profesor_id': record.acta_id.profesor_id.id})
