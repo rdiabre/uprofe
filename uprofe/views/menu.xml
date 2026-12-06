@@ -145,4 +145,8 @@
     <menuitem name="Actas" id="acta_menu" parent="menu_uprofe_actas_root" groups="group_uprofe_manager" action="acta_list_action" sequence="2"/>
     <menuitem name="Calificaciones" id="linea_acta_menu" parent="menu_uprofe_actas_root" groups="group_uprofe_manager" action="linea_acta_list_action" sequence="3"/>
     <menuitem name="Reclamaciones" id="reclamacion_menu" parent="menu_uprofe_actas_root" groups="group_uprofe_manager" action="reclamacion_list_action" sequence="4"/>
+
+    <!-- Componente OWL -->
+    <menuitem name="Panel docente" id="menu_uprofe_owl_root" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="10"/>
+    <menuitem name="Calificar acta" id="owl_calificar_menu" parent="menu_uprofe_owl_root" groups="group_uprofe_manager" action="action_owl_calificar" sequence="1"/>
 </odoo>

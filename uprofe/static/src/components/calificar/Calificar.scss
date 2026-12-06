@@ -1,0 +1,56 @@
+// Estilos del componente (los colores de la cabecera de la tabla son los verdes de la UPO)
+.uprofe-owl {
+    height: 100%;
+    overflow-y: auto;
+    padding-bottom: 20px;
+
+    .uprofe-owl-titulo {
+        color: #00694b;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .table thead th {
+        background-color: #00694b;
+        color: #ffffff;
+    }
+}
+
+.calificar-container {
+    .resumen .caja {
+        text-align: center;
+        padding: 10px;
+        border: 1px solid #dee2e6;
+        border-top: 5px solid #6c757d;
+        border-radius: 6px;
+        color: #777777;
+        text-transform: uppercase;
+        font-size: 12px;
+
+        .numero {
+            font-size: 26px;
+            font-weight: bold;
+            color: #333333;
+        }
+
+        &.verde {
+            border-top-color: #28a745;
+        }
+
+        &.roja {
+            border-top-color: #dc3545;
+        }
+
+        &.azul {
+            border-top-color: #007bff;
+        }
+    }
+
+    .col-nota {
+        width: 130px;
+    }
+
+    td {
+        vertical-align: middle;
+    }
+}
