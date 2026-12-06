@@ -15,6 +15,17 @@ class convenio(models.Model):
 
     estado_convenio_id = fields.Many2one('uprofe.estado_convenio', string="Estado del convenio", required=True)
 
+    bVigente = fields.Boolean(string="Vigente", compute='_compute_vigente')
+
+    @api.depends('dFechaFirma', 'dFechaFin')
+    def _compute_vigente(self):
+        hoy = fields.Date.context_today(self)
+        for record in self:
+            record.bVigente = bool(
+                record.dFechaFirma and record.dFechaFin
+                and record.dFechaFirma <= hoy <= record.dFechaFin
+            )
+
     @api.constrains('name')
     def _check_name_unique(self):
         for record in self:
