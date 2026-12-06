@@ -15,7 +15,7 @@ class financiacion(models.Model):
     empresa_id = fields.Many2one('uprofe.empresa', string="Empresa financiadora", required=True)
     persona_ids = fields.Many2many('uprofe.persona', string="Personas financiadas")
     
-    def action_print_class(self):
+    def action_print_financiacion(self):
         self.ensure_one()
         report = self.env.ref('uprofe.action_uprofe_financiacion_report', raise_if_not_found=False)
         if not report:
@@ -31,6 +31,9 @@ class financiacion(models.Model):
             )
         
         return report.report_action(self)
+    
+    def btn_desvincular_personas(self):
+        self.write({'persona_ids': [(5,)]})
     
     @api.constrains('name')
     def _check_codigo_unico(self):

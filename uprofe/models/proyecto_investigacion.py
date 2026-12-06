@@ -10,7 +10,7 @@ class proyecto_investigacion(models.Model):
     
     name = fields.Char(string="Código", required=True)
     sTitulo = fields.Char(string="Título", required=True)
-    fPresupuesto = fields.Float(string="Presupuesto", compute='_compute_presupuesto')
+    fPresupuesto = fields.Float(string="Presupuesto", compute='_compute_presupuesto', store=True)
     dFecha_inicio = fields.Datetime(string="Fecha de inicio", autodate=True, required=True)
     dFecha_fin = fields.Datetime(string="Fecha de fin", required=True)
     
@@ -18,7 +18,7 @@ class proyecto_investigacion(models.Model):
     financiacion_ids = fields.One2many('uprofe.financiacion', 'proyecto_investigacion_id', "Financiaciones")
     publicacion_ids = fields.One2many('uprofe.publicacion', 'proyecto_investigacion_id', "Publicaciones")
     
-    def action_print_class(self):
+    def action_print_proyecto(self):
             self.ensure_one()
             report = self.env.ref('uprofe.action_uprofe_proyecto_investigacion_report', raise_if_not_found=False)
             if not report:
@@ -34,6 +34,9 @@ class proyecto_investigacion(models.Model):
                 )
             
             return report.report_action(self)
+    
+    def btn_desvincular_publicaciones(self):
+        self.write({'publicacion_ids': [(5,)]})
     
     @api.constrains('name')
     def _check_codigo_unico(self):

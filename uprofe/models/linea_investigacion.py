@@ -15,6 +15,12 @@ class linea_investigacion(models.Model):
     profesor_ids = fields.Many2many('uprofe.profesor', string="PDIs")
     investigador_ids = fields.Many2many('uprofe.investigador', string="Investigadores")
     
+    def btn_vaciar_equipo(self):
+        self.write({
+            'profesor_ids': [(5,)],
+            'investigador_ids': [(5,)]
+        })
+    
     @api.constrains('name')
     def _check_name_unico(self):
         for record in self:
