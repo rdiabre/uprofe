@@ -190,3 +190,53 @@ class LineaActa(models.Model):
             if record.expediente_id.selEstado == 'cerrado':
                 raise models.ValidationError(f"El {record.expediente_id.name} está cerrado.")
         self.write({'fNota': NOTA_APROBADO})
+
+    # Poner la asignatura en el expediente si la nota es un aprobado, o quitarla si no (tras una reclamación, por ejemplo)
+    def btn_actualizar_expediente(self):
+        for record in self:
+            # Botón: solo con el acta publicada
+            if record.acta_id.selEstado == 'borrador':
+                raise models.ValidationError("El acta todavía está en borrador.")
+            expediente = record.expediente_id
+            # FK
+            if expediente.selEstado == 'cerrado':
+                raise models.ValidationError(f"El {expediente.name} está cerrado.")
+            if record.fNota >= NOTA_APROBADO:
+                # Atributo sencillo
+                if record.asignatura_id in expediente.asignatura_ids:
+                    raise models.ValidationError("La asignatura ya está en el expediente.")
+                # (4, id): añade la asignatura al expediente
+                expediente.write({'asignatura_ids': [(4, record.asignatura_id.id)]})
+            else:
+                # Solo se quita si no la tiene aprobada en otra acta
+                otra = expediente.linea_ids.filtered(lambda l: l != record and l.asignatura_id == record.asignatura_id
+                                                     and l.fNota >= NOTA_APROBADO)
+                if otra:
+                    raise models.ValidationError(f"El alumno tiene la asignatura aprobada en el {otra[0].acta_id.name}.")
+                if record.asignatura_id not in expediente.asignatura_ids:
+                    raise models.ValidationError("La asignatura no está en el expediente.")
+                # (3, id): quita la asignatura del expediente (sin borrarla)
+                expediente.write({'asignatura_ids': [(3, record.asignatura_id.id)]})
+
+    # Quitar al alumno del acta (en lugar de unlink)
+    def btn_quitar_del_acta(self):
+        for record in self:
+            # Botón
+            if record.acta_id.selEstado != 'borrador':
+                raise models.ValidationError("Solo se pueden quitar alumnos de un acta en borrador.")
+            # Atributo sencillo: si ya tiene nota, no se quita sin querer
+            if record.fNota > 0:
+                raise models.ValidationError("El alumno ya tiene nota: ponla a 0 antes de quitarlo.")
+            # (2, id): borra la línea desde la relación del acta
+            record.acta_id.write({'linea_ids': [(2, record.id)]})
+
+    # Abrir el expediente del alumno
+    def btn_ver_expediente(self):
+        self.ensure_one()
+        return {
+            'name': self.expediente_id.name,
+            'type': 'ir.actions.act_window',
+            'res_model': 'uprofe.expediente',
+            'view_mode': 'form',
+            'res_id': self.expediente_id.id,
+        }

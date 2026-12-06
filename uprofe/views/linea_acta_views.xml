@@ -26,6 +26,9 @@
                 <header>
                     <button name="btn_matricula_honor" string="Matrícula de honor" type="object" class="oe_highlight" invisible="selEstado_acta != 'borrador'"/>
                     <button name="btn_aprobar_compensacion" string="Aprobado por compensación" type="object" invisible="selEstado_acta != 'borrador'"/>
+                    <button name="btn_quitar_del_acta" string="Quitar del acta" type="object" invisible="selEstado_acta != 'borrador'"/>
+                    <button name="btn_actualizar_expediente" string="Actualizar expediente" type="object" invisible="selEstado_acta == 'borrador'"/>
+                    <button name="btn_ver_expediente" string="Ver expediente" type="object"/>
                 </header>
                 <sheet>
                     <group>
