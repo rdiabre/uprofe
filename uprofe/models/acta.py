@@ -39,6 +39,10 @@ class Acta(models.Model):
     fNota_media = fields.Float(string="Nota media", compute='_compute_resumen', store=True, digits=(4, 2))
     fPorcentaje_aprobados = fields.Float(string="% de aprobados", compute='_compute_resumen', store=True)
 
+    _sql_constraints = [
+        ('num_acta_unique', 'unique("iNum_acta")', 'Ya existe un acta con este número.'),
+    ]
+
     @api.depends('iNum_acta', 'asignatura_id')
     def _compute_name(self):
         for record in self:
@@ -60,3 +64,42 @@ class Acta(models.Model):
             else:
                 record.fNota_media = 0
                 record.fPorcentaje_aprobados = 0
+
+    # La fecha del acta no puede ser futura
+    @api.constrains('dFecha')
+    def _check_fecha(self):
+        for record in self:
+            if record.dFecha > fields.Date.today():
+                raise models.ValidationError("La fecha del acta no puede ser posterior a hoy.")
+
+    # Un acta publicada tiene que estar firmada
+    @api.constrains('selEstado', 'binFirma')
+    def _check_firma(self):
+        for record in self:
+            if record.selEstado != 'borrador' and not record.binFirma:
+                raise models.ValidationError("El acta tiene que estar firmada para publicarla.")
+
+    # Un acta publicada tiene que tener al menos un alumno
+    @api.constrains('selEstado', 'linea_ids')
+    def _check_lineas(self):
+        for record in self:
+            if record.selEstado != 'borrador' and not record.linea_ids:
+                raise models.ValidationError("No se puede publicar un acta sin alumnos.")
+
+    # El profesor que firma tiene que dar alguna sesión de la asignatura
+    @api.constrains('profesor_id', 'asignatura_id')
+    def _check_profesor(self):
+        for record in self:
+            asignaturas = record.profesor_id.sesion_ids.mapped('asignatura_id')
+            if record.asignatura_id not in asignaturas:
+                raise models.ValidationError(f"{record.profesor_id.name} {record.profesor_id.sApellidos} no da ninguna sesión de {record.asignatura_id.name}.")
+
+    # No puede haber dos actas de la misma asignatura el mismo día
+    @api.constrains('asignatura_id', 'dFecha')
+    def _check_duplicada(self):
+        for record in self:
+            repetida = self.search([('id', '!=', record.id),
+                                    ('asignatura_id', '=', record.asignatura_id.id),
+                                    ('dFecha', '=', record.dFecha)], limit=1)
+            if repetida:
+                raise models.ValidationError(f"Ya existe el acta {repetida.iNum_acta} de esta asignatura en esa fecha.")
