@@ -49,6 +49,165 @@
                             <span t-attf-class="up-estado up-estado-{{o.selEstado}}" t-field="o.selEstado"/>
                         </div>
 
+                        <!-- DATOS DEL ACTA: asignatura (izquierda) y profesor (derecha) -->
+                        <div class="row up-bloque">
+                            <div class="col-6">
+                                <div class="up-caja">
+                                    <div class="up-caja-titulo">Asignatura</div>
+                                    <div class="up-dato-grande">
+                                        [<span t-field="o.asignatura_id.sCod_asig"/>] <span t-field="o.asignatura_id.name"/>
+                                    </div>
+                                    <table class="up-datos">
+                                        <tr><td class="up-etiqueta">Curso</td><td><span t-field="o.asignatura_id.iCurso"/>º</td></tr>
+                                        <tr><td class="up-etiqueta">Cuatrimestre</td><td><span t-field="o.asignatura_id.selCuatrimestre"/></td></tr>
+                                        <tr><td class="up-etiqueta">Créditos ECTS</td><td><span t-field="o.asignatura_id.fCreditos"/></td></tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="up-caja">
+                                    <div class="up-caja-titulo">Profesor responsable</div>
+                                    <div class="up-dato-grande">
+                                        <span t-field="o.profesor_id.name"/> <span t-field="o.profesor_id.sApellidos"/>
+                                    </div>
+                                    <table class="up-datos">
+                                        <tr><td class="up-etiqueta">Fecha del acta</td><td><span t-field="o.dFecha"/></td></tr>
+                                        <tr t-if="o.profesor_id.departamento_id">
+                                            <td class="up-etiqueta">Departamento</td><td><span t-field="o.profesor_id.departamento_id"/></td>
+                                        </tr>
+                                        <tr t-if="o.profesor_id.sDespacho">
+                                            <td class="up-etiqueta">Despacho</td><td><span t-field="o.profesor_id.sDespacho"/></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RESUMEN: cuatro tarjetas con los números del acta -->
+                        <div class="row up-bloque">
+                            <div class="col-3">
+                                <div class="up-tarjeta">
+                                    <div class="up-tarjeta-numero" t-esc="o.iNum_alumnos"/>
+                                    <div class="up-tarjeta-texto">Alumnos</div>
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="up-tarjeta up-tarjeta-verde">
+                                    <div class="up-tarjeta-numero" t-esc="o.iNum_aprobados"/>
+                                    <div class="up-tarjeta-texto">Aprobados</div>
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="up-tarjeta up-tarjeta-roja">
+                                    <div class="up-tarjeta-numero" t-esc="o.iNum_suspensos"/>
+                                    <div class="up-tarjeta-texto">Suspensos</div>
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="up-tarjeta up-tarjeta-azul">
+                                    <div class="up-tarjeta-numero" t-esc="'%.2f' % o.fNota_media"/>
+                                    <div class="up-tarjeta-texto">Nota media</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DISTRIBUCIÓN DE CALIFICACIONES: una barra por calificación, con el ancho en % -->
+                        <div class="up-seccion">Distribución de calificaciones</div>
+                        <t t-set="calificaciones" t-value="o.linea_ids.mapped('selCalificacion')"/>
+                        <table class="up-barras">
+                            <t t-foreach="[('suspenso', 'Suspenso'), ('aprobado', 'Aprobado'), ('notable', 'Notable'), ('sobresaliente', 'Sobresaliente'), ('matricula', 'Matrícula de honor')]" t-as="calificacion">
+                                <t t-set="cuantos" t-value="calificaciones.count(calificacion[0])"/>
+                                <tr>
+                                    <td class="up-barra-nombre" t-esc="calificacion[1]"/>
+                                    <td class="up-barra-fondo">
+                                        <div t-attf-class="up-barra up-barra-{{calificacion[0]}}"
+                                             t-attf-style="width: {{(cuantos * 100 / o.iNum_alumnos) if o.iNum_alumnos else 0}}%;"/>
+                                    </td>
+                                    <td class="up-barra-total"><t t-esc="cuantos"/></td>
+                                </tr>
+                            </t>
+                        </table>
+                        <p class="up-nota-pie">
+                            Porcentaje de aprobados: <strong><t t-esc="'%.1f' % o.fPorcentaje_aprobados"/> %</strong>
+                        </p>
+
+                        <!-- CALIFICACIONES -->
+                        <div class="up-seccion">Calificaciones</div>
+                        <table t-if="o.linea_ids" class="table table-sm up-tabla">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Nº</th>
+                                    <th>DNI</th>
+                                    <th>Alumno</th>
+                                    <th class="text-center">Expediente</th>
+                                    <th class="text-center">Convocatoria</th>
+                                    <th class="text-end">Nota</th>
+                                    <th class="text-center">Calificación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- sorted: por apellidos del alumno -->
+                                <tr t-foreach="o.linea_ids.sorted(key=lambda l: l.alumno_id.sApellidos or '')" t-as="linea">
+                                    <td class="text-center"><span t-field="linea.iNum_linea"/></td>
+                                    <td><span t-field="linea.alumno_id.sDni"/></td>
+                                    <td><span t-field="linea.alumno_id.sApellidos"/>, <span t-field="linea.alumno_id.name"/></td>
+                                    <td class="text-center"><span t-field="linea.expediente_id.iNum_expediente"/></td>
+                                    <td class="text-center"><t t-esc="linea.iConvocatoria"/>ª</td>
+                                    <td class="text-end up-nota"><t t-esc="'%.1f' % linea.fNota"/></td>
+                                    <td class="text-center">
+                                        <span t-attf-class="up-badge up-badge-{{linea.selCalificacion}}" t-field="linea.selCalificacion"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="" class="up-vacio">El acta todavía no tiene alumnos.</p>
+
+                        <!-- RECLAMACIONES (solo si hay) -->
+                        <t t-if="o.reclamacion_ids">
+                            <div class="up-seccion">Reclamaciones</div>
+                            <table class="table table-sm up-tabla up-tabla-secundaria">
+                                <thead>
+                                    <tr>
+                                        <th>Nº</th>
+                                        <th>Fecha</th>
+                                        <th>Alumno</th>
+                                        <th class="text-end">Nota al reclamar</th>
+                                        <th class="text-end">Nota nueva</th>
+                                        <th class="text-center">Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.reclamacion_ids" t-as="reclamacion">
+                                        <td><span t-field="reclamacion.iNum_reclamacion"/></td>
+                                        <td><span t-field="reclamacion.dFecha"/></td>
+                                        <td><span t-field="reclamacion.alumno_id.name"/> <span t-field="reclamacion.alumno_id.sApellidos"/></td>
+                                        <td class="text-end"><t t-esc="'%.1f' % reclamacion.fNota_anterior"/></td>
+                                        <td class="text-end"><t t-esc="'%.1f' % reclamacion.fNota_nueva"/></td>
+                                        <td class="text-center">
+                                            <span t-attf-class="up-estado up-estado-{{reclamacion.selEstado}}" t-field="reclamacion.selEstado"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <!-- FIRMA -->
+                        <div class="row up-firma-bloque">
+                            <div class="col-6 up-firma-texto">
+                                En Sevilla, a <span t-field="o.dFecha"/>.
+                                <br/>
+                                El profesor responsable da fe de las calificaciones de esta acta.
+                            </div>
+                            <div class="col-6">
+                                <div class="up-firma">
+                                    <img t-if="o.binFirma" t-att-src="image_data_uri(o.binFirma)" class="up-firma-imagen"/>
+                                    <div t-else="" class="up-firma-vacia">Pendiente de firma</div>
+                                    <div class="up-firma-nombre">
+                                        <span t-field="o.profesor_id.name"/> <span t-field="o.profesor_id.sApellidos"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </t>
             </t>
