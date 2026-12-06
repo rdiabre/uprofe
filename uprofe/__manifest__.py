@@ -129,6 +129,7 @@ Descripción del módulo
         'views/tribunal_tf_views.xml',
         'views/defensa_tf_views.xml',
         'views/departamento_views.xml',
+        'views/expediente_views.xml',
         'views/menu.xml'
     ],
     # only loaded in demonstration mode

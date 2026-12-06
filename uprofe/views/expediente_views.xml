@@ -1,0 +1,156 @@
+<odoo>
+    <!-- List -->
+    <record id="view_expediente_list" model="ir.ui.view">
+        <field name="name">uprofe.expediente.list</field>
+        <field name="model">uprofe.expediente</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="selEstado == 'cerrado'">
+                <field name="iNum_expediente"/>
+                <field name="alumno_id"/>
+                <field name="titulacion_id"/>
+                <field name="dFecha_apertura"/>
+                <field name="iNum_asignaturas"/>
+                <field name="fCreditos_superados" sum="Total de créditos"/>
+                <field name="fProgreso" widget="progressbar" optional="show"/>
+                <field name="selEstado" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_expediente_form" model="ir.ui.view">
+        <field name="name">uprofe.expediente.form</field>
+        <field name="model">uprofe.expediente</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="btn_submit_to_cerrado" string="Cerrar expediente" type="object" class="oe_highlight" invisible="selEstado != 'abierto'"/>
+                    <button name="btn_submit_to_abierto" string="Reabrir" type="object" invisible="selEstado != 'cerrado'"/>
+                    <button name="btn_actualizar_curso" string="Actualizar curso del alumno" type="object" invisible="selEstado != 'abierto'"/>
+                    <field name="selEstado" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Expediente">
+                            <field name="iNum_expediente"/>
+                            <field name="dFecha_apertura"/>
+                            <field name="alumno_id"/>
+                            <field name="titulacion_id"/>
+                        </group>
+                        <group string="Progreso">
+                            <field name="iNum_asignaturas"/>
+                            <field name="fCreditos_superados"/>
+                            <field name="fProgreso" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="asignaturas" string="Asignaturas superadas">
+                            <field name="asignatura_ids">
+                                <list>
+                                    <field name="sCod_asig"/>
+                                    <field name="name"/>
+                                    <field name="iCurso"/>
+                                    <field name="fCreditos" sum="Créditos"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search -->
+    <record id="view_expediente_search" model="ir.ui.view">
+        <field name="name">uprofe.expediente.search</field>
+        <field name="model">uprofe.expediente</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="alumno_id"/>
+                <field name="titulacion_id"/>
+                <field name="iNum_expediente"/>
+                <filter name="filtro_abiertos" string="Abiertos" domain="[('selEstado', '=', 'abierto')]"/>
+                <filter name="filtro_cerrados" string="Cerrados" domain="[('selEstado', '=', 'cerrado')]"/>
+                <separator/>
+                <filter name="filtro_mitad" string="Más de la mitad superada" domain="[('fProgreso', '&gt;=', 50)]"/>
+                <separator/>
+                <filter name="filtro_fecha" string="Fecha de apertura" date="dFecha_apertura"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="agrupar_titulacion" string="Titulación" context="{'group_by': 'titulacion_id'}"/>
+                    <filter name="agrupar_estado" string="Estado" context="{'group_by': 'selEstado'}"/>
+                    <filter name="agrupar_anio" string="Año de apertura" context="{'group_by': 'dFecha_apertura:year'}"/>
+                </group>
+                <!-- Búsqueda avanzada no vista en clase: panel lateral (searchpanel) con las titulaciones y el estado -->
+                <searchpanel>
+                    <field name="titulacion_id" icon="fa-graduation-cap" enable_counters="1"/>
+                    <field name="selEstado" string="Estado" select="multi" icon="fa-folder-open" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Vista avanzada: gráfico de barras con los expedientes de cada titulación, cada barra dividida por estado -->
+    <record id="view_expediente_graph" model="ir.ui.view">
+        <field name="name">uprofe.expediente.graph</field>
+        <field name="model">uprofe.expediente</field>
+        <field name="arch" type="xml">
+            <graph string="Expedientes por titulación" type="bar" stacked="1">
+                <field name="titulacion_id"/>
+                <field name="selEstado"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Herencia de vistas (Tema 5): se cambia el formulario de Alumno, que es de otro compañero, sin tocar su fichero.
+         Solo se añade (after e inside): lo que ya tenía se queda igual -->
+    <record id="view_alumno_form_expedientes" model="ir.ui.view">
+        <field name="name">uprofe.alumno.form.expedientes</field>
+        <field name="model">uprofe.alumno</field>
+        <field name="inherit_id" ref="view_alumno_form"/>
+        <field name="arch" type="xml">
+            <!-- after: el número de expedientes, detrás del curso actual -->
+            <xpath expr="//field[@name='iCursoActual']" position="after">
+                <field name="iNum_expedientes"/>
+            </xpath>
+            <!-- inside: una pestaña al final de la hoja con los expedientes del alumno -->
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page name="expedientes" string="Expedientes">
+                        <field name="expediente_ids" readonly="1">
+                            <list>
+                                <field name="iNum_expediente"/>
+                                <field name="titulacion_id"/>
+                                <field name="fCreditos_superados"/>
+                                <field name="selEstado" widget="badge"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Herencia con replace sobre el formulario de Persona: el DNI se cambia por el mismo campo pero de
+         solo lectura una vez guardada la persona, porque sus expedientes y actas la identifican por él -->
+    <record id="view_persona_form_dni" model="ir.ui.view">
+        <field name="name">uprofe.persona.form.dni</field>
+        <field name="model">uprofe.persona</field>
+        <field name="inherit_id" ref="view_persona_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sDni']" position="replace">
+                <field name="sDni" readonly="id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="expediente_list_action" model="ir.actions.act_window">
+        <field name="name">Expedientes</field>
+        <field name="res_model">uprofe.expediente</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="search_view_id" ref="view_expediente_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Abre el primer expediente</p>
+        </field>
+    </record>
+</odoo>
