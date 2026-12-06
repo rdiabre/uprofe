@@ -30,17 +30,17 @@ class Linea_investigacion(models.Model):
     @api.constrains('name')
     def _check_name_valido(self):
         for record in self:
-            if len((record.name or '').strip() == 0):
+            if len((record.name or '').strip()) == 0:
                 raise ValidationError("El código de la línea de investigación no puede estar vacío.")
     
     @api.constrains('sNombre')
     def _check_nombre_valido(self):
         for record in self:
-            if len((record.sNombre or '').strip() == 0):
+            if len((record.sNombre or '').strip()) == 0:
                 raise ValidationError("El nombre de la línea de investigación no puede estar vacío.")
     
     @api.constrains('sDescripcion')
-    def _check_nombre_valido(self):
+    def _check_descripcion_valida(self):
         for record in self:
-            if len((record.sDescripcion or '').strip() == 0):
+            if len((record.sDescripcion or '').strip()) == 0:
                 raise ValidationError("La descripción de la línea de investigación no puede estar vacía.")
