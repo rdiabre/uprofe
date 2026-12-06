@@ -17,6 +17,17 @@ class convocatoria(models.Model):
     tipo_convocatoria_id = fields.Many2one('uprofe.tipo_convocatoria', string="Tipo de convocatoria", required=True)
     estado_convocatoria_id = fields.Many2one('uprofe.estado_convocatoria', string="Estado", required=True)
 
+    iDiasRestantes = fields.Integer(string="Días para el cierre", compute='_compute_dias_restantes')
+
+    @api.depends('dtFechaCierre')
+    def _compute_dias_restantes(self):
+        hoy = fields.Date.context_today(self)
+        for record in self:
+            if record.dtFechaCierre:
+                record.iDiasRestantes = max((record.dtFechaCierre - hoy).days, 0)
+            else:
+                record.iDiasRestantes = 0
+                
     @api.constrains('name')
     def _check_name_unique(self):
         for record in self:
