@@ -29,6 +29,8 @@ class Acta(models.Model):
     profesor_id = fields.Many2one('uprofe.profesor', string="Profesor", required=True, ondelete='restrict')
     # Un acta contiene las notas de sus alumnos (1,N)
     linea_ids = fields.One2many('uprofe.linea_acta', 'acta_id', string="Notas")
+    # Y puede recibir reclamaciones (0,N)
+    reclamacion_ids = fields.One2many('uprofe.reclamacion', 'acta_id', string="Reclamaciones")
 
     # Campos calculados (store=True para poder usarlos en los filtros y en el informe)
     # Nombre que se muestra al elegir el acta: "Acta 4 - Bases de Datos"
@@ -38,6 +40,7 @@ class Acta(models.Model):
     iNum_suspensos = fields.Integer(string="Suspensos", compute='_compute_resumen', store=True)
     fNota_media = fields.Float(string="Nota media", compute='_compute_resumen', store=True, digits=(4, 2))
     fPorcentaje_aprobados = fields.Float(string="% de aprobados", compute='_compute_resumen', store=True)
+    iNum_pendientes = fields.Integer(string="Reclamaciones pendientes", compute='_compute_pendientes')
 
     _sql_constraints = [
         ('num_acta_unique', 'unique("iNum_acta")', 'Ya existe un acta con este número.'),
@@ -64,6 +67,11 @@ class Acta(models.Model):
             else:
                 record.fNota_media = 0
                 record.fPorcentaje_aprobados = 0
+
+    @api.depends('reclamacion_ids', 'reclamacion_ids.selEstado')
+    def _compute_pendientes(self):
+        for record in self:
+            record.iNum_pendientes = len(record.reclamacion_ids.filtered(lambda r: r.selEstado == 'pendiente'))
 
     # La fecha del acta no puede ser futura
     @api.constrains('dFecha')
@@ -155,6 +163,9 @@ class Acta(models.Model):
             # Botón
             if record.selEstado != 'publicada':
                 raise models.ValidationError("Solo se puede cerrar un acta publicada.")
+            # FK: no puede quedar ninguna reclamación sin resolver
+            if record.iNum_pendientes:
+                raise models.ValidationError(f"El acta tiene {record.iNum_pendientes} reclamaciones pendientes.")
         self.write({'selEstado': 'cerrada'})
 
     # Volver a borrador para corregir alguna nota (un acta cerrada ya no)
@@ -163,6 +174,9 @@ class Acta(models.Model):
             # Botón
             if record.selEstado != 'publicada':
                 raise models.ValidationError("Solo se puede pasar a borrador un acta publicada.")
+            # FK: si ya hay reclamaciones, las notas se cambian con ellas
+            if record.reclamacion_ids:
+                raise models.ValidationError("El acta tiene reclamaciones: las notas se cambian desde ellas.")
         self.write({'selEstado': 'borrador'})
 
     # Vaciar el acta (deshacer "Cargar alumnos") si todavía no hay ninguna nota puesta

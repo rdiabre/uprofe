@@ -47,6 +47,7 @@
                             <field name="iNum_suspensos"/>
                             <field name="fNota_media"/>
                             <field name="fPorcentaje_aprobados" widget="progressbar"/>
+                            <field name="iNum_pendientes"/>
                         </group>
                     </group>
                     <notebook>
@@ -59,6 +60,17 @@
                                     <field name="fNota"/>
                                     <field name="selCalificacion"/>
                                     <field name="iConvocatoria" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="reclamaciones" string="Reclamaciones">
+                            <field name="reclamacion_ids" readonly="1">
+                                <list>
+                                    <field name="iNum_reclamacion"/>
+                                    <field name="dFecha"/>
+                                    <field name="alumno_id"/>
+                                    <field name="fNota_anterior"/>
+                                    <field name="selEstado" widget="badge"/>
                                 </list>
                             </field>
                         </page>
