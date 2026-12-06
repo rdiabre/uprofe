@@ -140,5 +140,11 @@ Descripción del módulo
     'demo': [
 
     ],
+    'assets': {
+        # Hoja de estilos del informe del acta
+        'web.report_assets_common': [
+            'uprofe/static/src/css/uprofe_report.css',
+        ],
+    },
     'application': True,
 }
