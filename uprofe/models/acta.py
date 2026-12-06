@@ -193,3 +193,11 @@ class Acta(models.Model):
                 raise models.ValidationError("Ya hay notas puestas: quita a mano los alumnos que sobren.")
         # (5,): quita todas las líneas. Como una línea no existe sin su acta (ondelete='cascade'), se borran
         self.write({'linea_ids': [(5,)]})
+
+    # Imprimir el acta en PDF (el informe está en reports/)
+    def action_print_acta(self):
+        self.ensure_one()
+        # Botón: un acta en borrador todavía no se imprime
+        if self.selEstado == 'borrador':
+            raise models.ValidationError("Publica el acta antes de imprimirla.")
+        return self.env.ref('uprofe.action_acta_report').report_action(self)

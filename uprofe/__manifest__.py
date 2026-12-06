@@ -18,7 +18,7 @@ Descripción del módulo
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'maintenance', 'resource'],
+    'depends': ['base', 'web', 'maintenance', 'resource'],
 
     # always loaded
     'data': [
@@ -53,6 +53,7 @@ Descripción del módulo
         'reports/reports.xml',
         'reports/financiacion_report.xml',
         'reports/proyecto_investigacion_report.xml',
+        'reports/acta_report.xml',
         #Vistas
         'views/titulacion_views.xml',
         'views/estado_convenio_views.xml',
@@ -139,5 +140,11 @@ Descripción del módulo
     'demo': [
 
     ],
+    'assets': {
+        # Hoja de estilos del informe del acta
+        'web.report_assets_common': [
+            'uprofe/static/src/css/uprofe_report.css',
+        ],
+    },
     'application': True,
 }

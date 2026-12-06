@@ -1,0 +1,273 @@
+/* Estilos de los informes del módulo uprofe.
+   Se cargan en el bundle web.report_assets_common (ver __manifest__.py -> assets).
+   Todas las clases empiezan por "up-" para no chocar con las de Odoo ni con las de Bootstrap. */
+
+/* ------------------------------------------------------------------
+   Colores del informe (verde de la UPO y colores de las calificaciones)
+   ------------------------------------------------------------------ */
+.up-report,
+.up-header,
+.up-footer {
+    font-family: Helvetica, Arial, sans-serif;
+    color: #333333;
+}
+
+/* ------------------------------------------------------------------
+   Cabecera y pie (se repiten en todas las páginas)
+   ------------------------------------------------------------------ */
+.up-header {
+    border-bottom: 3px solid #00694b;
+    padding-bottom: 6px;
+}
+.up-logo {
+    max-height: 45px;
+}
+.up-header-titulo {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00694b;
+}
+.up-header-subtitulo {
+    font-size: 11px;
+    color: #777777;
+}
+.up-footer {
+    border-top: 1px solid #cccccc;
+    padding-top: 4px;
+    font-size: 10px;
+    color: #777777;
+}
+
+/* ------------------------------------------------------------------
+   Título del acta y estado
+   ------------------------------------------------------------------ */
+.up-titulo {
+    margin: 10px 0 18px 0;
+    padding: 12px 16px;
+    background-color: #00694b;
+    color: #ffffff;
+    border-radius: 6px;
+}
+.up-titulo-texto {
+    display: inline-block;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+.up-titulo .up-estado {
+    float: right;
+    margin-top: 4px;
+    border: 1px solid #ffffff;
+}
+.up-estado {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.up-estado-borrador,
+.up-estado-pendiente {
+    background-color: #fff3cd;
+    color: #856404;
+}
+.up-estado-publicada,
+.up-estado-aceptada {
+    background-color: #d4edda;
+    color: #155724;
+}
+.up-estado-cerrada,
+.up-estado-rechazada {
+    background-color: #e2e3e5;
+    color: #383d41;
+}
+
+/* ------------------------------------------------------------------
+   Cajas con los datos de la asignatura y del profesor
+   ------------------------------------------------------------------ */
+.up-bloque {
+    margin-bottom: 16px;
+}
+.up-caja {
+    border: 1px solid #d0d7d4;
+    border-left: 5px solid #00694b;
+    border-radius: 6px;
+    padding: 10px 14px;
+    background-color: #f7faf9;
+    min-height: 120px;
+}
+.up-caja-titulo {
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #00694b;
+    margin-bottom: 4px;
+}
+.up-dato-grande {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+.up-datos td {
+    padding: 2px 12px 2px 0;
+    font-size: 12px;
+}
+.up-etiqueta {
+    color: #777777;
+}
+
+/* ------------------------------------------------------------------
+   Tarjetas del resumen
+   ------------------------------------------------------------------ */
+.up-tarjeta {
+    text-align: center;
+    border: 1px solid #d0d7d4;
+    border-top: 5px solid #6c757d;
+    border-radius: 6px;
+    padding: 10px 4px;
+}
+.up-tarjeta-numero {
+    font-size: 26px;
+    font-weight: bold;
+    color: #6c757d;
+}
+.up-tarjeta-texto {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #777777;
+}
+.up-tarjeta-verde { border-top-color: #28a745; }
+.up-tarjeta-verde .up-tarjeta-numero { color: #28a745; }
+.up-tarjeta-roja { border-top-color: #dc3545; }
+.up-tarjeta-roja .up-tarjeta-numero { color: #dc3545; }
+.up-tarjeta-azul { border-top-color: #007bff; }
+.up-tarjeta-azul .up-tarjeta-numero { color: #007bff; }
+
+/* ------------------------------------------------------------------
+   Títulos de sección
+   ------------------------------------------------------------------ */
+.up-seccion {
+    font-size: 15px;
+    font-weight: bold;
+    color: #00694b;
+    border-bottom: 2px solid #00694b;
+    padding-bottom: 3px;
+    margin: 18px 0 8px 0;
+}
+.up-nota-pie {
+    font-size: 12px;
+    color: #555555;
+}
+.up-vacio {
+    font-style: italic;
+    color: #999999;
+}
+
+/* ------------------------------------------------------------------
+   Gráfico de barras de la distribución de calificaciones
+   ------------------------------------------------------------------ */
+.up-barras {
+    width: 100%;
+    font-size: 12px;
+}
+.up-barras td {
+    padding: 3px 0;
+}
+.up-barra-nombre {
+    width: 22%;
+}
+.up-barra-fondo {
+    width: 70%;
+    background-color: #eeeeee;
+    border-radius: 4px;
+}
+.up-barra {
+    height: 14px;
+    border-radius: 4px;
+}
+.up-barra-total {
+    width: 8%;
+    text-align: right;
+    font-weight: bold;
+}
+
+/* Un color para cada calificación (barras y etiquetas de la tabla) */
+.up-barra-suspenso, .up-badge-suspenso { background-color: #dc3545; }
+.up-barra-aprobado, .up-badge-aprobado { background-color: #fd7e14; }
+.up-barra-notable, .up-badge-notable { background-color: #17a2b8; }
+.up-barra-sobresaliente, .up-badge-sobresaliente { background-color: #28a745; }
+.up-barra-matricula, .up-badge-matricula { background-color: #6f42c1; }
+
+/* ------------------------------------------------------------------
+   Tablas
+   ------------------------------------------------------------------ */
+.up-tabla {
+    font-size: 12px;
+    border: 1px solid #d0d7d4;
+}
+.up-tabla thead th {
+    background-color: #00694b;
+    color: #ffffff;
+    border-color: #00694b;
+}
+.up-tabla-secundaria thead th {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+/* Filas alternas en gris */
+.up-tabla tbody tr:nth-child(even) td {
+    background-color: #f2f5f4;
+}
+/* Que una fila no se parta entre dos páginas */
+.up-tabla tr {
+    page-break-inside: avoid;
+}
+.up-nota {
+    font-weight: bold;
+    font-size: 13px;
+}
+.up-badge {
+    display: inline-block;
+    min-width: 90px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* ------------------------------------------------------------------
+   Firma
+   ------------------------------------------------------------------ */
+.up-firma-bloque {
+    margin-top: 30px;
+    page-break-inside: avoid;
+}
+.up-firma-texto {
+    font-size: 12px;
+    padding-top: 40px;
+}
+.up-firma {
+    border: 1px dashed #999999;
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+}
+.up-firma-imagen {
+    max-height: 90px;
+    max-width: 100%;
+}
+.up-firma-vacia {
+    height: 70px;
+    line-height: 70px;
+    color: #bbbbbb;
+    font-style: italic;
+}
+.up-firma-nombre {
+    border-top: 1px solid #333333;
+    margin-top: 6px;
+    padding-top: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
