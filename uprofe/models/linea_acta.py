@@ -23,6 +23,9 @@ class LineaActa(models.Model):
     # Número de línea dentro del acta (1, 2, 3...). Es calculado: no se puede repetir ni hay que escribirlo
     iNum_linea = fields.Integer(string="Línea", compute='_compute_num_linea', store=True)
 
+    # Nombre de la línea para que se lea bien en los desplegables (por ejemplo, en las reclamaciones)
+    name = fields.Char(string="Alumno y nota", compute='_compute_name', store=True)
+
     # Datos del acta y del expediente que se copian en la línea (store=True para poder agrupar y filtrar por ellos)
     alumno_id = fields.Many2one('uprofe.alumno', string="Alumno", compute='_compute_datos', store=True)
     asignatura_id = fields.Many2one('uprofe.asignatura', string="Asignatura", compute='_compute_datos', store=True)
@@ -54,6 +57,14 @@ class LineaActa(models.Model):
             record.asignatura_id = record.acta_id.asignatura_id
             record.profesor_id = record.acta_id.profesor_id
             record.selEstado_acta = record.acta_id.selEstado
+
+    @api.depends('alumno_id', 'fNota')
+    def _compute_name(self):
+        for record in self:
+            alumno = ''
+            if record.alumno_id:
+                alumno = f"{record.alumno_id.name} {record.alumno_id.sApellidos}"
+            record.name = f"{alumno} ({record.fNota})"
 
     # Posición de la línea entre las del acta
     @api.depends('acta_id.linea_ids')
