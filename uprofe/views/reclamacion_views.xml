@@ -24,6 +24,9 @@
         <field name="arch" type="xml">
             <form>
                 <header>
+                    <button name="btn_submit_to_aceptada" string="Aceptar" type="object" class="oe_highlight" invisible="selEstado != 'pendiente'"/>
+                    <button name="btn_submit_to_rechazada" string="Rechazar" type="object" invisible="selEstado != 'pendiente'"/>
+                    <button name="btn_submit_to_pendiente" string="Volver a pendiente" type="object" invisible="selEstado == 'pendiente'"/>
                     <field name="selEstado" widget="statusbar"/>
                 </header>
                 <sheet>

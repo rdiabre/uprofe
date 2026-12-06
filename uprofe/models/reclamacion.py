@@ -144,3 +144,61 @@ class Reclamacion(models.Model):
                                     ('selEstado', '=', 'pendiente')], limit=1)
                 if otra:
                     raise models.ValidationError(f"Este alumno ya tiene pendiente la {otra.name}.")
+
+    """REGLAS DE NEGOCIO (botones de la cabecera). Como en los btn_submit del gym, pero antes de escribir
+    se valida: los atributos sencillos, las claves ajenas (FK) y el estado (si el botón se puede pulsar).
+    No se usa create() ni unlink(): todo se hace con write() y las tuplas del Tema 6"""
+
+    # Aceptar la reclamación: se cambia la nota en el acta (workflow como en el gym, EPD 5)
+    def btn_submit_to_aceptada(self):
+        for record in self:
+            # Botón
+            if record.selEstado != 'pendiente':
+                raise models.ValidationError(f"La {record.name} ya está resuelta.")
+            # Atributos sencillos
+            if not record.sResolucion or record.sResolucion.strip() == '':
+                raise models.ValidationError("Escribe la resolución antes de aceptar la reclamación.")
+            if record.fNota_nueva == record.fNota_actual:
+                raise models.ValidationError("La nota nueva es igual a la que ya tiene.")
+            # FK
+            if not record.profesor_id:
+                raise models.ValidationError("Indica el profesor que resuelve la reclamación.")
+            if record.acta_id.selEstado == 'cerrada':
+                raise models.ValidationError(f"El {record.acta_id.name} está cerrada.")
+            if record.linea_id.expediente_id.selEstado == 'cerrado':
+                raise models.ValidationError(f"El {record.linea_id.expediente_id.name} está cerrado.")
+            # Si pasa de suspenso a aprobado (o al revés), también cambia el expediente
+            cambia = (record.fNota_actual >= NOTA_APROBADO) != (record.fNota_nueva >= NOTA_APROBADO)
+            record.write({'selEstado': 'aceptada'})
+            # write en la línea del acta a través de la FK
+            record.linea_id.write({'fNota': record.fNota_nueva})
+            if cambia:
+                # Regla de negocio de la línea: pone o quita la asignatura del expediente
+                record.linea_id.btn_actualizar_expediente()
+
+    # Rechazar la reclamación: la nota no cambia
+    def btn_submit_to_rechazada(self):
+        for record in self:
+            # Botón
+            if record.selEstado != 'pendiente':
+                raise models.ValidationError(f"La {record.name} ya está resuelta.")
+            # Atributo sencillo
+            if not record.sResolucion or record.sResolucion.strip() == '':
+                raise models.ValidationError("Escribe la resolución antes de rechazar la reclamación.")
+        self.write({'selEstado': 'rechazada'})
+
+    # Volver a pendiente (si se resolvió por error). Si se había aceptado, vuelve la nota que tenía al reclamar
+    def btn_submit_to_pendiente(self):
+        for record in self:
+            # Botón
+            if record.selEstado == 'pendiente':
+                raise models.ValidationError(f"La {record.name} ya está pendiente.")
+            # FK
+            if record.acta_id.selEstado == 'cerrada':
+                raise models.ValidationError(f"El {record.acta_id.name} está cerrada.")
+            if record.selEstado == 'aceptada':
+                cambia = (record.fNota_actual >= NOTA_APROBADO) != (record.fNota_anterior >= NOTA_APROBADO)
+                record.linea_id.write({'fNota': record.fNota_anterior})
+                if cambia:
+                    record.linea_id.btn_actualizar_expediente()
+            record.write({'selEstado': 'pendiente'})
