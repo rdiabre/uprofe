@@ -43,3 +43,38 @@ class convenio(models.Model):
         for record in self:
             if record.dFechaFin < record.dFechaFirma:
                 raise ValidationError("La fecha de fin no puede ser anterior a la fecha de firma.")
+
+    @api.constrains('dFechaFirma', 'dFechaFin')
+    def _check_duracion_minima(self):
+        for record in self:
+            if record.dFechaFirma and record.dFechaFin \
+                    and (record.dFechaFin - record.dFechaFirma).days < 30:
+                raise ValidationError("El convenio debe tener una duración mínima de 30 días.")
+
+    @api.constrains('dFechaFirma', 'dFechaFin')
+    def _check_duracion_maxima(self):
+        for record in self:
+            if record.dFechaFirma and record.dFechaFin \
+                    and (record.dFechaFin - record.dFechaFirma).days > 3650:
+                raise ValidationError("El convenio no puede tener una duración superior a 10 años.")
+
+    def write(self, vals):
+        if vals.get('name'):
+            vals['name'] = vals['name'].strip().upper()
+        if 'dFechaFirma' in vals:
+            nueva = fields.Date.to_date(vals['dFechaFirma'])
+            for record in self.filtered('bVigente'):
+                if nueva != record.dFechaFirma:
+                    raise ValidationError("No se puede cambiar la fecha de firma de un convenio vigente.")
+        return super().write(vals)
+
+    def unlink(self):
+        for record in self:
+            if record.bVigente:
+                raise ValidationError("No se puede eliminar el convenio %s porque está vigente." % record.name)
+        return super().unlink()
+
+    @api.onchange('dFechaFirma')
+    def _onchange_fecha_firma(self):
+        if self.dFechaFirma and (not self.dFechaFin or self.dFechaFin < self.dFechaFirma):
+            self.dFechaFin = fields.Date.add(self.dFechaFirma, years=1)
