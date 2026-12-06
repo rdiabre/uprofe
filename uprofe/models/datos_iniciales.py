@@ -33,6 +33,9 @@ CLAVES_NATURALES = [
     ('uprofe.movilidad', [['sNum_movilidad']]),
     ('uprofe.learning_agreement', [['sNum_la']]),
     ('uprofe.la_linea', [['learning_agreement_id:id', 'iNum_linea']]),
+    ('uprofe.direccion', [['name']]),
+    ('uprofe.departamento', [['sCod_departamento'], ['name']]),
+    ('uprofe.titulacion', [['sCod_titulacion'], ['name']]),
 ]
 
 
