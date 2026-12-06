@@ -5,6 +5,9 @@
         <field name="model">uprofe.solicitud</field>
         <field name="arch" type="xml">
             <list>
+                <header>
+                    <button name="action_analizar" type="object" string="Analizar solicitudes"/>
+                </header>
                 <field name="name"/>
                 <field name="dFechaSolicitud"/>
                 <field name="tipo_solicitud_id"/>
