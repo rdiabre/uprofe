@@ -189,6 +189,9 @@ class Persona(models.Model):
             # FK: si imparte sesiones, antes hay que quitárselas
             if record.profesor_ids.sesion_ids:
                 raise models.ValidationError(f"{record.name} {record.sApellidos} imparte sesiones: quítaselas antes.")
+            # FK: si está en algún tribunal, antes hay que sacarlo
+            if self.env['uprofe.tribunal_tf'].search_count([('profesor_ids', 'in', record.profesor_ids.ids)]):
+                raise models.ValidationError(f"{record.name} {record.sApellidos} está en algún tribunal: sácalo antes.")
             # (2, id): borra el profesor de la base de datos (en lugar de unlink)
             record.write({'profesor_ids': [(2, record.profesor_ids.id)]})
 
