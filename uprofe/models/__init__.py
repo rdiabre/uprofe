@@ -90,3 +90,4 @@ from . import seguimiento_alu_int
 from . import trabajo_final
 from . import expediente
 from . import acta
+from . import linea_acta

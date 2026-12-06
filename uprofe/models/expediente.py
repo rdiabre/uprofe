@@ -31,6 +31,8 @@ class Expediente(models.Model):
     titulacion_id = fields.Many2one('uprofe.titulacion', string="Titulación", required=True, ondelete='restrict')
     # Asignaturas superadas que se registran en el expediente (N a M)
     asignatura_ids = fields.Many2many('uprofe.asignatura', string="Asignaturas superadas")
+    # Notas del alumno en las actas (1,N)
+    linea_ids = fields.One2many('uprofe.linea_acta', 'expediente_id', string="Calificaciones")
 
     # Campos calculados (store=True para poder usarlos en el gráfico y en los filtros)
     # Nombre que se muestra al elegir el expediente: "Exp. 3 - Ana Ruiz García"

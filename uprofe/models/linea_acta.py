@@ -1,0 +1,86 @@
+# -*- coding: utf-8 -*-
+
+from odoo import models, fields, api
+
+NOTA_APROBADO = 5
+NOTA_MAXIMA = 10
+
+
+class LineaActa(models.Model):
+    _name = 'uprofe.linea_acta'
+    _description = 'UPROFE Línea de acta'
+    _order = 'acta_id, id'
+
+    # La línea es de un acta (entidad débil: si se borra el acta, se borran sus líneas)
+    acta_id = fields.Many2one('uprofe.acta', string="Acta", required=True, ondelete='cascade')
+    expediente_id = fields.Many2one('uprofe.expediente', string="Expediente", required=True, ondelete='restrict')
+    convocatoria_id = fields.Many2one('uprofe.convocatoria_asignatura', string="Convocatoria")
+    fNota = fields.Float(string="Nota", required=True, default=0, digits=(3, 1))
+    # Número de línea dentro del acta (1, 2, 3...). Es calculado: no se puede repetir ni hay que escribirlo
+    iNum_linea = fields.Integer(string="Línea", compute='_compute_num_linea', store=True)
+
+    # Datos del acta y del expediente que se copian en la línea (store=True para poder agrupar y filtrar por ellos)
+    alumno_id = fields.Many2one('uprofe.alumno', string="Alumno", compute='_compute_datos', store=True)
+    asignatura_id = fields.Many2one('uprofe.asignatura', string="Asignatura", compute='_compute_datos', store=True)
+    profesor_id = fields.Many2one('uprofe.profesor', string="Profesor", compute='_compute_datos', store=True)
+    selEstado_acta = fields.Selection([('borrador', 'Borrador'),
+                                       ('publicada', 'Publicada'),
+                                       ('cerrada', 'Cerrada')],
+                                      string="Estado del acta", compute='_compute_datos', store=True)
+
+    # Campos calculados
+    selCalificacion = fields.Selection([('suspenso', 'Suspenso'),
+                                        ('aprobado', 'Aprobado'),
+                                        ('notable', 'Notable'),
+                                        ('sobresaliente', 'Sobresaliente'),
+                                        ('matricula', 'Matrícula de honor')],
+                                       string="Calificación", compute='_compute_calificacion', store=True)
+    # Veces que el alumno se ha examinado de la asignatura (contando esta)
+    iConvocatoria = fields.Integer(string="Nº de convocatoria", compute='_compute_convocatoria')
+
+    # Un alumno solo puede estar una vez en cada acta
+    _sql_constraints = [
+        ('acta_alumno_unique', 'unique(acta_id, alumno_id)', 'Este alumno ya está en el acta.'),
+    ]
+
+    @api.depends('expediente_id.alumno_id', 'acta_id.asignatura_id', 'acta_id.profesor_id', 'acta_id.selEstado')
+    def _compute_datos(self):
+        for record in self:
+            record.alumno_id = record.expediente_id.alumno_id
+            record.asignatura_id = record.acta_id.asignatura_id
+            record.profesor_id = record.acta_id.profesor_id
+            record.selEstado_acta = record.acta_id.selEstado
+
+    # Posición de la línea entre las del acta
+    @api.depends('acta_id.linea_ids')
+    def _compute_num_linea(self):
+        for record in self:
+            record.iNum_linea = 0
+            numero = 1
+            for linea in record.acta_id.linea_ids:
+                if linea == record:
+                    record.iNum_linea = numero
+                numero += 1
+
+    @api.depends('fNota')
+    def _compute_calificacion(self):
+        for record in self:
+            if record.fNota < NOTA_APROBADO:
+                record.selCalificacion = 'suspenso'
+            elif record.fNota < 7:
+                record.selCalificacion = 'aprobado'
+            elif record.fNota < 9:
+                record.selCalificacion = 'notable'
+            elif record.fNota < NOTA_MAXIMA:
+                record.selCalificacion = 'sobresaliente'
+            else:
+                record.selCalificacion = 'matricula'
+
+    # Busca las líneas del mismo alumno y asignatura en actas de esa fecha o anteriores
+    @api.depends('alumno_id', 'asignatura_id', 'acta_id.dFecha')
+    def _compute_convocatoria(self):
+        for record in self:
+            anteriores = self.search([('alumno_id', '=', record.alumno_id.id),
+                                      ('asignatura_id', '=', record.asignatura_id.id),
+                                      ('acta_id.dFecha', '<=', record.acta_id.dFecha)])
+            record.iConvocatoria = len(anteriores)
