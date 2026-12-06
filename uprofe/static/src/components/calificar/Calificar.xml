@@ -14,6 +14,10 @@
                         </option>
                     </select>
                 </div>
+                <div class="col-lg-6 text-end mt-4" t-if="state.acta">
+                    <button class="btn btn-outline-primary me-2" t-on-click="cargarAlumnos">Cargar alumnos</button>
+                    <button class="btn btn-primary" t-on-click="publicar">Publicar acta</button>
+                </div>
             </div>
 
             <t t-if="state.acta">
@@ -51,7 +55,7 @@
                             </tbody>
                         </table>
                         <p t-if="state.lineaList.length == 0" class="text-muted">
-                            El acta no tiene alumnos todavía.
+                            El acta no tiene alumnos: pulsa "Cargar alumnos".
                         </p>
                     </div>
                 </div>

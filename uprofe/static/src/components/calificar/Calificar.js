@@ -15,6 +15,7 @@ class CalificarComponente extends Component {
             lineaList: [],      // notas del acta elegida
         })
         this.orm = useService("orm")
+        this.notification = useService("notification")
         this.calificaciones = {suspenso: "Suspenso", aprobado: "Aprobado", notable: "Notable",
                                sobresaliente: "Sobresaliente", matricula: "Matrícula de honor"}
 
@@ -51,6 +52,22 @@ class CalificarComponente extends Component {
     async updateNota(e, linea) {
         await this.orm.write("uprofe.linea_acta", [linea.id], {fNota: e.target.value})
         await this.getLineas()
+    }
+
+    // Llama al botón "Cargar alumnos" del acta: llamada RPC a un método del modelo (Parte V: integración con el backend)
+    async cargarAlumnos() {
+        await this.orm.call("uprofe.acta", "btn_cargar_alumnos", [[parseInt(this.state.actaId)]])
+        await this.getLineas()
+        await this.getActas()
+    }
+
+    // Llama al botón "Publicar" del acta. Al publicarse ya no está en borrador: desaparece del desplegable
+    async publicar() {
+        await this.orm.call("uprofe.acta", "btn_submit_to_publicada", [[parseInt(this.state.actaId)]])
+        this.notification.add("Acta publicada. Las asignaturas aprobadas se han añadido a los expedientes.", {type: "success"})
+        this.state.actaId = ""
+        await this.getLineas()
+        await this.getActas()
     }
 
     // Clase de la fila según la nota
