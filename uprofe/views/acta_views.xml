@@ -1,0 +1,119 @@
+<odoo>
+    <!-- List -->
+    <record id="view_acta_list" model="ir.ui.view">
+        <field name="name">uprofe.acta.list</field>
+        <field name="model">uprofe.acta</field>
+        <field name="arch" type="xml">
+            <list decoration-info="selEstado == 'borrador'" decoration-muted="selEstado == 'cerrada'">
+                <field name="iNum_acta"/>
+                <field name="dFecha"/>
+                <field name="asignatura_id"/>
+                <field name="profesor_id"/>
+                <field name="iNum_alumnos" sum="Alumnos"/>
+                <field name="iNum_aprobados" optional="show"/>
+                <field name="iNum_suspensos" optional="show"/>
+                <field name="fNota_media"/>
+                <field name="fPorcentaje_aprobados" optional="hide"/>
+                <field name="selEstado" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_acta_form" model="ir.ui.view">
+        <field name="name">uprofe.acta.form</field>
+        <field name="model">uprofe.acta</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="selEstado" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Acta">
+                            <field name="iNum_acta"/>
+                            <field name="dFecha"/>
+                            <field name="asignatura_id"/>
+                            <field name="profesor_id"/>
+                        </group>
+                        <group string="Resumen">
+                            <field name="iNum_alumnos"/>
+                            <field name="iNum_aprobados"/>
+                            <field name="iNum_suspensos"/>
+                            <field name="fNota_media"/>
+                            <field name="fPorcentaje_aprobados" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="notas" string="Notas">
+                            <!-- Las notas solo se escriben con el acta en borrador -->
+                            <field name="linea_ids" readonly="selEstado != 'borrador'">
+                                <list editable="bottom" decoration-danger="fNota &lt; 5" decoration-success="fNota &gt;= 5">
+                                    <field name="iNum_linea"/>
+                                    <field name="expediente_id"/>
+                                    <field name="fNota"/>
+                                    <field name="selCalificacion"/>
+                                    <field name="iConvocatoria" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="firma" string="Firma">
+                            <!-- widget signature: el profesor firma con el ratón -->
+                            <field name="binFirma" widget="signature" nolabel="1" readonly="selEstado != 'borrador'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search -->
+    <record id="view_acta_search" model="ir.ui.view">
+        <field name="name">uprofe.acta.search</field>
+        <field name="model">uprofe.acta</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="asignatura_id"/>
+                <field name="profesor_id"/>
+                <field name="iNum_acta"/>
+                <filter name="filtro_borrador" string="En borrador" domain="[('selEstado', '=', 'borrador')]"/>
+                <filter name="filtro_publicadas" string="Publicadas" domain="[('selEstado', '=', 'publicada')]"/>
+                <filter name="filtro_cerradas" string="Cerradas" domain="[('selEstado', '=', 'cerrada')]"/>
+                <separator/>
+                <filter name="filtro_pocos_aprobados" string="Menos de la mitad aprobados" domain="[('fPorcentaje_aprobados', '&lt;', 50)]"/>
+                <separator/>
+                <filter name="filtro_fecha" string="Fecha" date="dFecha"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="agrupar_asignatura" string="Asignatura" context="{'group_by': 'asignatura_id'}"/>
+                    <filter name="agrupar_profesor" string="Profesor" context="{'group_by': 'profesor_id'}"/>
+                    <filter name="agrupar_estado" string="Estado" context="{'group_by': 'selEstado'}"/>
+                    <filter name="agrupar_mes" string="Mes" context="{'group_by': 'dFecha:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Vista avanzada: calendario mensual de actas, un color por asignatura -->
+    <record id="view_acta_calendar" model="ir.ui.view">
+        <field name="name">uprofe.acta.calendar</field>
+        <field name="model">uprofe.acta</field>
+        <field name="arch" type="xml">
+            <calendar string="Actas" date_start="dFecha" color="asignatura_id" mode="month" quick_create="0">
+                <field name="asignatura_id"/>
+                <field name="profesor_id"/>
+                <field name="selEstado"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="acta_list_action" model="ir.actions.act_window">
+        <field name="name">Actas</field>
+        <field name="res_model">uprofe.acta</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="search_view_id" ref="view_acta_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea la primera acta</p>
+        </field>
+    </record>
+</odoo>
