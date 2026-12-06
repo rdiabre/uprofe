@@ -1,0 +1,93 @@
+<odoo>
+    <!-- List -->
+    <record id="view_linea_acta_list" model="ir.ui.view">
+        <field name="name">uprofe.linea_acta.list</field>
+        <field name="model">uprofe.linea_acta</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="fNota &lt; 5" decoration-success="fNota &gt;= 5">
+                <field name="acta_id"/>
+                <field name="iNum_linea"/>
+                <field name="alumno_id"/>
+                <field name="asignatura_id"/>
+                <field name="fNota"/>
+                <field name="selCalificacion"/>
+                <field name="iConvocatoria" optional="show"/>
+                <field name="selEstado_acta" widget="badge" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_linea_acta_form" model="ir.ui.view">
+        <field name="name">uprofe.linea_acta.form</field>
+        <field name="model">uprofe.linea_acta</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Acta">
+                            <field name="acta_id"/>
+                            <field name="iNum_linea"/>
+                            <field name="asignatura_id"/>
+                            <field name="profesor_id"/>
+                            <field name="selEstado_acta"/>
+                        </group>
+                        <group string="Alumno y nota">
+                            <field name="expediente_id"/>
+                            <field name="alumno_id"/>
+                            <field name="convocatoria_id"/>
+                            <field name="fNota" readonly="selEstado_acta == 'cerrada'"/>
+                            <field name="selCalificacion"/>
+                            <field name="iConvocatoria"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search -->
+    <record id="view_linea_acta_search" model="ir.ui.view">
+        <field name="name">uprofe.linea_acta.search</field>
+        <field name="model">uprofe.linea_acta</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="alumno_id"/>
+                <field name="asignatura_id"/>
+                <field name="acta_id"/>
+                <filter name="filtro_aprobados" string="Aprobados" domain="[('fNota', '&gt;=', 5)]"/>
+                <filter name="filtro_suspensos" string="Suspensos" domain="[('fNota', '&lt;', 5)]"/>
+                <separator/>
+                <filter name="filtro_publicadas" string="De actas publicadas" domain="[('selEstado_acta', '!=', 'borrador')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="agrupar_asignatura" string="Asignatura" context="{'group_by': 'asignatura_id'}"/>
+                    <filter name="agrupar_alumno" string="Alumno" context="{'group_by': 'alumno_id'}"/>
+                    <filter name="agrupar_calificacion" string="Calificación" context="{'group_by': 'selCalificacion'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Vista avanzada: tabla dinámica (pivot) con las calificaciones de cada asignatura -->
+    <record id="view_linea_acta_pivot" model="ir.ui.view">
+        <field name="name">uprofe.linea_acta.pivot</field>
+        <field name="model">uprofe.linea_acta</field>
+        <field name="arch" type="xml">
+            <pivot string="Calificaciones">
+                <field name="asignatura_id" type="row"/>
+                <field name="selCalificacion" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="linea_acta_list_action" model="ir.actions.act_window">
+        <field name="name">Calificaciones</field>
+        <field name="res_model">uprofe.linea_acta</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="search_view_id" ref="view_linea_acta_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Las calificaciones se ponen desde las actas</p>
+        </field>
+    </record>
+</odoo>
