@@ -26,6 +26,7 @@
         <field name="arch" type="xml">
             <form>
                 <header>
+                    <button name="btn_cargar_alumnos" string="Cargar alumnos" type="object" invisible="selEstado != 'borrador'"/>
                     <field name="selEstado" widget="statusbar"/>
                 </header>
                 <sheet>

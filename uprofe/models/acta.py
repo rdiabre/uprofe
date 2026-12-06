@@ -103,3 +103,30 @@ class Acta(models.Model):
                                     ('dFecha', '=', record.dFecha)], limit=1)
             if repetida:
                 raise models.ValidationError(f"Ya existe el acta {repetida.iNum_acta} de esta asignatura en esa fecha.")
+
+    """REGLAS DE NEGOCIO (botones de la cabecera). Como en los btn_submit del gym, pero antes de escribir
+    se valida: los atributos sencillos, las claves ajenas (FK) y el estado (si el botón se puede pulsar).
+    No se usa create() ni unlink(): todo se hace con write() y las tuplas del Tema 6"""
+
+    # Añadir una línea por cada alumno matriculado en la asignatura que tenga el expediente abierto
+    def btn_cargar_alumnos(self):
+        for record in self:
+            # Botón
+            if record.selEstado != 'borrador':
+                raise models.ValidationError("Solo se pueden cargar alumnos en un acta en borrador.")
+            # FK: alumnos que van a alguna sesión de la asignatura
+            alumnos = self.env['uprofe.alumno'].search([('sesion_ids.asignatura_id', '=', record.asignatura_id.id)])
+            if not alumnos:
+                raise models.ValidationError(f"No hay alumnos matriculados en {record.asignatura_id.name}.")
+            lineas = []
+            # Los que ya están en el acta no se vuelven a añadir
+            for alumno in alumnos - record.linea_ids.mapped('alumno_id'):
+                expediente = self.env['uprofe.expediente'].search([('alumno_id', '=', alumno.id),
+                                                                   ('selEstado', '=', 'abierto')], limit=1)
+                if expediente:
+                    # (0, 0, {...}): crea la línea desde la relación (en lugar de create)
+                    lineas.append((0, 0, {'expediente_id': expediente.id, 'fNota': 0}))
+            if not lineas:
+                raise models.ValidationError("No hay alumnos nuevos con el expediente abierto.")
+            # Todas las líneas en un solo write
+            record.write({'linea_ids': lineas})
