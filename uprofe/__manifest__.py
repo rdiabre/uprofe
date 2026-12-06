@@ -49,6 +49,12 @@ Descripción del módulo
         'data/uprofe.movilidad.csv',
         'data/uprofe.learning_agreement.csv',
         'data/uprofe.la_linea.csv',
+        # Datos de prueba de Ignacio: direcciones, departamentos y titulaciones (entidades de compañeros que
+        # necesitan sus modelos) y después personas, sesiones, expedientes, actas, reclamaciones...
+        'data/uprofe.direccion.csv',
+        'data/uprofe.departamento.csv',
+        'data/uprofe.titulacion.csv',
+        'data/datos_prueba_docencia.xml',
         #Informes
         'reports/reports.xml',
         'reports/financiacion_report.xml',
