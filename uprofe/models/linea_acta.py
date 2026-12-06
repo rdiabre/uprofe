@@ -6,6 +6,8 @@ NOTA_APROBADO = 5
 NOTA_MAXIMA = 10
 # Como mucho una matrícula de honor por cada 20 alumnos del acta (y al menos una)
 ALUMNOS_POR_MATRICULA = 20
+# Con un 4,5 o más se puede aprobar por compensación
+NOTA_COMPENSACION = 4.5
 
 
 class LineaActa(models.Model):
@@ -156,3 +158,35 @@ class LineaActa(models.Model):
                     'message': 'Este alumno ya tiene la asignatura aprobada en su expediente.'
                 }
             }
+
+    """REGLAS DE NEGOCIO (botones del formulario de la nota). Como en los btn_submit del gym, pero antes de escribir
+    se valida: los atributos sencillos, las claves ajenas (FK) y el estado (si el botón se puede pulsar).
+    No se usa create() ni unlink(): todo se hace con write() y las tuplas del Tema 6"""
+
+    # Poner la matrícula de honor (un 10)
+    def btn_matricula_honor(self):
+        for record in self:
+            # Botón
+            if record.acta_id.selEstado != 'borrador':
+                raise models.ValidationError("Solo se pueden cambiar las notas de un acta en borrador.")
+            # Atributo sencillo
+            if record.fNota < 9:
+                raise models.ValidationError("La matrícula de honor solo se da con un sobresaliente (9 o más).")
+            if record.fNota == NOTA_MAXIMA:
+                raise models.ValidationError("Ya tiene matrícula de honor.")
+        # El cupo de matrículas del acta lo comprueba la validación _check_matriculas
+        self.write({'fNota': NOTA_MAXIMA})
+
+    # Aprobado por compensación: con un 4,5 o más se pone un 5
+    def btn_aprobar_compensacion(self):
+        for record in self:
+            # Botón
+            if record.acta_id.selEstado != 'borrador':
+                raise models.ValidationError("Solo se pueden cambiar las notas de un acta en borrador.")
+            # Atributo sencillo
+            if record.fNota < NOTA_COMPENSACION or record.fNota >= NOTA_APROBADO:
+                raise models.ValidationError(f"Solo se compensa una nota de {NOTA_COMPENSACION} o más y menor que {NOTA_APROBADO}.")
+            # FK
+            if record.expediente_id.selEstado == 'cerrado':
+                raise models.ValidationError(f"El {record.expediente_id.name} está cerrado.")
+        self.write({'fNota': NOTA_APROBADO})

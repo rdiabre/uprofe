@@ -23,6 +23,10 @@
         <field name="model">uprofe.linea_acta</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="btn_matricula_honor" string="Matrícula de honor" type="object" class="oe_highlight" invisible="selEstado_acta != 'borrador'"/>
+                    <button name="btn_aprobar_compensacion" string="Aprobado por compensación" type="object" invisible="selEstado_acta != 'borrador'"/>
+                </header>
                 <sheet>
                     <group>
                         <group string="Acta">
