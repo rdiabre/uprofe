@@ -19,4 +19,15 @@
         <field name="binding_model_id" ref="model_uprofe_proyecto_investigacion" />
         <field name="binding_type">report</field>
     </record>
+
+    
+    <record id="action_acta_report" model="ir.actions.report">
+        <field name="name">Acta de calificaciones</field>
+        <field name="model">uprofe.acta</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uprofe.acta_template</field>
+        <field name="print_report_name">'Acta %s' % (object.iNum_acta)</field>
+        <field name="binding_model_id" ref="model_uprofe_acta" />
+        <field name="binding_type">report</field>
+    </record>
 </odoo>
