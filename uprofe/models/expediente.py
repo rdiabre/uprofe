@@ -93,3 +93,11 @@ class Expediente(models.Model):
             ingreso = record.alumno_id.dtFechaIngreso
             if ingreso and record.dFecha_apertura < ingreso:
                 raise models.ValidationError(f"La fecha de apertura no puede ser anterior al ingreso del alumno ({ingreso}).")
+
+    # No se pueden superar más créditos de los que tiene la titulación
+    @api.constrains('asignatura_ids', 'titulacion_id')
+    def _check_creditos(self):
+        for record in self:
+            maximo = record.titulacion_id.iCreditos_totales
+            if maximo and record.fCreditos_superados > maximo:
+                raise models.ValidationError(f"El expediente pasa de los {maximo} créditos de la titulación.")
