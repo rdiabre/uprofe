@@ -64,3 +64,27 @@ class solicitud(models.Model):
 
     def comprobar_superconjunto_estricto(self, otras_solicitudes):
         return self > otras_solicitudes
+    
+    def action_analizar(self):
+        """Botón de la vista de lista: aplica los métodos de recordsets a las solicitudes seleccionadas."""
+        en_revision = self.obtener_solicitudes_en_revision()
+        resto = self.obtener_solicitudes_exclusivas(en_revision)
+        ordenadas = self.ordenar_solicitudes_por_fecha()
+        estados = self.obtener_estados_solicitudes()
+        mensaje = "Seleccionadas: %d | En revisión: %d | Resto: %d | Estados distintos: %s | Más antigua: %s" % (
+            len(self),
+            len(en_revision),
+            len(resto),
+            ", ".join(estados.mapped('name')) or "-",
+            ordenadas[:1].dFechaSolicitud or "-",
+        )
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': 'Análisis de solicitudes',
+                'message': mensaje,
+                'type': 'info',
+                'sticky': False,
+            },
+        }
