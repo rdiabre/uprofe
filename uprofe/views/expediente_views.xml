@@ -24,6 +24,8 @@
         <field name="arch" type="xml">
             <form>
                 <header>
+                    <button name="btn_submit_to_cerrado" string="Cerrar expediente" type="object" class="oe_highlight" invisible="selEstado != 'abierto'"/>
+                    <button name="btn_submit_to_abierto" string="Reabrir" type="object" invisible="selEstado != 'cerrado'"/>
                     <field name="selEstado" widget="statusbar"/>
                 </header>
                 <sheet>

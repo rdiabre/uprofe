@@ -101,3 +101,30 @@ class Expediente(models.Model):
             maximo = record.titulacion_id.iCreditos_totales
             if maximo and record.fCreditos_superados > maximo:
                 raise models.ValidationError(f"El expediente pasa de los {maximo} créditos de la titulación.")
+
+    """REGLAS DE NEGOCIO (botones de la cabecera). Como en los btn_submit del gym, pero antes de escribir
+    se valida: los atributos sencillos, las claves ajenas (FK) y el estado (si el botón se puede pulsar).
+    No se usa create() ni unlink(): todo se hace con write() y las tuplas del Tema 6"""
+
+    # Cerrar el expediente cuando el alumno ha superado todos los créditos
+    def btn_submit_to_cerrado(self):
+        for record in self:
+            # Botón
+            if record.selEstado == 'cerrado':
+                raise models.ValidationError(f"El {record.name} ya está cerrado.")
+            # FK
+            if not record.titulacion_id.iCreditos_totales:
+                raise models.ValidationError(f"{record.titulacion_id.name} no tiene los créditos totales.")
+            # Atributo sencillo
+            if record.fCreditos_superados < record.titulacion_id.iCreditos_totales:
+                raise models.ValidationError(f"El alumno solo ha superado {record.fCreditos_superados} de "
+                                             f"{record.titulacion_id.iCreditos_totales} créditos.")
+        self.write({'selEstado': 'cerrado'})
+
+    # Reabrir un expediente cerrado
+    def btn_submit_to_abierto(self):
+        for record in self:
+            # Botón
+            if record.selEstado == 'abierto':
+                raise models.ValidationError(f"El {record.name} ya está abierto.")
+        self.write({'selEstado': 'abierto'})
