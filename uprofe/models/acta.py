@@ -163,6 +163,9 @@ class Acta(models.Model):
             # Botón
             if record.selEstado != 'publicada':
                 raise models.ValidationError("Solo se puede cerrar un acta publicada.")
+            # FK: no puede quedar ninguna reclamación sin resolver
+            if record.iNum_pendientes:
+                raise models.ValidationError(f"El acta tiene {record.iNum_pendientes} reclamaciones pendientes.")
         self.write({'selEstado': 'cerrada'})
 
     # Volver a borrador para corregir alguna nota (un acta cerrada ya no)
@@ -171,6 +174,9 @@ class Acta(models.Model):
             # Botón
             if record.selEstado != 'publicada':
                 raise models.ValidationError("Solo se puede pasar a borrador un acta publicada.")
+            # FK: si ya hay reclamaciones, las notas se cambian con ellas
+            if record.reclamacion_ids:
+                raise models.ValidationError("El acta tiene reclamaciones: las notas se cambian desde ellas.")
         self.write({'selEstado': 'borrador'})
 
     # Vaciar el acta (deshacer "Cargar alumnos") si todavía no hay ninguna nota puesta
