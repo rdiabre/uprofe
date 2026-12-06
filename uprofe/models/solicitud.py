@@ -29,15 +29,14 @@ class solicitud(models.Model):
                 raise ValidationError("El número de solicitud no puede estar vacío.")
 
     def obtener_solicitudes_en_revision(self):
-        return self.filtered(
-            lambda solicitud: solicitud.estado_solicitud_id.name == 'En revisión'
-        )
+        en_revision = self.env.ref('uprofe.estado_sol_revision')
+        return self.filtered(lambda s: s.estado_solicitud_id == en_revision)
 
     def obtener_estados_solicitudes(self):
-        return self.mapped('estado_solicitud_id.name')
+        return self.mapped('estado_solicitud_id')
 
     def ordenar_solicitudes_por_fecha(self):
-        return self.sorted(key=lambda solicitud: solicitud.dFechaSolicitud)
+        return self.sorted(key=lambda s: s.dFechaSolicitud)
 
     def combinar_solicitudes(self, otras_solicitudes):
         return self | otras_solicitudes
