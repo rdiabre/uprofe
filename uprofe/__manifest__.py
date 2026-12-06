@@ -132,6 +132,7 @@ Descripción del módulo
         'views/expediente_views.xml',
         'views/acta_views.xml',
         'views/linea_acta_views.xml',
+        'views/reclamacion_views.xml',
         'views/menu.xml'
     ],
     # only loaded in demonstration mode
