@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
+from datetime import date
 
 from odoo import models, fields, api
 
+# La Universidad Pablo de Olavide se creó en 1997: no puede haber expedientes anteriores
+FECHA_MINIMA = date(1997, 1, 1)
 
 
 class Expediente(models.Model):
@@ -37,6 +40,13 @@ class Expediente(models.Model):
     # Porcentaje de la titulación que lleva superado
     fProgreso = fields.Float(string="Progreso (%)", compute='_compute_creditos', store=True)
 
+    # Unicidad con índice en la base de datos
+    _sql_constraints = [
+        ('num_expediente_unique', 'unique("iNum_expediente")', 'Ya existe un expediente con este número.'),
+        # Un alumno solo tiene un expediente en cada titulación
+        ('alumno_titulacion_unique', 'unique(alumno_id, titulacion_id)', 'Este alumno ya tiene un expediente en esta titulación.'),
+    ]
+
     @api.depends('iNum_expediente', 'alumno_id')
     def _compute_name(self):
         for record in self:
@@ -54,3 +64,32 @@ class Expediente(models.Model):
                 record.fProgreso = record.fCreditos_superados * 100 / record.titulacion_id.iCreditos_totales
             else:
                 record.fProgreso = 0
+
+    # Número de expediente mayor que 0
+    @api.constrains('iNum_expediente')
+    def _check_num_expediente(self):
+        for record in self:
+            if record.iNum_expediente <= 0:
+                raise models.ValidationError("El número de expediente debe ser mayor que 0.")
+
+    # La fecha de apertura no puede ser futura
+    @api.constrains('dFecha_apertura')
+    def _check_fecha_futura(self):
+        for record in self:
+            if record.dFecha_apertura > fields.Date.today():
+                raise models.ValidationError("La fecha de apertura no puede ser posterior a hoy.")
+
+    # Ni anterior a la creación de la universidad
+    @api.constrains('dFecha_apertura')
+    def _check_fecha_minima(self):
+        for record in self:
+            if record.dFecha_apertura < FECHA_MINIMA:
+                raise models.ValidationError("La fecha de apertura no puede ser anterior a 1997, año de creación de la Universidad Pablo de Olavide.")
+
+    # Ni anterior a la fecha de ingreso del alumno
+    @api.constrains('dFecha_apertura', 'alumno_id')
+    def _check_fecha_ingreso(self):
+        for record in self:
+            ingreso = record.alumno_id.dtFechaIngreso
+            if ingreso and record.dFecha_apertura < ingreso:
+                raise models.ValidationError(f"La fecha de apertura no puede ser anterior al ingreso del alumno ({ingreso}).")
