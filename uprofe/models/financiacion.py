@@ -3,7 +3,7 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
-class financiacion(models.Model):
+class Financiacion(models.Model):
     _name = 'uprofe.financiacion'
     _description = 'Financiación de los proyectos de investigación'
     

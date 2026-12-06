@@ -11,7 +11,7 @@ TIPOS_PUBLICACION = [
     'uprofe.congreso',
 ]
 
-class patente(models.Model):
+class Patente(models.Model):
     _name = 'uprofe.patente'
     _description = "Patente"
     _inherits = {'uprofe.publicacion': 'publicacion_id'}
