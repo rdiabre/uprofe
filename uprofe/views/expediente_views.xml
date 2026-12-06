@@ -1,0 +1,69 @@
+<odoo>
+    <!-- List -->
+    <record id="view_expediente_list" model="ir.ui.view">
+        <field name="name">uprofe.expediente.list</field>
+        <field name="model">uprofe.expediente</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="selEstado == 'cerrado'">
+                <field name="iNum_expediente"/>
+                <field name="alumno_id"/>
+                <field name="titulacion_id"/>
+                <field name="dFecha_apertura"/>
+                <field name="iNum_asignaturas"/>
+                <field name="fCreditos_superados" sum="Total de créditos"/>
+                <field name="fProgreso" widget="progressbar" optional="show"/>
+                <field name="selEstado" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_expediente_form" model="ir.ui.view">
+        <field name="name">uprofe.expediente.form</field>
+        <field name="model">uprofe.expediente</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="selEstado" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Expediente">
+                            <field name="iNum_expediente"/>
+                            <field name="dFecha_apertura"/>
+                            <field name="alumno_id"/>
+                            <field name="titulacion_id"/>
+                        </group>
+                        <group string="Progreso">
+                            <field name="iNum_asignaturas"/>
+                            <field name="fCreditos_superados"/>
+                            <field name="fProgreso" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="asignaturas" string="Asignaturas superadas">
+                            <field name="asignatura_ids">
+                                <list>
+                                    <field name="sCod_asig"/>
+                                    <field name="name"/>
+                                    <field name="iCurso"/>
+                                    <field name="fCreditos" sum="Créditos"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="expediente_list_action" model="ir.actions.act_window">
+        <field name="name">Expedientes</field>
+        <field name="res_model">uprofe.expediente</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Abre el primer expediente</p>
+        </field>
+    </record>
+</odoo>

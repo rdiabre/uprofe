@@ -137,4 +137,9 @@
 
     <!-- Seguimiento del alumno interno -->
     <menuitem name="Seguimiento alumno interno" id="menu_uprofe_seguimiento_alu_int" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_seguimiento_alu_int" sequence="85"/>
+
+    
+    <!-- Expedientes y actas -->
+    <menuitem name="Expedientes y actas" id="menu_uprofe_actas_root" parent="uprofe_menu" groups="group_uprofe_manager" sequence="60"/>
+    <menuitem name="Expedientes" id="expediente_menu" parent="menu_uprofe_actas_root" groups="group_uprofe_manager" action="expediente_list_action" sequence="1"/>
 </odoo>
