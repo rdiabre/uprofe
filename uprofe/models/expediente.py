@@ -5,6 +5,7 @@ from odoo import models, fields, api
 
 # La Universidad Pablo de Olavide se creó en 1997: no puede haber expedientes anteriores
 FECHA_MINIMA = date(1997, 1, 1)
+NOTA_APROBADO = 5
 
 
 class Expediente(models.Model):
@@ -31,6 +32,8 @@ class Expediente(models.Model):
     titulacion_id = fields.Many2one('uprofe.titulacion', string="Titulación", required=True, ondelete='restrict')
     # Asignaturas superadas que se registran en el expediente (N a M)
     asignatura_ids = fields.Many2many('uprofe.asignatura', string="Asignaturas superadas")
+    # Notas del alumno en las actas (1,N)
+    linea_ids = fields.One2many('uprofe.linea_acta', 'expediente_id', string="Calificaciones")
 
     # Campos calculados (store=True para poder usarlos en el gráfico y en los filtros)
     # Nombre que se muestra al elegir el expediente: "Exp. 3 - Ana Ruiz García"
@@ -39,6 +42,7 @@ class Expediente(models.Model):
     iNum_asignaturas = fields.Integer(string="Nº de asignaturas superadas", compute='_compute_creditos', store=True)
     # Porcentaje de la titulación que lleva superado
     fProgreso = fields.Float(string="Progreso (%)", compute='_compute_creditos', store=True)
+    fNota_media = fields.Float(string="Nota media", compute='_compute_nota_media', store=True, digits=(4, 2))
 
     # Unicidad con índice en la base de datos
     _sql_constraints = [
@@ -64,6 +68,16 @@ class Expediente(models.Model):
                 record.fProgreso = record.fCreditos_superados * 100 / record.titulacion_id.iCreditos_totales
             else:
                 record.fProgreso = 0
+
+    # Media de las notas aprobadas en las actas ya publicadas
+    @api.depends('linea_ids.fNota', 'linea_ids.selEstado_acta')
+    def _compute_nota_media(self):
+        for record in self:
+            aprobadas = record.linea_ids.filtered(lambda l: l.fNota >= NOTA_APROBADO and l.selEstado_acta != 'borrador')
+            if aprobadas:
+                record.fNota_media = sum(aprobadas.mapped('fNota')) / len(aprobadas)
+            else:
+                record.fNota_media = 0
 
     # Número de expediente mayor que 0
     @api.constrains('iNum_expediente')
@@ -148,6 +162,35 @@ class Expediente(models.Model):
                 raise models.ValidationError(f"El alumno ya está en {curso}º.")
             # write en otro modelo a través de la FK
             record.alumno_id.write({'iCursoActual': curso})
+
+    # Registrar en el expediente las asignaturas aprobadas en las actas publicadas
+    def btn_actualizar_asignaturas(self):
+        for record in self:
+            # Botón
+            if record.selEstado == 'cerrado':
+                raise models.ValidationError(f"El {record.name} está cerrado.")
+            # FK
+            if not record.linea_ids:
+                raise models.ValidationError(f"El {record.name} no tiene calificaciones.")
+            aprobadas = record.linea_ids.filtered(lambda l: l.fNota >= NOTA_APROBADO and l.selEstado_acta != 'borrador')
+            asignaturas = aprobadas.mapped('asignatura_id')
+            if asignaturas == record.asignatura_ids:
+                raise models.ValidationError("Las asignaturas superadas ya están al día.")
+            # (6, 0, ids): la relación pasa a ser exactamente esta lista
+            record.write({'asignatura_ids': [(6, 0, asignaturas.ids)]})
+
+    # Abrir las calificaciones del expediente
+    def btn_ver_calificaciones(self):
+        self.ensure_one()
+        if not self.linea_ids:
+            raise models.ValidationError(f"El {self.name} no tiene calificaciones.")
+        return {
+            'name': self.name,
+            'type': 'ir.actions.act_window',
+            'res_model': 'uprofe.linea_acta',
+            'view_mode': 'list,pivot,form',
+            'domain': [('expediente_id', '=', self.id)],
+        }
 
 
 # Herencia por extensión (Tema 5): se añaden los expedientes al modelo Alumno, que es de otro compañero,
