@@ -8,6 +8,7 @@
                 <field name="name"/>
                 <field name="dFechaFirma"/>
                 <field name="dFechaFin"/>
+                <field name="bVigente"/>
                 <field name="estado_convenio_id"/>
             </list>
         </field>
@@ -28,6 +29,7 @@
                         <group>
                             <field name="dFechaFirma"/>
                             <field name="dFechaFin"/>
+                            <field name="bVigente"/>
                         </group>
                     </group>
                 </sheet>
