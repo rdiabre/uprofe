@@ -134,6 +134,7 @@ Descripción del módulo
         'views/acta_views.xml',
         'views/linea_acta_views.xml',
         'views/reclamacion_views.xml',
+        'views/owl_views.xml',
         'views/menu.xml'
     ],
     # only loaded in demonstration mode
@@ -144,6 +145,12 @@ Descripción del módulo
         # Hoja de estilos del informe del acta
         'web.report_assets_common': [
             'uprofe/static/src/css/uprofe_report.css',
+        ],
+        # Componente OWL: en su carpeta con su .js, .xml y .scss (como en la EPD 10)
+        'web.assets_backend': [
+            'uprofe/static/src/components/*/*.js',
+            'uprofe/static/src/components/*/*.xml',
+            'uprofe/static/src/components/*/*.scss',
         ],
     },
     'application': True,

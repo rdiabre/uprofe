@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.CalificarComponente" owl="1">
+        <div class="uprofe-owl calificar-container">
+
+            <div class="row mx-2 mt-3">
+                <div class="col-lg-6">
+                    <h3 class="uprofe-owl-titulo">Calificar acta</h3>
+                    <select class="form-select" t-on-change="elegirActa">
+                        <option value="" t-att-selected="!state.actaId">Elige un acta en borrador</option>
+                        <option t-foreach="state.actaList" t-as="acta" t-key="acta.id" t-att-value="acta.id"
+                                t-att-selected="state.actaId == acta.id">
+                            <t t-esc="acta.name"/> (<t t-esc="acta.dFecha"/>) - <t t-esc="acta.iNum_alumnos"/> alumnos
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <t t-if="state.acta">
+                <!-- Resumen del acta -->
+                <div class="row m-2 resumen">
+                    <div class="col-3"><div class="caja"><div class="numero" t-esc="state.acta.iNum_alumnos"/>alumnos</div></div>
+                    <div class="col-3"><div class="caja verde"><div class="numero" t-esc="state.acta.iNum_aprobados"/>aprobados</div></div>
+                    <div class="col-3"><div class="caja roja"><div class="numero" t-esc="state.acta.iNum_suspensos"/>suspensos</div></div>
+                    <div class="col-3"><div class="caja azul"><div class="numero" t-esc="state.acta.fNota_media.toFixed(2)"/>nota media</div></div>
+                </div>
+
+                <div class="row m-2">
+                    <div class="col">
+                        <table class="table table-hover border">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nº</th>
+                                    <th scope="col">Alumno</th>
+                                    <th scope="col">Expediente</th>
+                                    <th scope="col" class="col-nota">Nota</th>
+                                    <th scope="col">Calificación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.lineaList" t-as="linea" t-key="linea.id">
+                                    <td t-esc="linea.iNum_linea"/>
+                                    <td t-esc="linea.alumno_id[1]"/>
+                                    <td t-esc="linea.expediente_id[1]"/>
+                                    <td t-esc="linea.fNota"/>
+                                    <td t-esc="calificaciones[linea.selCalificacion]"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="state.lineaList.length == 0" class="text-muted">
+                            El acta no tiene alumnos todavía.
+                        </p>
+                    </div>
+                </div>
+            </t>
+
+        </div>
+    </t>
+</templates>
