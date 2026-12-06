@@ -1,13 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Datos de prueba del bloque de investigación: empresas, laboratorio (con su cadena ubicación → edificio),
-         grupos con sus líneas, proyectos con sus financiaciones, y publicaciones (artículos, libros, congresos
-         y patentes).
-         Reutiliza, sin crearlos, la dirección, los departamentos, las personas y los profesores que ya cargan
-         uprofe.direccion.csv, uprofe.departamento.csv y datos_prueba_docencia.xml, por eso este fichero debe
-         ir DESPUÉS de ellos en el manifest.
-         noupdate="1": se crean al instalar (o al actualizar si todavía no existen) y después no se vuelven a
-         escribir. -->
     <data noupdate="1">
 
         <!-- ============ Empresas financiadoras ============ -->
@@ -92,21 +84,21 @@
         <record id="proyecto_inv_pru_01" model="uprofe.proyecto_investigacion">
             <field name="name">PI-2024-001</field>
             <field name="sTitulo">Detección temprana de anomalías con redes neuronales</field>
-            <field name="dFecha_inicio">2024-01-15 09:00:00</field>
-            <field name="dFecha_fin">2026-12-31 18:00:00</field>
+            <field name="dFecha_inicio">2024-01-15</field>
+            <field name="dFecha_fin">2026-12-31</field>
             <field name="grupo_inv_id" ref="grupo_inv_pru_01"/>
             <field name="financiacion_ids" eval="[
                 (0, 0, {
                     'name': 'FIN-001',
                     'fImporte': 45000,
-                    'dFecha_concesion': '2024-01-10 10:00:00',
+                    'dFecha_concesion': '2024-01-10',
                     'empresa_id': ref('empresa_pru_01'),
                     'persona_ids': [(6, 0, [ref('persona_dolores_fuertes'), ref('persona_alan_brito')])],
                 }),
                 (0, 0, {
                     'name': 'FIN-002',
                     'fImporte': 15000,
-                    'dFecha_concesion': '2024-03-01 10:00:00',
+                    'dFecha_concesion': '2024-03-01',
                     'empresa_id': ref('empresa_pru_02'),
                     'persona_ids': [(6, 0, [ref('persona_alan_brito')])],
                 }),
@@ -115,14 +107,14 @@
         <record id="proyecto_inv_pru_02" model="uprofe.proyecto_investigacion">
             <field name="name">PI-2025-002</field>
             <field name="sTitulo">Optimización de rutas logísticas bajo incertidumbre</field>
-            <field name="dFecha_inicio">2025-02-01 09:00:00</field>
-            <field name="dFecha_fin">2027-01-31 18:00:00</field>
+            <field name="dFecha_inicio">2025-02-01</field>
+            <field name="dFecha_fin">2027-01-31</field>
             <field name="grupo_inv_id" ref="grupo_inv_pru_02"/>
             <field name="financiacion_ids" eval="[
                 (0, 0, {
                     'name': 'FIN-003',
                     'fImporte': 30000,
-                    'dFecha_concesion': '2025-01-20 10:00:00',
+                    'dFecha_concesion': '2025-01-20',
                     'empresa_id': ref('empresa_pru_02'),
                     'persona_ids': [(6, 0, [ref('persona_elena_nito')])],
                 }),
@@ -131,14 +123,14 @@
         <record id="proyecto_inv_pru_03" model="uprofe.proyecto_investigacion">
             <field name="name">PI-2023-003</field>
             <field name="sTitulo">Clasificación automática de imágenes médicas</field>
-            <field name="dFecha_inicio">2023-03-01 09:00:00</field>
-            <field name="dFecha_fin">2025-06-30 18:00:00</field>
+            <field name="dFecha_inicio">2023-03-01</field>
+            <field name="dFecha_fin">2025-06-30</field>
             <field name="grupo_inv_id" ref="grupo_inv_pru_01"/>
             <field name="financiacion_ids" eval="[
                 (0, 0, {
                     'name': 'FIN-004',
                     'fImporte': 8000,
-                    'dFecha_concesion': '2023-02-15 10:00:00',
+                    'dFecha_concesion': '2023-02-15',
                     'empresa_id': ref('empresa_pru_01'),
                 }),
             ]"/>
@@ -150,7 +142,7 @@
         <record id="articulo_pru_01" model="uprofe.articulo">
             <field name="name">ART-001</field>
             <field name="sTitulo">Redes neuronales para la detección de anomalías en series temporales</field>
-            <field name="dFecha_publicacion">2024-11-20 10:00:00</field>
+            <field name="dFecha_publicacion">2024-11-20</field>
             <field name="proyecto_investigacion_id" ref="proyecto_inv_pru_01"/>
             <field name="profesor_ids" eval="[(6, 0, [ref('profesor_dolores_fuertes'), ref('profesor_alan_brito')])]"/>
             <field name="sRevista">Journal of Applied Machine Learning</field>
@@ -159,7 +151,7 @@
         <record id="articulo_pru_02" model="uprofe.articulo">
             <field name="name">ART-002</field>
             <field name="sTitulo">Heurísticas de optimización para el reparto urbano de mercancías</field>
-            <field name="dFecha_publicacion">2025-09-05 12:00:00</field>
+            <field name="dFecha_publicacion">2025-09-05</field>
             <field name="proyecto_investigacion_id" ref="proyecto_inv_pru_02"/>
             <field name="profesor_ids" eval="[(6, 0, [ref('profesor_elena_nito')])]"/>
             <field name="sRevista">Revista de Investigación Operativa</field>
@@ -169,7 +161,7 @@
         <record id="libro_inv_pru_01" model="uprofe.libro_inv">
             <field name="name">LIB-001</field>
             <field name="sTitulo">Introducción práctica al aprendizaje automático</field>
-            <field name="dFecha_publicacion">2025-04-10 09:00:00</field>
+            <field name="dFecha_publicacion">2025-04-10</field>
             <field name="proyecto_investigacion_id" ref="proyecto_inv_pru_01"/>
             <field name="profesor_ids" eval="[(6, 0, [ref('profesor_dolores_fuertes')])]"/>
             <field name="sIsbn">978-84-0000-001-1</field>
@@ -179,7 +171,7 @@
         <record id="congreso_pru_01" model="uprofe.congreso">
             <field name="name">CON-001</field>
             <field name="sTitulo">Optimización estocástica aplicada a rutas logísticas</field>
-            <field name="dFecha_publicacion">2025-06-18 16:00:00</field>
+            <field name="dFecha_publicacion">2025-06-18</field>
             <field name="proyecto_investigacion_id" ref="proyecto_inv_pru_02"/>
             <field name="profesor_ids" eval="[(6, 0, [ref('profesor_elena_nito'), ref('profesor_alan_brito')])]"/>
             <field name="sNombre_congreso">Congreso Nacional de Computación Aplicada</field>
@@ -189,7 +181,7 @@
         <record id="patente_pru_01" model="uprofe.patente">
             <field name="name">PAT-001</field>
             <field name="sTitulo">Sistema de detección de anomalías en tiempo real</field>
-            <field name="dFecha_publicacion">2025-02-14 09:00:00</field>
+            <field name="dFecha_publicacion">2025-02-14</field>
             <field name="proyecto_investigacion_id" ref="proyecto_inv_pru_01"/>
             <field name="profesor_ids" eval="[(6, 0, [ref('profesor_dolores_fuertes'), ref('profesor_alan_brito')])]"/>
             <field name="sNumero_patente">ES2345678A1</field>
@@ -198,7 +190,7 @@
         <record id="patente_pru_02" model="uprofe.patente">
             <field name="name">PAT-002</field>
             <field name="sTitulo">Método de planificación de rutas bajo incertidumbre</field>
-            <field name="dFecha_publicacion">2025-10-01 09:00:00</field>
+            <field name="dFecha_publicacion">2025-10-01</field>
             <field name="proyecto_investigacion_id" ref="proyecto_inv_pru_02"/>
             <field name="profesor_ids" eval="[(6, 0, [ref('profesor_elena_nito')])]"/>
             <field name="sNumero_patente">WO2025123456</field>

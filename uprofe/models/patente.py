@@ -19,7 +19,7 @@ class Patente(models.Model):
     publicacion_id = fields.Many2one('uprofe.publicacion', required=True)
     
     sNumero_patente = fields.Char(string="Número de patente", required=True)
-    dFecha_concesion = fields.Char(string="Fecha de concesión", autodate=True, required=True)
+    dFecha_concesion = fields.Date(string="Fecha de concesión", autodate=True, required=True)
     
     @api.constrains('sNumero_patente')
     def _check_numero_patente_unico(self):

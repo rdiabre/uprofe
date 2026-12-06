@@ -11,8 +11,8 @@ class Proyecto_investigacion(models.Model):
     name = fields.Char(string="Código", required=True)
     sTitulo = fields.Char(string="Título", required=True)
     fPresupuesto = fields.Float(string="Presupuesto", compute='_compute_presupuesto', store=True)
-    dFecha_inicio = fields.Datetime(string="Fecha de inicio", autodate=True, required=True)
-    dFecha_fin = fields.Datetime(string="Fecha de fin", required=True)
+    dFecha_inicio = fields.Date(string="Fecha de inicio", autodate=True, required=True)
+    dFecha_fin = fields.Date(string="Fecha de fin", required=True)
     
     grupo_inv_id = fields.Many2one('uprofe.grupo_inv', string="Grupo de investigación", required=True)
     financiacion_ids = fields.One2many('uprofe.financiacion', 'proyecto_investigacion_id', "Financiaciones")
@@ -53,7 +53,7 @@ class Proyecto_investigacion(models.Model):
     @api.constrains('sTitulo')
     def _check_titulo_valido(self):
         for record in self:
-            if len((record.sTitutlo or '').strip()) == 0:
+            if len((record.sTitulo or '').strip()) == 0:
                 raise ValidationError("El título no puede estar vacío.")
             
     @api.constrains('fPresupuesto')
@@ -86,7 +86,7 @@ class Proyecto_investigacion(models.Model):
                     }
                 }
                 
-    @api.depends('financiacion_ids')
+    @api.depends('financiacion_ids.fImporte')
     def _compute_presupuesto(self):
         for record in self:
             record.fPresupuesto = sum(record.financiacion_ids.mapped('fImporte'))

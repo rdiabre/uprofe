@@ -9,7 +9,7 @@ class Financiacion(models.Model):
     
     name = fields.Char(string="Código de la financiación", required=True)
     fImporte = fields.Float(string="Importe", digits="Account", required=True, default=1000)
-    dFecha_concesion = fields.Datetime(string="Fecha de concesión", autodate=True, required=True)
+    dFecha_concesion = fields.Date(string="Fecha de concesión", autodate=True, required=True)
     
     proyecto_investigacion_id = fields.Many2one('uprofe.proyecto_investigacion', string="Proyecto de investigación", required=True)
     empresa_id = fields.Many2one('uprofe.empresa', string="Empresa financiadora", required=True)
