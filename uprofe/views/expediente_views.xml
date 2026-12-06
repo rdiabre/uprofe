@@ -26,6 +26,7 @@
                 <header>
                     <button name="btn_submit_to_cerrado" string="Cerrar expediente" type="object" class="oe_highlight" invisible="selEstado != 'abierto'"/>
                     <button name="btn_submit_to_abierto" string="Reabrir" type="object" invisible="selEstado != 'cerrado'"/>
+                    <button name="btn_actualizar_curso" string="Actualizar curso del alumno" type="object" invisible="selEstado != 'abierto'"/>
                     <field name="selEstado" widget="statusbar"/>
                 </header>
                 <sheet>

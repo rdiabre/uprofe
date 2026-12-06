@@ -128,3 +128,23 @@ class Expediente(models.Model):
             if record.selEstado == 'abierto':
                 raise models.ValidationError(f"El {record.name} ya está abierto.")
         self.write({'selEstado': 'abierto'})
+
+    # Poner al alumno en el curso que le corresponde por los créditos que ha superado
+    def btn_actualizar_curso(self):
+        for record in self:
+            # Botón
+            if record.selEstado == 'cerrado':
+                raise models.ValidationError(f"El {record.name} está cerrado.")
+            # FK
+            titulacion = record.titulacion_id
+            if not titulacion.fCreditos_por_curso:
+                raise models.ValidationError(f"{titulacion.name} no tiene los créditos por curso.")
+            # Atributo sencillo: un curso más por cada bloque de créditos superado (// es la división entera),
+            # sin pasar del último curso de la titulación
+            curso = int(record.fCreditos_superados // titulacion.fCreditos_por_curso) + 1
+            if curso > titulacion.iDuracion_cursos:
+                curso = titulacion.iDuracion_cursos
+            if curso == record.alumno_id.iCursoActual:
+                raise models.ValidationError(f"El alumno ya está en {curso}º.")
+            # write en otro modelo a través de la FK
+            record.alumno_id.write({'iCursoActual': curso})
