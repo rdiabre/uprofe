@@ -12,6 +12,7 @@
                 <field name="iNum_asignaturas"/>
                 <field name="fCreditos_superados" sum="Total de créditos"/>
                 <field name="fProgreso" widget="progressbar" optional="show"/>
+                <field name="fNota_media" optional="show"/>
                 <field name="selEstado" widget="badge"/>
             </list>
         </field>
@@ -27,6 +28,8 @@
                     <button name="btn_submit_to_cerrado" string="Cerrar expediente" type="object" class="oe_highlight" invisible="selEstado != 'abierto'"/>
                     <button name="btn_submit_to_abierto" string="Reabrir" type="object" invisible="selEstado != 'cerrado'"/>
                     <button name="btn_actualizar_curso" string="Actualizar curso del alumno" type="object" invisible="selEstado != 'abierto'"/>
+                    <button name="btn_actualizar_asignaturas" string="Actualizar asignaturas superadas" type="object" class="oe_highlight" invisible="selEstado != 'abierto'"/>
+                    <button name="btn_ver_calificaciones" string="Ver calificaciones" type="object"/>
                     <field name="selEstado" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -41,6 +44,7 @@
                             <field name="iNum_asignaturas"/>
                             <field name="fCreditos_superados"/>
                             <field name="fProgreso" widget="progressbar"/>
+                            <field name="fNota_media"/>
                         </group>
                     </group>
                     <notebook>
@@ -51,6 +55,17 @@
                                     <field name="name"/>
                                     <field name="iCurso"/>
                                     <field name="fCreditos" sum="Créditos"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="calificaciones" string="Calificaciones">
+                            <field name="linea_ids" readonly="1">
+                                <list decoration-danger="fNota &lt; 5" decoration-success="fNota &gt;= 5">
+                                    <field name="acta_id"/>
+                                    <field name="asignatura_id"/>
+                                    <field name="fNota"/>
+                                    <field name="selCalificacion"/>
+                                    <field name="selEstado_acta" widget="badge"/>
                                 </list>
                             </field>
                         </page>
@@ -130,7 +145,7 @@
         </field>
     </record>
 
-    <!-- Herencia con replace sobre el formulario de Persona: el DNI se cambia por el mismo campo pero de
+    <!-- Herencia con replace sobre el formulario de Persona (mío): el DNI se cambia por el mismo campo pero de
          solo lectura una vez guardada la persona, porque sus expedientes y actas la identifican por él -->
     <record id="view_persona_form_dni" model="ir.ui.view">
         <field name="name">uprofe.persona.form.dni</field>
