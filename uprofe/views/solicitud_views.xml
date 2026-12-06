@@ -10,6 +10,7 @@
                 </header>
                 <field name="name"/>
                 <field name="dFechaSolicitud"/>
+                <field name="iDiasDesdeSolicitud"/>
                 <field name="tipo_solicitud_id"/>
                 <field name="estado_solicitud_id"/>
             </list>
@@ -27,6 +28,7 @@
                         <group>
                             <field name="name"/>
                             <field name="dFechaSolicitud"/>
+                            <field name="iDiasDesdeSolicitud"/>
                         </group>
                         <group>
                             <field name="tipo_solicitud_id" widget="many2one"/>
@@ -52,6 +54,7 @@
                         <field name="name" class="fw-bold fs-5"/>
                         <field name="tipo_solicitud_id"/>
                         <field name="dFechaSolicitud"/>
+                        <field name="iDiasDesdeSolicitud"/>
                     </t>
                 </templates>
             </kanban>
