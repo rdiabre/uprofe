@@ -29,6 +29,8 @@ class Acta(models.Model):
     profesor_id = fields.Many2one('uprofe.profesor', string="Profesor", required=True, ondelete='restrict')
     # Un acta contiene las notas de sus alumnos (1,N)
     linea_ids = fields.One2many('uprofe.linea_acta', 'acta_id', string="Notas")
+    # Y puede recibir reclamaciones (0,N)
+    reclamacion_ids = fields.One2many('uprofe.reclamacion', 'acta_id', string="Reclamaciones")
 
     # Campos calculados (store=True para poder usarlos en los filtros y en el informe)
     # Nombre que se muestra al elegir el acta: "Acta 4 - Bases de Datos"
@@ -38,6 +40,7 @@ class Acta(models.Model):
     iNum_suspensos = fields.Integer(string="Suspensos", compute='_compute_resumen', store=True)
     fNota_media = fields.Float(string="Nota media", compute='_compute_resumen', store=True, digits=(4, 2))
     fPorcentaje_aprobados = fields.Float(string="% de aprobados", compute='_compute_resumen', store=True)
+    iNum_pendientes = fields.Integer(string="Reclamaciones pendientes", compute='_compute_pendientes')
 
     _sql_constraints = [
         ('num_acta_unique', 'unique("iNum_acta")', 'Ya existe un acta con este número.'),
@@ -64,6 +67,11 @@ class Acta(models.Model):
             else:
                 record.fNota_media = 0
                 record.fPorcentaje_aprobados = 0
+
+    @api.depends('reclamacion_ids', 'reclamacion_ids.selEstado')
+    def _compute_pendientes(self):
+        for record in self:
+            record.iNum_pendientes = len(record.reclamacion_ids.filtered(lambda r: r.selEstado == 'pendiente'))
 
     # La fecha del acta no puede ser futura
     @api.constrains('dFecha')

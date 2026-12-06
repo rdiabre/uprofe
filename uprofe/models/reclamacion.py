@@ -1,0 +1,88 @@
+# -*- coding: utf-8 -*-
+
+from odoo import models, fields, api
+
+NOTA_APROBADO = 5
+
+
+class Reclamacion(models.Model):
+    _name = 'uprofe.reclamacion'
+    _description = 'UPROFE Reclamación'
+    _order = 'dFecha desc, iNum_reclamacion desc'
+
+    # Número de reclamación: el siguiente al último que existe (se usa como valor por defecto)
+    def _siguiente_numero(self):
+        ultima = self.search([], order='iNum_reclamacion desc', limit=1)
+        return ultima.iNum_reclamacion + 1
+
+    # PK
+    iNum_reclamacion = fields.Integer(string="Número de reclamación", required=True, default=_siguiente_numero)
+    dFecha = fields.Date(string="Fecha", required=True, default=fields.Date.today)
+    sMotivo = fields.Text(string="Motivo", required=True)
+    sResolucion = fields.Text(string="Resolución")
+    selEstado = fields.Selection([('pendiente', 'Pendiente'),
+                                  ('aceptada', 'Aceptada'),
+                                  ('rechazada', 'Rechazada')],
+                                 string="Estado", default='pendiente')
+    fNota_nueva = fields.Float(string="Nota nueva", digits=(3, 1), help="Nota que se pondrá en el acta si se acepta la reclamación")
+
+    # Se reclama la nota de un alumno (una línea) de un acta publicada
+    acta_id = fields.Many2one('uprofe.acta', string="Acta", required=True, ondelete='cascade',
+                              domain=[('selEstado', '=', 'publicada')])
+    linea_id = fields.Many2one('uprofe.linea_acta', string="Alumno y nota", required=True, ondelete='cascade',
+                               domain="[('acta_id', '=', acta_id)]")
+    # Profesor que resuelve la reclamación
+    profesor_id = fields.Many2one('uprofe.profesor', string="Resuelta por", ondelete='restrict')
+
+    # Campos calculados
+    alumno_id = fields.Many2one('uprofe.alumno', string="Alumno", compute='_compute_datos', store=True)
+    asignatura_id = fields.Many2one('uprofe.asignatura', string="Asignatura", compute='_compute_datos', store=True)
+    fNota_actual = fields.Float(string="Nota actual", digits=(3, 1), compute='_compute_nota_actual')
+    # Nota que tenía el alumno al reclamar. Solo depende de la línea (no de su nota): si después
+    # se cambia la nota del acta, aquí se queda la de antes
+    fNota_anterior = fields.Float(string="Nota al reclamar", digits=(3, 1), compute='_compute_nota_anterior', store=True)
+    name = fields.Char(string="Reclamación", compute='_compute_name', store=True)
+    iDias_pendiente = fields.Integer(string="Días pendiente", compute='_compute_dias')
+
+    _sql_constraints = [
+        ('num_reclamacion_unique', 'unique("iNum_reclamacion")', 'Ya existe una reclamación con este número.'),
+    ]
+
+    @api.depends('iNum_reclamacion', 'acta_id')
+    def _compute_name(self):
+        for record in self:
+            acta = record.acta_id.name
+            if not acta:
+                acta = ''
+            record.name = f"Reclamación {record.iNum_reclamacion} ({acta})"
+
+    @api.depends('linea_id.alumno_id', 'acta_id.asignatura_id')
+    def _compute_datos(self):
+        for record in self:
+            record.alumno_id = record.linea_id.alumno_id
+            record.asignatura_id = record.acta_id.asignatura_id
+
+    @api.depends('linea_id.fNota')
+    def _compute_nota_actual(self):
+        for record in self:
+            record.fNota_actual = record.linea_id.fNota
+
+    @api.depends('linea_id')
+    def _compute_nota_anterior(self):
+        for record in self:
+            record.fNota_anterior = record.linea_id.fNota
+
+    # Días que lleva sin resolver (0 si ya está resuelta)
+    def _compute_dias(self):
+        hoy = fields.Date.today()
+        for record in self:
+            if record.selEstado == 'pendiente' and record.dFecha:
+                record.iDias_pendiente = (hoy - record.dFecha).days
+            else:
+                record.iDias_pendiente = 0
+
+    # Al elegir el alumno, se propone como nota nueva la que tiene ahora
+    @api.onchange('linea_id')
+    def _onchange_linea(self):
+        if self.linea_id:
+            self.fNota_nueva = self.linea_id.fNota
