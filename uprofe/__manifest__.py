@@ -55,6 +55,8 @@ Descripción del módulo
         'data/uprofe.departamento.csv',
         'data/uprofe.titulacion.csv',
         'data/datos_prueba_docencia.xml',
+        # Datos de prueba de Rodrigo: apartado investigacion
+        'data/datos_prueba_investigacion.xml',
         #Informes
         'reports/reports.xml',
         'reports/financiacion_report.xml',
