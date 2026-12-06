@@ -130,3 +130,37 @@ class Acta(models.Model):
                 raise models.ValidationError("No hay alumnos nuevos con el expediente abierto.")
             # Todas las líneas en un solo write
             record.write({'linea_ids': lineas})
+
+    # Publicar el acta: las asignaturas aprobadas pasan a los expedientes (workflow como en el gym, EPD 5)
+    def btn_submit_to_publicada(self):
+        for record in self:
+            # Botón
+            if record.selEstado != 'borrador':
+                raise models.ValidationError("Solo se puede publicar un acta en borrador.")
+            # Atributo sencillo
+            if not record.binFirma:
+                raise models.ValidationError("Firma el acta (pestaña Firma) antes de publicarla.")
+            # FK
+            if not record.linea_ids:
+                raise models.ValidationError("El acta no tiene alumnos.")
+            record.write({'selEstado': 'publicada'})
+            # Los expedientes de los aprobados reciben todos la misma asignatura: un solo write.
+            # (4, id): añade la asignatura sin quitar las que ya tenía cada expediente
+            aprobados = record.linea_ids.filtered(lambda l: l.fNota >= NOTA_APROBADO)
+            aprobados.mapped('expediente_id').write({'asignatura_ids': [(4, record.asignatura_id.id)]})
+
+    # Cerrar el acta: ya no se pueden cambiar las notas
+    def btn_submit_to_cerrada(self):
+        for record in self:
+            # Botón
+            if record.selEstado != 'publicada':
+                raise models.ValidationError("Solo se puede cerrar un acta publicada.")
+        self.write({'selEstado': 'cerrada'})
+
+    # Volver a borrador para corregir alguna nota (un acta cerrada ya no)
+    def btn_submit_to_borrador(self):
+        for record in self:
+            # Botón
+            if record.selEstado != 'publicada':
+                raise models.ValidationError("Solo se puede pasar a borrador un acta publicada.")
+        self.write({'selEstado': 'borrador'})
