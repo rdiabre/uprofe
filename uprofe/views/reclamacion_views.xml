@@ -28,6 +28,7 @@
                     <button name="btn_submit_to_rechazada" string="Rechazar" type="object" invisible="selEstado != 'pendiente'"/>
                     <button name="btn_submit_to_pendiente" string="Volver a pendiente" type="object" invisible="selEstado == 'pendiente'"/>
                     <button name="btn_profesor_del_acta" string="Resuelve el profesor del acta" type="object" invisible="selEstado != 'pendiente'"/>
+                    <button name="btn_rechazar_caducadas" string="Rechazar las caducadas" type="object"/>
                     <field name="selEstado" widget="statusbar"/>
                 </header>
                 <sheet>

@@ -7,6 +7,8 @@ NOTA_APROBADO = 5
 # Plazo para reclamar desde la fecha del acta y mínimo de caracteres del motivo
 DIAS_PLAZO = 10
 MIN_MOTIVO = 20
+# Una reclamación que lleva 30 días sin resolver se rechaza
+DIAS_CADUCIDAD = 30
 
 
 class Reclamacion(models.Model):
@@ -216,3 +218,14 @@ class Reclamacion(models.Model):
             if record.profesor_id == record.acta_id.profesor_id:
                 raise models.ValidationError("Ya está puesto el profesor que firmó el acta.")
             record.write({'profesor_id': record.acta_id.profesor_id.id})
+
+    # Rechazar de una vez todas las reclamaciones que llevan más de 30 días pendientes
+    def btn_rechazar_caducadas(self):
+        limite = fields.Date.today() - timedelta(days=DIAS_CADUCIDAD)
+        caducadas = self.search([('selEstado', '=', 'pendiente'), ('dFecha', '<', limite)])
+        # FK
+        if not caducadas:
+            raise models.ValidationError(f"No hay reclamaciones con más de {DIAS_CADUCIDAD} días pendientes.")
+        # Todas con los mismos valores: un solo write (opción 3 del Tema 6)
+        caducadas.write({'selEstado': 'rechazada',
+                         'sResolucion': f"Rechazada automáticamente: más de {DIAS_CADUCIDAD} días sin resolver."})
