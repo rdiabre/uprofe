@@ -86,3 +86,4 @@ trabajo_final_manager,trabajo_final_manager,model_uprofe_trabajo_final,group_upr
 tribunal_tf_manager,tribunal_tf_manager,model_uprofe_tribunal_tf,group_uprofe_manager,1,1,1,1
 defensa_tf_manager,defensa_tf_manager,model_uprofe_defensa_tf,group_uprofe_manager,1,1,1,1
 expediente_manager,expediente_manager,model_uprofe_expediente,group_uprofe_manager,1,1,1,1
+acta_manager,acta_manager,model_uprofe_acta,group_uprofe_manager,1,1,1,1
