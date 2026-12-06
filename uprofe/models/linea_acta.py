@@ -4,6 +4,8 @@ from odoo import models, fields, api
 
 NOTA_APROBADO = 5
 NOTA_MAXIMA = 10
+# Como mucho una matrícula de honor por cada 20 alumnos del acta (y al menos una)
+ALUMNOS_POR_MATRICULA = 20
 
 
 class LineaActa(models.Model):
@@ -84,3 +86,73 @@ class LineaActa(models.Model):
                                       ('asignatura_id', '=', record.asignatura_id.id),
                                       ('acta_id.dFecha', '<=', record.acta_id.dFecha)])
             record.iConvocatoria = len(anteriores)
+
+    # Nota entre 0 y 10
+    @api.constrains('fNota')
+    def _check_nota(self):
+        for record in self:
+            if record.fNota < 0 or record.fNota > NOTA_MAXIMA:
+                raise models.ValidationError(f"La nota debe estar entre 0 y {NOTA_MAXIMA}.")
+
+    # Un alumno no puede estar a la vez en dos actas en borrador de la misma asignatura
+    @api.constrains('expediente_id', 'acta_id')
+    def _check_otra_acta_borrador(self):
+        for record in self:
+            if record.acta_id.selEstado == 'borrador':
+                otra = self.search([('id', '!=', record.id),
+                                    ('alumno_id', '=', record.alumno_id.id),
+                                    ('asignatura_id', '=', record.asignatura_id.id),
+                                    ('selEstado_acta', '=', 'borrador')], limit=1)
+                if otra:
+                    raise models.ValidationError(f"El alumno ya está en el {otra.acta_id.name}, que también está en borrador.")
+
+    # En un acta cerrada no se puede poner ni cambiar ninguna nota
+    @api.constrains('fNota', 'acta_id')
+    def _check_acta_cerrada(self):
+        for record in self:
+            if record.acta_id.selEstado == 'cerrada':
+                raise models.ValidationError(f"El {record.acta_id.name} está cerrada: no se pueden cambiar sus notas.")
+
+    # El alumno tiene que tener el expediente abierto y estar matriculado en alguna sesión de la asignatura
+    @api.constrains('expediente_id', 'acta_id')
+    def _check_alumno(self):
+        for record in self:
+            if record.expediente_id.selEstado == 'cerrado':
+                raise models.ValidationError(f"El {record.expediente_id.name} está cerrado.")
+            asignaturas = record.alumno_id.sesion_ids.mapped('asignatura_id')
+            if record.asignatura_id not in asignaturas:
+                raise models.ValidationError(f"{record.alumno_id.name} {record.alumno_id.sApellidos} no está matriculado en {record.asignatura_id.name}.")
+
+    # Como mucho una matrícula de honor por cada 20 alumnos del acta
+    @api.constrains('fNota')
+    def _check_matriculas(self):
+        for record in self:
+            acta = record.acta_id
+            matriculas = acta.linea_ids.filtered(lambda l: l.fNota == NOTA_MAXIMA)
+            # // es la división entera: 35 alumnos -> 1, 40 alumnos -> 2. Al menos una
+            maximo = max(1, len(acta.linea_ids) // ALUMNOS_POR_MATRICULA)
+            if len(matriculas) > maximo:
+                raise models.ValidationError(f"En esta acta solo puede haber {maximo} matrícula(s) de honor.")
+
+    # Si se escribe una nota mayor que 10, se pone un 10 y se avisa (como onchange_classes del gym)
+    @api.onchange('fNota')
+    def onchange_nota(self):
+        if self.fNota > NOTA_MAXIMA:
+            return {
+                'value': {'fNota': NOTA_MAXIMA},
+                'warning': {
+                    'title': 'Valores incorrectos',
+                    'message': 'La nota máxima es un 10.'
+                }
+            }
+
+    # Si el alumno ya tiene la asignatura aprobada en su expediente, se avisa
+    @api.onchange('expediente_id')
+    def _onchange_expediente(self):
+        if self.expediente_id and self.acta_id.asignatura_id in self.expediente_id.asignatura_ids:
+            return {
+                'warning': {
+                    'title': 'Asignatura ya superada',
+                    'message': 'Este alumno ya tiene la asignatura aprobada en su expediente.'
+                }
+            }
