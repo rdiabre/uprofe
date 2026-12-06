@@ -60,11 +60,53 @@
         </field>
     </record>
 
+    <!-- Search -->
+    <record id="view_expediente_search" model="ir.ui.view">
+        <field name="name">uprofe.expediente.search</field>
+        <field name="model">uprofe.expediente</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="alumno_id"/>
+                <field name="titulacion_id"/>
+                <field name="iNum_expediente"/>
+                <filter name="filtro_abiertos" string="Abiertos" domain="[('selEstado', '=', 'abierto')]"/>
+                <filter name="filtro_cerrados" string="Cerrados" domain="[('selEstado', '=', 'cerrado')]"/>
+                <separator/>
+                <filter name="filtro_mitad" string="Más de la mitad superada" domain="[('fProgreso', '&gt;=', 50)]"/>
+                <separator/>
+                <filter name="filtro_fecha" string="Fecha de apertura" date="dFecha_apertura"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="agrupar_titulacion" string="Titulación" context="{'group_by': 'titulacion_id'}"/>
+                    <filter name="agrupar_estado" string="Estado" context="{'group_by': 'selEstado'}"/>
+                    <filter name="agrupar_anio" string="Año de apertura" context="{'group_by': 'dFecha_apertura:year'}"/>
+                </group>
+                <!-- Búsqueda avanzada no vista en clase: panel lateral (searchpanel) con las titulaciones y el estado -->
+                <searchpanel>
+                    <field name="titulacion_id" icon="fa-graduation-cap" enable_counters="1"/>
+                    <field name="selEstado" string="Estado" select="multi" icon="fa-folder-open" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Vista avanzada: gráfico de barras con los expedientes de cada titulación, cada barra dividida por estado -->
+    <record id="view_expediente_graph" model="ir.ui.view">
+        <field name="name">uprofe.expediente.graph</field>
+        <field name="model">uprofe.expediente</field>
+        <field name="arch" type="xml">
+            <graph string="Expedientes por titulación" type="bar" stacked="1">
+                <field name="titulacion_id"/>
+                <field name="selEstado"/>
+            </graph>
+        </field>
+    </record>
+
     <!-- Action -->
     <record id="expediente_list_action" model="ir.actions.act_window">
         <field name="name">Expedientes</field>
         <field name="res_model">uprofe.expediente</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="search_view_id" ref="view_expediente_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Abre el primer expediente</p>
         </field>
