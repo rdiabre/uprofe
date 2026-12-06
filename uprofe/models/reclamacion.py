@@ -118,3 +118,29 @@ class Reclamacion(models.Model):
                 raise models.ValidationError("La reclamación no puede ser anterior a la fecha del acta.")
             if record.dFecha > record.acta_id.dFecha + timedelta(days=DIAS_PLAZO):
                 raise models.ValidationError(f"El plazo de reclamación es de {DIAS_PLAZO} días desde la fecha del acta.")
+
+    # Una reclamación resuelta tiene que tener la resolución, y si se acepta, el profesor que la resuelve
+    @api.constrains('selEstado', 'sResolucion', 'profesor_id')
+    def _check_resolucion(self):
+        for record in self:
+            if record.selEstado != 'pendiente' and (not record.sResolucion or record.sResolucion.strip() == ''):
+                raise models.ValidationError("Escribe la resolución antes de aceptar o rechazar la reclamación.")
+            if record.selEstado == 'aceptada' and not record.profesor_id:
+                raise models.ValidationError("Indica el profesor que resuelve la reclamación.")
+
+    # La nota nueva entre 0 y 10
+    @api.constrains('fNota_nueva')
+    def _check_nota_nueva(self):
+        for record in self:
+            if record.fNota_nueva < 0 or record.fNota_nueva > 10:
+                raise models.ValidationError("La nota nueva debe estar entre 0 y 10.")
+
+    # Un alumno solo puede tener una reclamación pendiente de la misma nota
+    @api.constrains('linea_id', 'selEstado')
+    def _check_una_pendiente(self):
+        for record in self:
+            if record.selEstado == 'pendiente':
+                otra = self.search([('id', '!=', record.id), ('linea_id', '=', record.linea_id.id),
+                                    ('selEstado', '=', 'pendiente')], limit=1)
+                if otra:
+                    raise models.ValidationError(f"Este alumno ya tiene pendiente la {otra.name}.")
