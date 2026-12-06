@@ -38,11 +38,14 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr t-foreach="state.lineaList" t-as="linea" t-key="linea.id">
+                                <tr t-foreach="state.lineaList" t-as="linea" t-key="linea.id" t-att-class="claseFila(linea)">
                                     <td t-esc="linea.iNum_linea"/>
                                     <td t-esc="linea.alumno_id[1]"/>
                                     <td t-esc="linea.expediente_id[1]"/>
-                                    <td t-esc="linea.fNota"/>
+                                    <td>
+                                        <input type="number" min="0" max="10" step="0.1" class="form-control"
+                                               t-att-value="linea.fNota" t-on-change="(e)=>this.updateNota(e, linea)"/>
+                                    </td>
                                     <td t-esc="calificaciones[linea.selCalificacion]"/>
                                 </tr>
                             </tbody>

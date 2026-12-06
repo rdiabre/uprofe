@@ -46,6 +46,20 @@ class CalificarComponente extends Component {
         this.state.lineaList = await this.orm.searchRead("uprofe.linea_acta", [['acta_id', '=', id]],
             ["iNum_linea", "alumno_id", "expediente_id", "fNota", "selCalificacion"])
     }
+
+    // La nota se guarda al cambiarla (orm.write) y se vuelven a leer las líneas para ver la calificación nueva
+    async updateNota(e, linea) {
+        await this.orm.write("uprofe.linea_acta", [linea.id], {fNota: e.target.value})
+        await this.getLineas()
+    }
+
+    // Clase de la fila según la nota
+    claseFila(linea) {
+        if (linea.fNota >= 5) {
+            return "table-success"
+        }
+        return "table-danger"
+    }
 }
 
 CalificarComponente.template = 'owl.CalificarComponente';
