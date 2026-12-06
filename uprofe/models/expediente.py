@@ -148,3 +148,17 @@ class Expediente(models.Model):
                 raise models.ValidationError(f"El alumno ya está en {curso}º.")
             # write en otro modelo a través de la FK
             record.alumno_id.write({'iCursoActual': curso})
+
+
+# Herencia por extensión (Tema 5): se añaden los expedientes al modelo Alumno, que es de otro compañero,
+# sin tocar su fichero. Los campos se guardan en la misma tabla de Alumno
+class Alumno(models.Model):
+    _inherit = 'uprofe.alumno'
+
+    expediente_ids = fields.One2many('uprofe.expediente', 'alumno_id', string="Expedientes")
+    iNum_expedientes = fields.Integer(string="Nº de expedientes", compute='_compute_num_expedientes')
+
+    @api.depends('expediente_ids')
+    def _compute_num_expedientes(self):
+        for record in self:
+            record.iNum_expedientes = len(record.expediente_ids)

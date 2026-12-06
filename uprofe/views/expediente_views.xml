@@ -101,6 +101,48 @@
         </field>
     </record>
 
+    <!-- Herencia de vistas (Tema 5): se cambia el formulario de Alumno, que es de otro compañero, sin tocar su fichero.
+         Solo se añade (after e inside): lo que ya tenía se queda igual -->
+    <record id="view_alumno_form_expedientes" model="ir.ui.view">
+        <field name="name">uprofe.alumno.form.expedientes</field>
+        <field name="model">uprofe.alumno</field>
+        <field name="inherit_id" ref="view_alumno_form"/>
+        <field name="arch" type="xml">
+            <!-- after: el número de expedientes, detrás del curso actual -->
+            <xpath expr="//field[@name='iCursoActual']" position="after">
+                <field name="iNum_expedientes"/>
+            </xpath>
+            <!-- inside: una pestaña al final de la hoja con los expedientes del alumno -->
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page name="expedientes" string="Expedientes">
+                        <field name="expediente_ids" readonly="1">
+                            <list>
+                                <field name="iNum_expediente"/>
+                                <field name="titulacion_id"/>
+                                <field name="fCreditos_superados"/>
+                                <field name="selEstado" widget="badge"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Herencia con replace sobre el formulario de Persona: el DNI se cambia por el mismo campo pero de
+         solo lectura una vez guardada la persona, porque sus expedientes y actas la identifican por él -->
+    <record id="view_persona_form_dni" model="ir.ui.view">
+        <field name="name">uprofe.persona.form.dni</field>
+        <field name="model">uprofe.persona</field>
+        <field name="inherit_id" ref="view_persona_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sDni']" position="replace">
+                <field name="sDni" readonly="id"/>
+            </xpath>
+        </field>
+    </record>
+
     <!-- Action -->
     <record id="expediente_list_action" model="ir.actions.act_window">
         <field name="name">Expedientes</field>
