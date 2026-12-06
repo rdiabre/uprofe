@@ -72,11 +72,22 @@
         </field>
     </record>
 
+    <!-- Gráfico -->
+    <record id="view_solicitud_graph" model="ir.ui.view">
+        <field name="name">uprofe.solicitud.graph</field>
+        <field name="model">uprofe.solicitud</field>
+        <field name="arch" type="xml">
+            <graph string="Solicitudes por estado" type="bar">
+                <field name="estado_solicitud_id"/>
+            </graph>
+        </field>
+    </record>
+
     <!-- Acción -->
     <record id="solicitud_list_action" model="ir.actions.act_window">
         <field name="name">Solicitudes</field>
         <field name="res_model">uprofe.solicitud</field>
-        <field name="view_mode">list,kanban,form</field>
+        <field name="view_mode">list,kanban,graph,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Crea la primera solicitud</p>
         </field>
