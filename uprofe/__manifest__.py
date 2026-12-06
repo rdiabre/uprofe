@@ -53,6 +53,7 @@ Descripción del módulo
         'reports/reports.xml',
         'reports/financiacion_report.xml',
         'reports/proyecto_investigacion_report.xml',
+        'reports/acta_report.xml',
         #Vistas
         'views/titulacion_views.xml',
         'views/estado_convenio_views.xml',

@@ -1,0 +1,57 @@
+<odoo>
+    <!-- Layout propio con cabecera y pie de página.
+         Odoo/wkhtmltopdf busca 3 bloques: div.header, div.article y div.footer.
+         La cabecera y el pie se repiten en todas las páginas del PDF.
+         Los estilos están en static/src/css/uprofe_report.css (ver assets en __manifest__.py) -->
+    <template id="uprofe_report_layout">
+        <t t-set="company" t-value="res_company"/>
+
+        <div class="header up-header">
+            <div class="row">
+                <div class="col-2">
+                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" class="up-logo" alt="Logo"/>
+                </div>
+                <div class="col-7">
+                    <div class="up-header-titulo">Universidad Pablo de Olavide</div>
+                    <div class="up-header-subtitulo">UPROFE · Gestión académica</div>
+                </div>
+                <div class="col-3 text-end up-header-subtitulo">
+                    Generado el<br/>
+                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/>
+                </div>
+            </div>
+        </div>
+
+        <div class="article" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+             t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <t t-out="0"/>
+        </div>
+
+        <div class="footer up-footer">
+            <div class="row">
+                <div class="col-8">Documento generado por UPROFE (Grupo 7 · TSI)</div>
+                <div class="col-4 text-end">Página <span class="page"/> de <span class="topage"/></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Acta de calificaciones: una por página -->
+    <template id="acta_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="uprofe.uprofe_report_layout">
+                    <div class="page up-report">
+
+                        <!-- TÍTULO -->
+                        <div class="up-titulo">
+                            <div class="up-titulo-texto">Acta de calificaciones nº <span t-field="o.iNum_acta"/></div>
+                            <!-- La clase depende del estado: up-estado-borrador, up-estado-publicada, up-estado-cerrada -->
+                            <span t-attf-class="up-estado up-estado-{{o.selEstado}}" t-field="o.selEstado"/>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
