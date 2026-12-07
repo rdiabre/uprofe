@@ -84,6 +84,7 @@ class TribunalTF(models.Model):
 
 
     #comprobamos que no haya conflicto de intereses (que el tutor no sea parte del tribunal de defensa del TFG) ni que tengan defensas a las mismas horas el mismo día
+    @api.contrains('profesor_ids, investigador_ids')
     def _comprobar_miembros_vs_defensas(self):
         for record in self:
             for defensa in record.defensa_tf_ids:

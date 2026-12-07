@@ -84,12 +84,12 @@ class DefensaTF(models.Model):
             if record.dFecha and record.dFecha.year < PRIMER_ANIO:
                 raise models.ValidationError(f"La fecha de la defensa no puede ser anterior a {PRIMER_ANIO}.")
 
-    #hora entre las 0:00 y las 24:00
+    #hora entre las 9:00 y las 20:15
     @api.constrains('fHora')
     def _check_hora(self):
         for record in self:
             if not HORA_MIN <= record.fHora < HORA_MAX:
-                raise models.ValidationError("La hora debe estar entre las 0:00 y las 23:59.")
+                raise models.ValidationError("La hora debe estar entre las 9:00 y las 20:15.")
 
 
     @api.constrains('tribunal_tf_id', 'espacio_id', 'dFecha', 'fHora')

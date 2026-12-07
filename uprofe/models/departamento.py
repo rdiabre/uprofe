@@ -2,6 +2,13 @@
 import re
 from odoo import models, fields, api
 
+def cambia(record, campo, nuevo):
+    #True si el valor que llega en write es distinto del que ya tiene el registro (vale también para Many2one)
+    actual = record[campo]
+    if hasattr(actual, 'id'):
+        return nuevo != actual.id
+    return nuevo != actual
+
 MAX_CODIGO = 5
 MAX_NOMBRE = 50
 MAX_AREA = 100
@@ -104,3 +111,60 @@ class Departamento(models.Model):
         if self.sArea_conocimiento:
             area = self.sArea_conocimiento.strip()
             self.sArea_conocimiento = area[:1].upper() + area[1:]
+
+
+#reglas de negosio
+
+#regla 1: código y nombre siempre normalizados al guardar, vengan de un formulario o de una importación
+    @api.model
+    def _normalizar(self, vals):
+        if vals.get('sCod_departamento'):
+            vals['sCod_departamento'] = vals['sCod_departamento'].replace(' ', '').upper()
+        if vals.get('name'):
+            nombre = vals['name'].strip()
+            vals['name'] = nombre[:1].upper() + nombre[1:]
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            self._normalizar(vals)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._normalizar(vals)
+        for record in self:
+            #regla 2: el código identifica al departamento, no se cambia si ya tiene profesores
+            if 'sCod_departamento' in vals and cambia(record, 'sCod_departamento', vals['sCod_departamento']) and record.profesor_ids:
+                raise models.ValidationError(
+                    f"No se puede cambiar el código de {record.name}: ya tiene {len(record.profesor_ids)} profesores asociados.")
+        return super().write(vals)
+
+    def unlink(self):
+        for record in self:
+            #regla 3: no se borra un departamento con profesores
+            if record.profesor_ids:
+                raise models.ValidationError(
+                    f"No se puede borrar el departamento {record.name}: tiene {len(record.profesor_ids)} profesores. "
+                    f"Cámbialos antes de departamento.")
+            #regla 4: tampoco con grupos de investigación
+            if record.grupo_inv_ids:
+                raise models.ValidationError(
+                    f"No se puede borrar el departamento {record.name}: tiene {len(record.grupo_inv_ids)} grupos de investigación.")
+        return super().unlink()
+
+    #regla 5: al añadir un profesor a un departamento no se le puede quitar a otro departamento sin más.
+    #Si el profesor ya pertenece a otro departamento, hay que cambiárselo explícitamente desde su ficha.
+    @api.model
+    def _comprobar_profesores_ajenos(self, vals, record=None):
+        ids = []
+        for comando in vals.get('profesor_ids') or []: #por si no viene ese campo
+            if comando[0] == 4:        #(4, id): añadir un profesor existente
+                ids.append(comando[1])
+            elif comando[0] == 6:      #(6, 0, [ids]): sustituir la lista entera
+                ids += comando[2]
+        profesores = self.env['uprofe.profesor'].browse(ids).exists() #buscamos los que existan en la bbdd
+        ajenos = profesores.filtered(lambda p: p.departamento_id and p.departamento_id != record) #tienen departamento y no es este
+        if ajenos:
+            detalle = ', '.join(f"{profe.name} {profe.sApellidos} ({profe.departamento_id.name})" for profe in ajenos)
+            raise models.ValidationError(
+                f"Estos profesores ya pertenecen a otro departamento: {detalle}. Cámbiales el departamento desde su ficha.")
