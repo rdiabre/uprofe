@@ -34,6 +34,10 @@ Descripción del módulo
         'data/uprofe.estado_movilidad.csv',
         'data/uprofe.estado_learning_agreement.csv',
         'data/uprofe.estado_la_linea.csv',
+        # Datos de prueba de Fernando: catálogos de convenio y acuerdo, y convenios
+        'data/uprofe.estado_convenio.csv',
+        'data/uprofe.estado_acuerdo.csv',
+        'data/uprofe.convenio.csv',
         # Datos de prueba de entidades de compañeros que exigen plaza, movilidad y línea
         'data/uprofe.tipo_convocatoria.csv',
         'data/uprofe.estado_convocatoria.csv',
@@ -41,6 +45,7 @@ Descripción del módulo
         'data/uprofe.tipo_solicitud.csv',
         'data/uprofe.estado_solicitud.csv',
         'data/uprofe.solicitud.csv',
+        'data/uprofe.doc_adjunta.csv',
         'data/uprofe.asignatura.csv',
         'data/uprofe.ciudad.csv',
         'data/uprofe.universidad_destino.csv',
@@ -55,10 +60,13 @@ Descripción del módulo
         'data/uprofe.departamento.csv',
         'data/uprofe.titulacion.csv',
         'data/datos_prueba_docencia.xml',
+        # Datos de prueba de Rodrigo: apartado investigacion
+        'data/datos_prueba_investigacion.xml',
         #Informes
         'reports/reports.xml',
         'reports/financiacion_report.xml',
         'reports/proyecto_investigacion_report.xml',
+        'reports/solicitud_report.xml',
         'reports/acta_report.xml',
         #Vistas
         'views/titulacion_views.xml',

@@ -3,7 +3,7 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
-class grupo_inv(models.Model):
+class Grupo_inv(models.Model):
     _name = 'uprofe.grupo_inv'
     _description = 'Grupos de investigación'
     

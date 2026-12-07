@@ -24,6 +24,9 @@
         <field name="model">uprofe.linea_investigacion</field>
         <field name="arch" type="xml">
             <form string="Líneas de investigación">
+                <header>
+                    <button name="btn_vaciar_equipo" string="Vacíar equipo" type="object" class="oe_highlight"/>
+                </header>
                 <sheet layout="auto">
                     <group>
                         <field name="name" />

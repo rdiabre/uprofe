@@ -3,8 +3,9 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
+
 class estado_solicitud(models.Model):
-    _name= 'uprofe.estado_solicitud'
+    _name = 'uprofe.estado_solicitud'
     _description = 'Estados de la solicitud'
     _order = 'name asc'
 
@@ -14,8 +15,13 @@ class estado_solicitud(models.Model):
     @api.constrains('name')
     def _check_name_unique(self):
         for record in self:
-            if self.search_count([("id", "!=", record.id), ("name", "=ilike", record.name.strip())]):
-                raise ValidationError("Ya existe un estado de solicitud con este nombre.")
+            if record.name and self.search_count([
+                ("id", "!=", record.id),
+                ("name", "=ilike", record.name.strip())
+            ]):
+                raise ValidationError(
+                    "Ya existe un estado de solicitud con este nombre."
+                )
 
     @api.constrains('name')
     def _check_name_not_empty(self):
