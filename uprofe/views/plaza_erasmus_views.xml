@@ -17,7 +17,7 @@
                 <field name="sNivel_idioma"/>
                 <field name="iDuracion_meses"/>
                 <field name="iNum_vacantes"/>
-                <field name="iVacantes_libres"/>
+                <field name="iVacantes_libres" widget="uprofe_vacantes_erasmus"/>
                 <field name="fAyuda_total" optional="hide"/>
             </list>
         </field>
@@ -38,7 +38,7 @@
                         <group string="Datos de la plaza">
                             <field name="iDuracion_meses"/>
                             <field name="iNum_vacantes"/>
-                            <field name="iVacantes_libres"/>
+                            <field name="iVacantes_libres" widget="uprofe_vacantes_erasmus"/>
                             <field name="convocatoria_id"/>
                         </group>
                         <group string="Destino y requisitos">

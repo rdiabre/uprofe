@@ -30,6 +30,7 @@
                 <header>
                     <button name="action_nueva_version" type="object" string="Nueva versión" class="btn-primary"
                             invisible="not id"/>
+                    <button name="%(action_report_learning_agreement)d" type="action" string="Imprimir PDF" invisible="not id"/>
                     <field name="estado_id" widget="statusbar" options="{'clickable': '1'}"/>
                 </header>
                 <sheet>
@@ -48,7 +49,7 @@
                         <group string="Resumen">
                             <field name="iNum_lineas"/>
                             <field name="fCreditos_totales"/>
-                            <field name="fCreditos_reconocidos"/>
+                            <field name="fCreditos_reconocidos" widget="uprofe_barra_creditos" options="{'campo_total': 'fCreditos_totales'}"/>
                             <field name="fNota_media"/>
                             <field name="bFirmado"/>
                         </group>
@@ -63,7 +64,7 @@
                                     <field name="fCreditos_ects"/>
                                     <field name="estado_id"/>
                                     <field name="fNota"/>
-                                    <field name="sCalificacion"/>
+                                    <field name="sCalificacion" widget="uprofe_insignia_calificacion"/>
                                     <field name="fCreditos_reconocidos" sum="Total"/>
                                 </list>
                             </field>

@@ -1,0 +1,72 @@
+.o_uprofe_oferta {
+    color: #172a46;
+    font: 11pt/1.45 Arial, sans-serif;
+    -webkit-print-color-adjust: exact;
+}
+
+.o_uprofe_oferta_header {
+    padding: 18px 22px;
+    color: #fff;
+    background: #193879;
+    border-bottom: 4px solid #e8ab32;
+    page-break-inside: avoid;
+}
+
+.o_uprofe_oferta_header p,
+.o_uprofe_oferta_header h1 {
+    margin: 0 0 6px;
+}
+
+.o_uprofe_oferta_resumen {
+    margin: 14px 0;
+    padding: 10px 12px;
+    background: #edf3fa;
+}
+
+.o_uprofe_oferta_resumen strong {
+    display: block;
+}
+
+.o_uprofe_oferta h2 {
+    margin-top: 20px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #e8ab32;
+    font-size: 16pt;
+    page-break-after: avoid;
+}
+
+.o_uprofe_oferta table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    table-layout: fixed;
+    border: 1px solid #cbd6e5;
+}
+
+.o_uprofe_oferta thead {
+    display: table-header-group;
+    color: white;
+    background: #193879;
+}
+
+.o_uprofe_oferta tr {
+    page-break-inside: avoid;
+}
+
+.o_uprofe_oferta th,
+.o_uprofe_oferta td {
+    padding: 7px;
+    border-bottom: 1px solid #cbd6e5;
+    vertical-align: top;
+    text-align: left;
+    word-wrap: break-word;
+}
+
+.o_uprofe_oferta tbody tr:nth-child(even) {
+    background: #edf3fa;
+}
+
+.o_uprofe_oferta th.o_uprofe_oferta_num,
+.o_uprofe_oferta td.o_uprofe_oferta_num {
+    text-align: right;
+}
