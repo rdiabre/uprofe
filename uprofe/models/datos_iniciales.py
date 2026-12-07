@@ -19,6 +19,10 @@ CLAVES_NATURALES = [
     ('uprofe.estado_movilidad', [['sName']]),
     ('uprofe.estado_learning_agreement', [['sName']]),
     ('uprofe.estado_la_linea', [['sName']]),
+    ('uprofe.estado_convenio', [['name']]),
+    ('uprofe.estado_acuerdo', [['name']]),
+    ('uprofe.convenio', [['name']]),
+    ('uprofe.doc_adjunta', [['name']]),
     ('uprofe.tipo_convocatoria', [['name']]),
     ('uprofe.estado_convocatoria', [['name']]),
     ('uprofe.convocatoria', [['name']]),
@@ -33,6 +37,9 @@ CLAVES_NATURALES = [
     ('uprofe.movilidad', [['sNum_movilidad']]),
     ('uprofe.learning_agreement', [['sNum_la']]),
     ('uprofe.la_linea', [['learning_agreement_id:id', 'iNum_linea']]),
+    ('uprofe.direccion', [['name']]),
+    ('uprofe.departamento', [['sCod_departamento'], ['name']]),
+    ('uprofe.titulacion', [['sCod_titulacion'], ['name']]),
 ]
 
 

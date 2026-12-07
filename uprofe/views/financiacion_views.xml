@@ -18,7 +18,8 @@
         <field name="arch" type="xml">
             <form string="Financiaciones">
                 <header>
-                    <button name="action_print_class" string="Imprimir clase (PDF)" type="object" class="btn-primary"/>
+                    <button name="btn_desvincular_personas" string="Quitar personas financiadas" type="object" class="oe_highlight"/>
+                    <button name="action_print_financiacion" string="Imprimir financiación (PDF)" type="object" class="btn-primary"/>
                 </header>
                 <sheet layout="auto">
                     <group>

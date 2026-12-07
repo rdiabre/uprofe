@@ -1,0 +1,8 @@
+<odoo>
+    <!-- Acción de cliente del componente OWL (static/src/components/calificar), como en la EPD 10.
+         El "tag" es el nombre con el que el componente se registra en registry.category('actions') -->
+    <record id="action_owl_calificar" model="ir.actions.client">
+        <field name="name">Calificar acta</field>
+        <field name="tag">owl.action_CalificarComponente_js</field>
+    </record>
+</odoo>

@@ -9,6 +9,7 @@
                 <field name="sCursoAcademico"/>
                 <field name="dtFechaApertura"/>
                 <field name="dtFechaCierre"/>
+                <field name="iDiasRestantes"/>
                 <field name="tipo_convocatoria_id"/>
                 <field name="estado_convocatoria_id"/>
             </list>
@@ -32,6 +33,7 @@
                         <group>
                             <field name="dtFechaApertura"/>
                             <field name="dtFechaCierre"/>
+                            <field name="iDiasRestantes"/>
                         </group>
                     </group>
                 </sheet>

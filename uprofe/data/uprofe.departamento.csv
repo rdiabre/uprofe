@@ -1,0 +1,11 @@
+id,sCod_departamento,name,sArea_conocimiento
+departamento_inf,INF,Informática,Lenguajes y Sistemas Informáticos
+departamento_mat,MAT,Matemáticas,Estadística e Investigación Operativa
+departamento_eco,ECO,Economía,Fundamentos del Análisis Económico
+departamento_dpu,DPU,Derecho Público,Derecho Administrativo
+departamento_hum,HUM,Humanidades,Historia Contemporánea
+departamento_bio,BIO,Biología Molecular,Bioquímica y Biología Molecular
+departamento_dep,DEP,Deporte,Educación Física y Deportiva
+departamento_geo,GEO,Geografía,Análisis Geográfico Regional
+departamento_soc,SOC,Sociología,Sociología
+departamento_fis,FIS,Física,Física Aplicada

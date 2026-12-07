@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
+import re
 
 from odoo import models, fields, api
 
 MAX_DESPACHO = 30
+# Despacho con el formato edificio.planta.número. Ej: 11.2.14
+REGEX_DESPACHO = r'^\d{1,2}\.\d{1,2}\.\d{1,3}$'
+MAX_POR_DESPACHO = 2      # como mucho dos profesores comparten despacho
+MAX_HORAS = 300           # horas de clase que puede impartir un profesor como máximo
 
 class Profesor(models.Model):
     _name = 'uprofe.profesor'
@@ -72,3 +77,95 @@ class Profesor(models.Model):
         if self.sDespacho:
             self.sDespacho = self.sDespacho.strip()
             
+
+    # Formato del despacho: edificio.planta.número
+    @api.constrains('sDespacho')
+    def _check_formato_despacho(self):
+        for record in self:
+            if record.sDespacho and not re.match(REGEX_DESPACHO, record.sDespacho.strip()):
+                raise models.ValidationError("El despacho debe tener el formato edificio.planta.número (por ejemplo: 11.2.14).")
+
+    # Como mucho dos profesores en el mismo despacho
+    @api.constrains('sDespacho')
+    def _check_ocupacion_despacho(self):
+        for record in self:
+            if record.sDespacho:
+                companeros = self.search([('id', '!=', record.id), ('sDespacho', '=', record.sDespacho.strip())])
+                if len(companeros) >= MAX_POR_DESPACHO:
+                    raise models.ValidationError(f"El despacho {record.sDespacho} ya lo comparten {', '.join(companeros.mapped('name'))}.")
+
+    # Solo un doctor puede ser tutor interno
+    @api.constrains('bDoctor', 'bTutor_interno')
+    def _check_tutor_doctor(self):
+        for record in self:
+            if record.bTutor_interno and not record.bDoctor:
+                raise models.ValidationError("Solo un profesor doctor puede ser tutor interno.")
+
+    # Un máximo de horas de clase
+    @api.constrains('sesion_ids')
+    def _check_horas(self):
+        for record in self:
+            if record.fHoras_impartidas > MAX_HORAS:
+                raise models.ValidationError(f"Un profesor no puede impartir más de {MAX_HORAS} horas de clase.")
+
+    """REGLAS DE NEGOCIO (botones de la cabecera). Como en los btn_submit del gym, pero antes de escribir
+    se valida: los atributos sencillos, las claves ajenas (FK) y el estado (si el botón se puede pulsar)"""
+
+    # Nombrar tutor interno
+    def btn_hacer_tutor(self):
+        for record in self:
+            # Atributo sencillo: solo un doctor puede ser tutor interno
+            if not record.bDoctor:
+                raise models.ValidationError(f"{record.name} {record.sApellidos} no es doctor: no puede ser tutor interno.")
+            # FK: tiene que ser de un departamento
+            if not record.departamento_id:
+                raise models.ValidationError(f"Asigna un departamento a {record.name} {record.sApellidos} antes de hacerlo tutor interno.")
+            # Botón
+            if record.bTutor_interno:
+                raise models.ValidationError(f"{record.name} {record.sApellidos} ya es tutor interno.")
+        # Todos con el mismo valor: un solo write para todos los registros (opción 3 del Tema 6)
+        self.write({'bTutor_interno': True})
+
+    # Quitar de tutor interno
+    def btn_quitar_tutor(self):
+        for record in self:
+            if not record.bTutor_interno:
+                raise models.ValidationError(f"{record.name} {record.sApellidos} no es tutor interno.")
+        self.write({'bTutor_interno': False})
+
+    # Quitar el doctorado (si se marcó por error): también deja de ser tutor interno
+    def btn_quitar_doctor(self):
+        for record in self:
+            if not record.bDoctor:
+                raise models.ValidationError(f"{record.name} {record.sApellidos} no es doctor.")
+        # Los dos campos en la misma operación
+        self.write({'bDoctor': False, 'bTutor_interno': False})
+
+    # Quitar al profesor de las sesiones que aún no se han dado (como btn_submit_to_cancelado del gym en la EPD 6)
+    def btn_quitar_sesiones_futuras(self):
+        hoy = fields.Datetime.now()
+        for record in self:
+            futuras = record.sesion_ids.filtered(lambda s: s.dtInicio > hoy)
+            # FK
+            if not futuras:
+                raise models.ValidationError(f"{record.name} {record.sApellidos} no tiene sesiones futuras.")
+            # FK: las sesiones en las que es el único profesor se quedarían sin nadie
+            solo_el = futuras.filtered(lambda s: len(s.profesor_ids) == 1)
+            if solo_el:
+                raise models.ValidationError(f"{record.name} es el único profesor de {', '.join(solo_el.mapped('name'))}: "
+                                             "asigna antes otro profesor a esas sesiones.")
+            # (3, id): quita la relación sin borrar la sesión. Todas las tuplas en un solo write
+            record.write({'sesion_ids': [(3, sesion.id) for sesion in futuras]})
+
+    # Abrir el calendario con las sesiones del profesor
+    def btn_ver_sesiones(self):
+        self.ensure_one()
+        if not self.sesion_ids:
+            raise models.ValidationError(f"{self.name} {self.sApellidos} no tiene sesiones.")
+        return {
+            'name': f"Sesiones de {self.name}",
+            'type': 'ir.actions.act_window',
+            'res_model': 'uprofe.sesion',
+            'view_mode': 'calendar,list,form',
+            'domain': [('profesor_ids', 'in', self.ids)],
+        }

@@ -3,6 +3,7 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
+
 class doc_adjunta(models.Model):
     _name = 'uprofe.doc_adjunta'
     _description = 'Documentos adjuntos'
@@ -20,14 +21,21 @@ class doc_adjunta(models.Model):
     @api.constrains('name')
     def _check_name_unique(self):
         for record in self:
-            if self.search_count([("id", "!=", record.id), ("name", "=ilike", record.name.strip())]):
-                raise ValidationError("Ya existe un documento con este número.")
+            if record.name and self.search_count([
+                ("id", "!=", record.id),
+                ("name", "=ilike", record.name.strip())
+            ]):
+                raise ValidationError(
+                    "Ya existe un documento con este número."
+                )
 
     @api.constrains('name')
     def _check_name_not_empty(self):
         for record in self:
-            if len(record.name.strip()) == 0:
-                raise ValidationError("El número de documento no puede estar vacío.")
+            if not record.name or not record.name.strip():
+                raise ValidationError(
+                    "El número de documento no puede estar vacío."
+                )
 
     @api.constrains('sNombreFichero')
     def _check_nombre_fichero_not_empty(self):
