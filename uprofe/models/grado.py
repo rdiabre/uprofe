@@ -6,6 +6,7 @@ MIN_CURSOS_GRADO = 3
 MAX_CURSOS_GRADO = 6
 MIN_CREDITOS_GRADO = 180 #grado de tres años
 MAX_CREDITOS_GRADO = 360 #doble grado
+CREDITOS_CURSO_GRADO = (45, 75)   #créditos por curso permitidos
 
 # Ramas de conocimiento oficiales de la universidad española
 RAMAS_CONOCIMIENTO = [
@@ -16,6 +17,12 @@ RAMAS_CONOCIMIENTO = [
     ('ingenieria_arquitectura', 'Ingeniería y Arquitectura'),
 ]
 
+def cambia(record, campo, nuevo):
+    #True si el valor que llega en write es distinto del que ya tiene el registro (vale también para Many2one)
+    actual = record[campo]
+    if hasattr(actual, 'id'):
+        return nuevo != actual.id
+    return nuevo != actual
 
 class Grado(models.Model):
     _name = 'uprofe.grado'
@@ -67,3 +74,43 @@ class Grado(models.Model):
         if self.name:
             nombre = self.name.strip()
             self.name = nombre[:1].upper() + nombre[1:]
+
+
+#reglas de negocio
+
+#creditos por curso coherentes con los creditos totales y la duracion
+    @api.constrains('iCreditos_totales','iDuracion_cursos', 'titulacion_id')
+    def _check_creditos_por_curso(self):
+        minimo, maximo = MAX_CREDITOS_GRADO
+        for record in self:
+            if record.iDuracion_cursos and not minimo <= record.iCreditos_totales / record.iDuracion_cursos <= maximo:
+                raise models.ValidationError(f"Un grado debe tener entre {minimo} y {maximo} créditos por curso"
+                                             f"ahora tiene {record.iCreditos_totales / record.iDuracion_cursos:1f}")
+
+    #no puede haber dos grados con el mismo nombre
+    @api.constrains('name', 'titulacion_id')
+    def _check_nombre_unico(self):
+        for record in self:
+            if record.name and self.search_count([('id', '!=', record.id), ('name', '=ilike', record.name.strip())]):
+                raise models.ValidationError(f"Ya existe un grado con el nombre {record.name}")
+
+
+    def write(self, vals):
+        for record in self:
+            #la titulacion de un grado es la suya desde que se crea, no se cambia
+            if 'titulacion_id' in vals and cambia(record, 'titulacion_id', vals['titulacion_id']):
+                raise models.ValidationError("La titulacion de un grado no se puede cambiar una vez creado")
+            #la rama de conocimiento no se cambia si la titulacion ya tiene planes de estudio
+            if 'selRama_conocimiento' in vals and cambia(record, 'selRama_conocimiento', vals['selRama_conocimiento']) and record.titulacion_id.plan_estudio_ids:
+                raise models.ValidationError(f"No se puede cambiar la rama de conocimiento de {record.name}: ya tiene planes de estudio")
+        return super().write(vals) 
+
+#al borrar un grado se borra también su titulación, salvo que tenga planes
+    def unlink(self):
+        for record in self:
+            if record.titulacion_id.plan_estudio_ids:
+                raise models.ValidationError(f"No se puede borrar {record.name}: tiene {len(record.titulacion_id.plan_estudio_ids)} planes de estudio")
+        titulaciones = self.mapped('titulacion_id')
+        resultado = super().unlink()
+        titulaciones.unlink()
+        return resultado
