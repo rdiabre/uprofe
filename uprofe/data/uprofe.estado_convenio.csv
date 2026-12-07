@@ -1,0 +1,4 @@
+id,name,sDescripcion
+estado_convenio_borrador,Borrador,Convenio en preparación todavía sin firmar
+estado_convenio_vigente,Vigente,Convenio firmado y en vigor
+estado_convenio_caducado,Caducado,Convenio cuya fecha de fin ya ha pasado
