@@ -25,7 +25,7 @@ class Alumno(models.Model):
 
     _sql_constraints = [
         ('persona_unique', 'unique(persona_id)','Esta persona ya está registrada como alumno'),
-        #('usuario_unique', 'unique(usuario_id)', 'Este usuario ya está asociado a otro alumno')
+        ('usuario_unique', 'unique(usuario_id)', 'Este usuario ya está asociado a otro alumno')
     ]
 
     @api.depends('sesion_ids')

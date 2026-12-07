@@ -9,7 +9,14 @@ REGEX_NUM_DEFENSA = r'^[A-Z0-9-]+$'
 PRIMER_ANIO = 2000 
 NOTA_MIN = 0.0
 NOTA_MAX = 10.0
+HORA_MIN = 9.0    #las defensas empiezan a partir de las 9:00
+HORA_MAX = 21.0   #y como tarde a las 21:00
+SEPARACION_DEFENSAS = 0.75 #deben pasar 45 minutos como minimo entre cada defensa que se dé en la misma ubicación
 
+def formatear_hora(hora):
+    #9.75 -> "09:45" (me lo ha hecho la IA xd, no sabía lo que era divmod)
+    horas, minutos = divmod(round(hora * 60), 60)
+    return f"{horas:02d}:{minutos:02d}"
 
 class DefensaTF(models.Model):
     _name = 'uprofe.defensa_tf'
@@ -77,12 +84,33 @@ class DefensaTF(models.Model):
             if record.dFecha and record.dFecha.year < PRIMER_ANIO:
                 raise models.ValidationError(f"La fecha de la defensa no puede ser anterior a {PRIMER_ANIO}.")
 
-    #hora entre las 0:00 y las 24:00
+    #hora entre las 9:00 y las 20:15
     @api.constrains('fHora')
     def _check_hora(self):
         for record in self:
-            if not 0 <= record.fHora < 24:
-                raise models.ValidationError("La hora debe estar entre las 0:00 y las 23:59.")
+            if not HORA_MIN <= record.fHora < HORA_MAX:
+                raise models.ValidationError("La hora debe estar entre las 9:00 y las 20:15.")
+
+
+    @api.constrains('tribunal_tf_id', 'espacio_id', 'dFecha', 'fHora')
+    def _check_solapamiento(self):
+        for record in self:
+            if not record.dFecha:
+                continue
+            mismas_fecha = self.search([('id', '!=', record.id), ('dFecha', '=', record.dFecha)])
+            for otra in mismas_fecha:
+                if abs(otra.fHora - record.fHora) >= SEPARACION_DEFENSAS:
+                    continue
+                if otra.tribunal_tf_id == record.tribunal_tf_id:
+                    raise models.ValidationError(
+                        f"El tribunal {record.tribunal_tf_id.sNum_tribunal} ya tiene la defensa {otra.sNum_defensa} a las "
+                        f"{formatear_hora(otra.fHora)}. Entre dos defensas del mismo tribunal tienen que pasar al menos "
+                        f"{round(SEPARACION_DEFENSAS * 60)} minutos.")
+                if otra.espacio_id == record.espacio_id:
+                    raise models.ValidationError(
+                        f"El espacio {record.espacio_id.sCod_espacio} ya está ocupado por la defensa {otra.sNum_defensa} a las "
+                        f"{formatear_hora(otra.fHora)}. Entre dos defensas en el mismo espacio tienen que pasar al menos "
+                        f"{round(SEPARACION_DEFENSAS * 60)} minutos.")
 
     #nota entre 0 y 10
     @api.constrains('fCalificacion')
@@ -99,6 +127,13 @@ class DefensaTF(models.Model):
         for record in self:
             if record.fCalificacion and record.dFecha and record.dFecha > hoy:
                 raise models.ValidationError("No se puede calificar una defensa que todavía no se ha celebrado.")
+
+    #al crear o cambiar una defensa, el tribunal tiene que seguir cumpliendo sus reglas con ella
+    # --> tutor fuera del tribunal y sin doble reserva de ningún miembro)
+    @api.constrains('tribunal_tf_id', 'trabajo_final_id', 'dFecha', 'fHora')
+    def _check_tribunal_vs_defensa(self):
+        for record in self:
+            record.tribunal_tf_id._comprobar_miembros_vs_defensas()
 
     #número en mayúsculas y sin espacios
     @api.onchange('sNum_defensa')
