@@ -15,6 +15,7 @@ class solicitud(models.Model):
 
     tipo_solicitud_id = fields.Many2one('uprofe.tipo_solicitud', string="Tipo de solicitud", required=True)
     estado_solicitud_id = fields.Many2one('uprofe.estado_solicitud', string="Estado de la solicitud", required=True)
+    doc_adjunta_ids = fields.One2many('uprofe.doc_adjunta', 'solicitud_id', string='Documentos adjuntos')
 
     @api.constrains('name')
     def _check_name_unique(self):

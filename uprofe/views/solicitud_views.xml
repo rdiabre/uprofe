@@ -38,6 +38,18 @@
                     <group>
                         <field name="sObservaciones"/>
                     </group>
+                    <notebook>
+                        <page string="Documentos adjuntos">
+                            <field name="doc_adjunta_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="sNombreFichero"/>
+                                    <field name="sTipoDocumento"/>
+                                    <field name="dFechaSubida"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
