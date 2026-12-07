@@ -12,7 +12,6 @@
     <menuitem name="Estados de solicitud" id="estado_solicitud_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="estado_solicitud_list_action"/>
     <menuitem name="Estados de acuerdo" id="estado_acuerdo_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="estado_acuerdo_list_action"/>
     <menuitem name="Convenios" id="convenio_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="convenio_list_action"/>
-    <menuitem name="Patentes" id="patente_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="patente_list_action"/>
     <menuitem name="Trabajos finales" id="trabajo_final_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="trabajo_final_list_action"/>
     <menuitem name="Alumno" id="alumno_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="alumno_list_action"/>
     <menuitem name="Departamento" id="departamento_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="departamento_list_action"/>
@@ -24,9 +23,6 @@
     <menuitem name="Tribunales TFG" id="tribunal_tf_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="tribunal_tf_list_action"/>
     <menuitem name="Defensas TFG" id="defensa_tf_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="defensa_tf_list_action"/>
 
-    <menuitem name="Libros de investigación" id="libro_inv_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="libro_inv_list_action"/>
-    <menuitem name="Aportaciones a congreso" id="congreso_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="congreso_list_action"/>
-    <menuitem name="Artículos" id="articulo_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="articulo_list_action"/>
     <menuitem name="Tipos de solicitud" id="tipo_solicitud_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="tipo_solicitud_list_action"/>
 
     <menuitem name="Estados de convocatoria" id="estado_convocatoria_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="estado_convocatoria_list_action"/>
@@ -52,6 +48,18 @@
     <menuitem name="Reservas" id="menu_reservas" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="5"/>
     <menuitem id="menu_uprofe_horarios" name="Horarios de disponibilidad" parent="menu_reservas" action="action_uprofe_horarios" groups="group_uprofe_manager" sequence="1"/>
     <menuitem id="menu_uprofe_reservas" name="Reservas" parent="menu_reservas" action="action_uprofe_reservas" groups="group_uprofe_manager" sequence="2"/>
+
+    <!-- Investigación -->
+    <menuitem name="Investigación" id="menu_investigacion" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="6"/>
+    <menuitem name="Líneas de investigación" id="linea_investigacion_menu" parent="menu_investigacion" groups="group_uprofe_manager" action="linea_investigacion_list_action"/>
+    <menuitem name="Grupos de investigación" id="grupo_inv_menu" parent="menu_investigacion" groups="group_uprofe_manager" action="grupo_inv_list_action"/>
+    <menuitem name="Proyectos de investigación" id="proyecto_investigacion_menu" parent="menu_investigacion" groups="group_uprofe_manager" action="proyecto_investigacion_list_action"/>
+    <menuitem name="Financiaciones" id="financiacion_menu" parent="menu_investigacion" groups="group_uprofe_manager" action="financiacion_list_action"/>
+    <menuitem name="Publicaciones" id="menu_publicaciones" parent="menu_investigacion" groups="group_uprofe_manager" sequence="5"/>
+    <menuitem name="Artículos" id="articulo_menu" parent="menu_publicaciones" groups="group_uprofe_manager" action="articulo_list_action"/>
+    <menuitem name="Aportaciones a congreso" id="congreso_menu" parent="menu_publicaciones" groups="group_uprofe_manager" action="congreso_list_action"/>
+    <menuitem name="Libros de investigación" id="libro_inv_menu" parent="menu_publicaciones" groups="group_uprofe_manager" action="libro_inv_list_action"/>
+    <menuitem name="Patentes" id="patente_menu" parent="menu_publicaciones" groups="group_uprofe_manager" action="patente_list_action"/>
 
     <!-- Prácticas -->
     <menuitem name="Prácticas" id="menu_uprofe_practicas_root" parent="uprofe_menu" groups="group_uprofe_manager" sequence="40"/>
@@ -92,18 +100,9 @@
     
     <menuitem name="Aulas" id="menu_uprofe_aula" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_aula"/>
 
-    <menuitem name="Proyectos de investigación" id="proyecto_investigacion_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="proyecto_investigacion_list_action"/>
-
     <menuitem name="Estados de convenio" id="estado_convenio_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="estado_convenio_list_action"/>
 
-    <menuitem name="Líneas de investigación" id="linea_investigacion_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="linea_investigacion_list_action"/>
-
     <menuitem name="Laboratorios" id="menu_uprofe_laboratorio" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_laboratorio"/>
-    
-    <menuitem name="Grupos de investigación" id="grupo_inv_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="grupo_inv_list_action"/>
-
-    <menuitem name="Financiaciones" id="financiacion_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="financiacion_list_action"/>
-
 
     <menuitem name="Guías docentes" id="menu_uprofe_guia_docente" parent="uprofe_menu" groups="group_uprofe_manager" action="guia_docente_list_action"/>
 
@@ -116,6 +115,8 @@
     <menuitem id="menu_uprofe_configuracion_movilidad" name="Configuración" parent="menu_uprofe_movilidad" sequence="90"/>
 
     <!-- Entidades de movilidad (antes en cada *_views.xml) -->
+    <menuitem id="menu_uprofe_panel_erasmus" name="Panel Erasmus" parent="menu_uprofe_movilidad"
+              groups="group_uprofe_manager" action="action_uprofe_panel_erasmus" sequence="1"/>
     <menuitem id="menu_uprofe_universidad_destino" name="Universidades" parent="menu_uprofe_movilidad" action="action_uprofe_universidad_destino" sequence="10"/>
     <menuitem id="menu_uprofe_plaza_erasmus" name="Plazas" parent="menu_uprofe_movilidad" action="action_uprofe_plaza_erasmus" sequence="20"/>
     <menuitem id="menu_uprofe_asignatura_destino" name="Asignaturas de destino" parent="menu_uprofe_movilidad" action="action_uprofe_asignatura_destino" sequence="30"/>
@@ -137,4 +138,16 @@
 
     <!-- Seguimiento del alumno interno -->
     <menuitem name="Seguimiento alumno interno" id="menu_uprofe_seguimiento_alu_int" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_seguimiento_alu_int" sequence="85"/>
+
+    
+    <!-- Expedientes y actas -->
+    <menuitem name="Expedientes y actas" id="menu_uprofe_actas_root" parent="uprofe_menu" groups="group_uprofe_manager" sequence="60"/>
+    <menuitem name="Expedientes" id="expediente_menu" parent="menu_uprofe_actas_root" groups="group_uprofe_manager" action="expediente_list_action" sequence="1"/>
+    <menuitem name="Actas" id="acta_menu" parent="menu_uprofe_actas_root" groups="group_uprofe_manager" action="acta_list_action" sequence="2"/>
+    <menuitem name="Calificaciones" id="linea_acta_menu" parent="menu_uprofe_actas_root" groups="group_uprofe_manager" action="linea_acta_list_action" sequence="3"/>
+    <menuitem name="Reclamaciones" id="reclamacion_menu" parent="menu_uprofe_actas_root" groups="group_uprofe_manager" action="reclamacion_list_action" sequence="4"/>
+
+    <!-- Componente OWL -->
+    <menuitem name="Panel docente" id="menu_uprofe_owl_root" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="10"/>
+    <menuitem name="Calificar acta" id="owl_calificar_menu" parent="menu_uprofe_owl_root" groups="group_uprofe_manager" action="action_owl_calificar" sequence="1"/>
 </odoo>

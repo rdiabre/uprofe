@@ -6,9 +6,14 @@
         <field name="model">uprofe.tutoria</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_confirmar_asistencia" string="Confirmar Asistencia" type="object"/>
+                    <field name="estado" widget="statusbar"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
+                            <field name="name"/>
                             <field name="sUsuProfesor"/>
                             <field name="sUsuAlumno"/>
                             <!-- <field name="alumno_id"/> -->
@@ -16,11 +21,15 @@
                         <group>
                             <field name="dFecha"/>
                             <field name="bTelematico"/>
+                            <field name="sEnlace"/>
                             <field name="bAsiste"/>
                         </group>
                     </group>
                     <group string="Asignación de Horario">
                         <field name="horario_tutoria_id"/>
+                        <field name="fHoraIni" widget="float_time"/>
+                        <field name="fHoraFin" widget="float_time"/>
+                        <field name="fDuracion" widget="float_time"/>
                     </group>
                 </sheet>
             </form>
@@ -33,17 +42,43 @@
         <field name="model">uprofe.tutoria</field>
         <field name="arch" type="xml">
             <list>
+                <field name="name"/>
                 <field name="dFecha"/>
-                <field name="dFecha"/>
+                <field name="horario_tutoria_id"/>
                 <field name="fHoraIni" widget="float_time"/>
                 <field name="fHoraFin" widget="float_time"/>
-                <field name="sUsuProfesor"/>
+                <field name="fDuracion" widget="float_time"/>
                 <field name="sUsuProfesor"/>
                 <field name="sUsuAlumno"/>
                 <field name="bTelematico"/>
                 <field name="bAsiste"/>
+                <field name="estado"/>
                 <!-- <field name="alumno_id"/> -->
             </list>
+        </field>
+    </record>
+
+    <!-- BÚSQUEDA AVANZADA -->
+    <record id="view_tutoria_search" model="ir.ui.view">
+        <field name="name">uprofe.tutoria.search</field>
+        <field name="model">uprofe.tutoria</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="sUsuProfesor"/>
+                <field name="sUsuAlumno"/>
+                <field name="dFecha"/>
+                <filter string="Pendientes" name="pendientes" domain="[('estado', '=', 'pendiente')]"/>
+                <filter string="Realizadas" name="realizadas" domain="[('estado', '=', 'realizada')]"/>
+                <filter string="No Asistidas" name="no_asistidas" domain="[('estado', '=', 'no_asistida')]"/>
+                <filter string="Telemáticas" name="telematicas" domain="[('bTelematico', '=', True)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Profesor" name="group_profesor" context="{'group_by': 'sUsuProfesor'}"/>
+                    <filter string="Alumno" name="group_alumno" context="{'group_by': 'sUsuAlumno'}"/>
+                    <filter string="Estado" name="group_estado" context="{'group_by': 'estado'}"/>
+                    <filter string="Fecha" name="group_fecha" context="{'group_by': 'dFecha'}"/>
+                </group>
+            </search>
         </field>
     </record>
 
@@ -58,11 +93,13 @@
                 <field name="dFecha"/>
                 <field name="bTelematico"/>
                 <field name="bAsiste"/>
+                <field name="estado"/>
                 <templates>
                     <t t-name="kanban-box">
                         <div class="oe_kanban_global_click">
                             <strong><field name="sUsuProfesor"/> - <field name="sUsuAlumno"/></strong>
                             <div>Fecha: <field name="dFecha"/></div>
+                            <div>Estado: <field name="estado"/></div>
                             <div>
                                 Telemática: <field name="bTelematico" widget="boolean"/> | 
                                 Asiste: <field name="bAsiste" widget="boolean"/>

@@ -25,6 +25,10 @@
         <field name="model">uprofe.universidad_destino</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="%(action_report_oferta_erasmus)d" type="action"
+                            string="Imprimir oferta Erasmus" invisible="not id"/>
+                </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_ver_plazas" type="object" class="oe_stat_button" icon="fa-graduation-cap">
@@ -53,10 +57,19 @@
                         </group>
                     </group>
                     <notebook>
-                        <!-- Descomentar cuando convenio tenga el campo universidad_id -->
-                        <!-- <page string="Convenios">
-                            <field name="convenio_ids"/>
-                        </page> -->
+                        <page string="Explorar oferta" name="explorar_oferta">
+                            <widget name="uprofe_oferta_universidad"/>
+                        </page>
+                        <page string="Convenios" name="convenios" groups="uprofe.group_uprofe_manager">
+                            <field name="convenio_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="estado_convenio_id"/>
+                                    <field name="dFechaFirma"/>
+                                    <field name="dFechaFin"/>
+                                </list>
+                            </field>
+                        </page>
                         <page string="Plazas">
                             <field name="plaza_ids">
                                 <list>

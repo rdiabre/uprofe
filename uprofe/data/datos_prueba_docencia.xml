@@ -1,0 +1,957 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Datos de prueba de docencia y actas (Ignacio): personas, profesores, alumnos, tipos de sesión, sesiones,
+         guías docentes, expedientes, actas con sus notas y reclamaciones. Usan las direcciones, departamentos y
+         titulaciones de los CSV de data/ y crean los usuarios que necesita Alumno.
+         noupdate="1": se crean al instalar (o al actualizar si todavía no existen) y después no se vuelven a
+         escribir, así los cambios que hagamos al probar (cerrar actas, aceptar reclamaciones...) no se pierden
+         ni hacen fallar la actualización del módulo. -->
+    <data noupdate="1">
+
+        <!-- ============ Personas ============ -->
+        <!-- Las 10 primeras serán profesores, las 10 siguientes alumnos y las 2 últimas no tienen rol (para probar "Dar de alta como profesor") -->
+        <record id="persona_dolores_fuertes" model="uprofe.persona">
+            <field name="name">Dolores</field>
+            <field name="sApellidos">Fuertes de Barriga</field>
+            <field name="sDni">32650493S</field>
+            <field name="email">dolores.fuertes@upo.es</field>
+            <field name="phone">611223347</field>
+            <field name="direccion_id" ref="direccion_prueba_01"/>
+        </record>
+        <record id="persona_alan_brito" model="uprofe.persona">
+            <field name="name">Alan</field>
+            <field name="sApellidos">Brito Delgado</field>
+            <field name="sDni">33885060B</field>
+            <field name="email">alan.brito@upo.es</field>
+            <field name="phone">611223354</field>
+            <field name="direccion_id" ref="direccion_prueba_02"/>
+        </record>
+        <record id="persona_elena_nito" model="uprofe.persona">
+            <field name="name">Elena</field>
+            <field name="sApellidos">Nito del Bosque</field>
+            <field name="sDni">35119627F</field>
+            <field name="email">elena.nito@upo.es</field>
+            <field name="phone">611223361</field>
+            <field name="direccion_id" ref="direccion_prueba_03"/>
+        </record>
+        <record id="persona_armando_esteban" model="uprofe.persona">
+            <field name="name">Armando</field>
+            <field name="sApellidos">Esteban Quito</field>
+            <field name="sDni">36354194A</field>
+            <field name="email">armando.esteban@upo.es</field>
+            <field name="phone">611223368</field>
+            <field name="direccion_id" ref="direccion_prueba_04"/>
+        </record>
+        <record id="persona_zoila_vaca" model="uprofe.persona">
+            <field name="name">Zoila</field>
+            <field name="sApellidos">Vaca del Corral</field>
+            <field name="sDni">37588761E</field>
+            <field name="email">zoila.vaca@upo.es</field>
+            <field name="phone">611223375</field>
+            <field name="direccion_id" ref="direccion_prueba_05"/>
+        </record>
+        <record id="persona_aquiles_bailo" model="uprofe.persona">
+            <field name="name">Aquiles</field>
+            <field name="sApellidos">Bailo Contento</field>
+            <field name="sDni">38823328H</field>
+            <field name="email">aquiles.bailo@upo.es</field>
+            <field name="phone">611223382</field>
+            <field name="direccion_id" ref="direccion_prueba_06"/>
+        </record>
+        <record id="persona_estela_gartija" model="uprofe.persona">
+            <field name="name">Estela</field>
+            <field name="sApellidos">Gartija Verde</field>
+            <field name="sDni">40057895Z</field>
+            <field name="email">estela.gartija@upo.es</field>
+            <field name="phone">611223389</field>
+            <field name="direccion_id" ref="direccion_prueba_07"/>
+        </record>
+        <record id="persona_benito_camelo" model="uprofe.persona">
+            <field name="name">Benito</field>
+            <field name="sApellidos">Camelo Rico</field>
+            <field name="sDni">41292462X</field>
+            <field name="email">benito.camelo@upo.es</field>
+            <field name="phone">611223396</field>
+            <field name="direccion_id" ref="direccion_prueba_08"/>
+        </record>
+        <record id="persona_encarna_vales" model="uprofe.persona">
+            <field name="name">Encarna</field>
+            <field name="sApellidos">Vales Alegre</field>
+            <field name="sDni">42527029Y</field>
+            <field name="email">encarna.vales@upo.es</field>
+            <field name="phone">611223403</field>
+            <field name="direccion_id" ref="direccion_prueba_09"/>
+        </record>
+        <record id="persona_luz_cuesta" model="uprofe.persona">
+            <field name="name">Luz</field>
+            <field name="sApellidos">Cuesta Mogollón</field>
+            <field name="sDni">43761596W</field>
+            <field name="email">luz.cuesta@upo.es</field>
+            <field name="phone">611223410</field>
+            <field name="direccion_id" ref="direccion_prueba_10"/>
+        </record>
+        <record id="persona_aitor_tilla" model="uprofe.persona">
+            <field name="name">Aitor</field>
+            <field name="sApellidos">Tilla Rica</field>
+            <field name="sDni">44996163K</field>
+            <field name="email">aitor.tilla@alu.upo.es</field>
+            <field name="phone">611223417</field>
+            <field name="direccion_id" ref="direccion_prueba_01"/>
+        </record>
+        <record id="persona_lola_mento" model="uprofe.persona">
+            <field name="name">Lola</field>
+            <field name="sApellidos">Mento Mucho</field>
+            <field name="sDni">46230730V</field>
+            <field name="email">lola.mento@alu.upo.es</field>
+            <field name="phone">611223424</field>
+            <field name="direccion_id" ref="direccion_prueba_02"/>
+        </record>
+        <record id="persona_susana_torio" model="uprofe.persona">
+            <field name="name">Susana</field>
+            <field name="sApellidos">Torio Sano</field>
+            <field name="sDni">47465297J</field>
+            <field name="email">susana.torio@alu.upo.es</field>
+            <field name="phone">611223431</field>
+            <field name="direccion_id" ref="direccion_prueba_03"/>
+        </record>
+        <record id="persona_andres_trozado" model="uprofe.persona">
+            <field name="name">Andrés</field>
+            <field name="sApellidos">Trozado Pérez</field>
+            <field name="sDni">48699864D</field>
+            <field name="email">andres.trozado@alu.upo.es</field>
+            <field name="phone">611223438</field>
+            <field name="direccion_id" ref="direccion_prueba_04"/>
+        </record>
+        <record id="persona_igor_dito" model="uprofe.persona">
+            <field name="name">Igor</field>
+            <field name="sApellidos">Dito Feliz</field>
+            <field name="sDni">49934431M</field>
+            <field name="email">igor.dito@alu.upo.es</field>
+            <field name="phone">611223445</field>
+            <field name="direccion_id" ref="direccion_prueba_05"/>
+        </record>
+        <record id="persona_ana_conda" model="uprofe.persona">
+            <field name="name">Ana</field>
+            <field name="sApellidos">Conda Larga</field>
+            <field name="sDni">51168998R</field>
+            <field name="email">ana.conda@alu.upo.es</field>
+            <field name="phone">611223452</field>
+            <field name="direccion_id" ref="direccion_prueba_06"/>
+        </record>
+        <record id="persona_rosa_melcacho" model="uprofe.persona">
+            <field name="name">Rosa</field>
+            <field name="sApellidos">Melcacho Dulce</field>
+            <field name="sDni">52403565C</field>
+            <field name="email">rosa.melcacho@alu.upo.es</field>
+            <field name="phone">611223459</field>
+            <field name="direccion_id" ref="direccion_prueba_07"/>
+        </record>
+        <record id="persona_elsa_capunta" model="uprofe.persona">
+            <field name="name">Elsa</field>
+            <field name="sApellidos">Capunta Afilada</field>
+            <field name="sDni">53638132Q</field>
+            <field name="email">elsa.capunta@alu.upo.es</field>
+            <field name="phone">611223466</field>
+            <field name="direccion_id" ref="direccion_prueba_08"/>
+        </record>
+        <record id="persona_elvis_teck" model="uprofe.persona">
+            <field name="name">Elvis</field>
+            <field name="sApellidos">Teck Conpatatas</field>
+            <field name="sDni">54872699N</field>
+            <field name="email">elvis.teck@alu.upo.es</field>
+            <field name="phone">611223473</field>
+            <field name="direccion_id" ref="direccion_prueba_09"/>
+        </record>
+        <record id="persona_mario_neta" model="uprofe.persona">
+            <field name="name">Mario</field>
+            <field name="sApellidos">Neta de Madera</field>
+            <field name="sDni">56107266P</field>
+            <field name="email">mario.neta@alu.upo.es</field>
+            <field name="phone">611223480</field>
+            <field name="direccion_id" ref="direccion_prueba_10"/>
+        </record>
+        <record id="persona_cindy_entes" model="uprofe.persona">
+            <field name="name">Cindy</field>
+            <field name="sApellidos">Entes Rota</field>
+            <field name="sDni">57341833G</field>
+            <field name="email">cindy.entes@gmail.com</field>
+            <field name="phone">611223487</field>
+            <field name="direccion_id" ref="direccion_prueba_01"/>
+        </record>
+        <record id="persona_pere_gil" model="uprofe.persona">
+            <field name="name">Pere</field>
+            <field name="sApellidos">Gil Fresco</field>
+            <field name="sDni">58576400T</field>
+            <field name="email">pere.gil@gmail.com</field>
+            <field name="phone">611223494</field>
+            <field name="direccion_id" ref="direccion_prueba_02"/>
+        </record>
+
+        <!-- ============ Usuarios de los alumnos (Alumno los necesita) ============ -->
+        <record id="usuario_aitor_tilla" model="uprofe.usuario">
+            <field name="name">Aitor Tilla Rica</field>
+            <field name="login">aitor.tilla@alu.upo.es</field>
+        </record>
+        <record id="usuario_lola_mento" model="uprofe.usuario">
+            <field name="name">Lola Mento Mucho</field>
+            <field name="login">lola.mento@alu.upo.es</field>
+        </record>
+        <record id="usuario_susana_torio" model="uprofe.usuario">
+            <field name="name">Susana Torio Sano</field>
+            <field name="login">susana.torio@alu.upo.es</field>
+        </record>
+        <record id="usuario_andres_trozado" model="uprofe.usuario">
+            <field name="name">Andrés Trozado Pérez</field>
+            <field name="login">andres.trozado@alu.upo.es</field>
+        </record>
+        <record id="usuario_igor_dito" model="uprofe.usuario">
+            <field name="name">Igor Dito Feliz</field>
+            <field name="login">igor.dito@alu.upo.es</field>
+        </record>
+        <record id="usuario_ana_conda" model="uprofe.usuario">
+            <field name="name">Ana Conda Larga</field>
+            <field name="login">ana.conda@alu.upo.es</field>
+        </record>
+        <record id="usuario_rosa_melcacho" model="uprofe.usuario">
+            <field name="name">Rosa Melcacho Dulce</field>
+            <field name="login">rosa.melcacho@alu.upo.es</field>
+        </record>
+        <record id="usuario_elsa_capunta" model="uprofe.usuario">
+            <field name="name">Elsa Capunta Afilada</field>
+            <field name="login">elsa.capunta@alu.upo.es</field>
+        </record>
+        <record id="usuario_elvis_teck" model="uprofe.usuario">
+            <field name="name">Elvis Teck Conpatatas</field>
+            <field name="login">elvis.teck@alu.upo.es</field>
+        </record>
+        <record id="usuario_mario_neta" model="uprofe.usuario">
+            <field name="name">Mario Neta de Madera</field>
+            <field name="login">mario.neta@alu.upo.es</field>
+        </record>
+
+        <!-- ============ Profesores ============ -->
+        <record id="profesor_dolores_fuertes" model="uprofe.profesor">
+            <field name="persona_id" ref="persona_dolores_fuertes"/>
+            <field name="departamento_id" ref="departamento_inf"/>
+            <field name="sDespacho">11.2.14</field>
+            <field name="bDoctor" eval="True"/>
+            <field name="bTutor_interno" eval="True"/>
+        </record>
+        <record id="profesor_alan_brito" model="uprofe.profesor">
+            <field name="persona_id" ref="persona_alan_brito"/>
+            <field name="departamento_id" ref="departamento_inf"/>
+            <field name="sDespacho">11.2.15</field>
+            <field name="bDoctor" eval="True"/>
+            <field name="bTutor_interno" eval="True"/>
+        </record>
+        <record id="profesor_elena_nito" model="uprofe.profesor">
+            <field name="persona_id" ref="persona_elena_nito"/>
+            <field name="departamento_id" ref="departamento_mat"/>
+            <field name="sDespacho">11.2.15</field>
+            <field name="bDoctor" eval="True"/>
+            <field name="bTutor_interno" eval="True"/>
+        </record>
+        <record id="profesor_armando_esteban" model="uprofe.profesor">
+            <field name="persona_id" ref="persona_armando_esteban"/>
+            <field name="departamento_id" ref="departamento_inf"/>
+            <field name="sDespacho">11.3.2</field>
+            <field name="bDoctor" eval="True"/>
+            <field name="bTutor_interno" eval="False"/>
+        </record>
+        <record id="profesor_zoila_vaca" model="uprofe.profesor">
+            <field name="persona_id" ref="persona_zoila_vaca"/>
+            <field name="departamento_id" ref="departamento_mat"/>
+            <field name="sDespacho">11.3.4</field>
+            <field name="bDoctor" eval="True"/>
+            <field name="bTutor_interno" eval="False"/>
+        </record>
+        <record id="profesor_aquiles_bailo" model="uprofe.profesor">
+            <field name="persona_id" ref="persona_aquiles_bailo"/>
+            <field name="departamento_id" ref="departamento_inf"/>
+            <field name="sDespacho">11.3.4</field>
+            <field name="bDoctor" eval="True"/>
+            <field name="bTutor_interno" eval="False"/>
+        </record>
+        <record id="profesor_estela_gartija" model="uprofe.profesor">
+            <field name="persona_id" ref="persona_estela_gartija"/>
+            <field name="departamento_id" ref="departamento_hum"/>
+            <field name="sDespacho">9.1.7</field>
+            <field name="bDoctor" eval="False"/>
+            <field name="bTutor_interno" eval="False"/>
+        </record>
+        <record id="profesor_benito_camelo" model="uprofe.profesor">
+            <field name="persona_id" ref="persona_benito_camelo"/>
+            <field name="departamento_id" ref="departamento_inf"/>
+            <field name="sDespacho">11.2.20</field>
+            <field name="bDoctor" eval="False"/>
+            <field name="bTutor_interno" eval="False"/>
+        </record>
+        <record id="profesor_encarna_vales" model="uprofe.profesor">
+            <field name="persona_id" ref="persona_encarna_vales"/>
+            <field name="departamento_id" ref="departamento_inf"/>
+            <field name="sDespacho">11.2.21</field>
+            <field name="bDoctor" eval="False"/>
+            <field name="bTutor_interno" eval="False"/>
+        </record>
+        <record id="profesor_luz_cuesta" model="uprofe.profesor">
+            <field name="persona_id" ref="persona_luz_cuesta"/>
+            <field name="departamento_id" ref="departamento_hum"/>
+            <field name="sDespacho">9.1.8</field>
+            <field name="bDoctor" eval="False"/>
+            <field name="bTutor_interno" eval="False"/>
+        </record>
+
+        <!-- ============ Alumnos ============ -->
+        <record id="alumno_aitor_tilla" model="uprofe.alumno">
+            <field name="persona_id" ref="persona_aitor_tilla"/>
+            <field name="usuario_id" ref="usuario_aitor_tilla"/>
+            <field name="dtFechaIngreso">2022-09-15</field>
+            <field name="iCursoActual">4</field>
+        </record>
+        <record id="alumno_lola_mento" model="uprofe.alumno">
+            <field name="persona_id" ref="persona_lola_mento"/>
+            <field name="usuario_id" ref="usuario_lola_mento"/>
+            <field name="dtFechaIngreso">2023-09-15</field>
+            <field name="iCursoActual">4</field>
+        </record>
+        <record id="alumno_susana_torio" model="uprofe.alumno">
+            <field name="persona_id" ref="persona_susana_torio"/>
+            <field name="usuario_id" ref="usuario_susana_torio"/>
+            <field name="dtFechaIngreso">2024-09-15</field>
+            <field name="iCursoActual">3</field>
+        </record>
+        <record id="alumno_andres_trozado" model="uprofe.alumno">
+            <field name="persona_id" ref="persona_andres_trozado"/>
+            <field name="usuario_id" ref="usuario_andres_trozado"/>
+            <field name="dtFechaIngreso">2025-09-15</field>
+            <field name="iCursoActual">2</field>
+        </record>
+        <record id="alumno_igor_dito" model="uprofe.alumno">
+            <field name="persona_id" ref="persona_igor_dito"/>
+            <field name="usuario_id" ref="usuario_igor_dito"/>
+            <field name="dtFechaIngreso">2022-09-15</field>
+            <field name="iCursoActual">4</field>
+        </record>
+        <record id="alumno_ana_conda" model="uprofe.alumno">
+            <field name="persona_id" ref="persona_ana_conda"/>
+            <field name="usuario_id" ref="usuario_ana_conda"/>
+            <field name="dtFechaIngreso">2023-09-15</field>
+            <field name="iCursoActual">4</field>
+        </record>
+        <record id="alumno_rosa_melcacho" model="uprofe.alumno">
+            <field name="persona_id" ref="persona_rosa_melcacho"/>
+            <field name="usuario_id" ref="usuario_rosa_melcacho"/>
+            <field name="dtFechaIngreso">2024-09-15</field>
+            <field name="iCursoActual">3</field>
+        </record>
+        <record id="alumno_elsa_capunta" model="uprofe.alumno">
+            <field name="persona_id" ref="persona_elsa_capunta"/>
+            <field name="usuario_id" ref="usuario_elsa_capunta"/>
+            <field name="dtFechaIngreso">2025-09-15</field>
+            <field name="iCursoActual">2</field>
+        </record>
+        <record id="alumno_elvis_teck" model="uprofe.alumno">
+            <field name="persona_id" ref="persona_elvis_teck"/>
+            <field name="usuario_id" ref="usuario_elvis_teck"/>
+            <field name="dtFechaIngreso">2022-09-15</field>
+            <field name="iCursoActual">4</field>
+        </record>
+        <record id="alumno_mario_neta" model="uprofe.alumno">
+            <field name="persona_id" ref="persona_mario_neta"/>
+            <field name="usuario_id" ref="usuario_mario_neta"/>
+            <field name="dtFechaIngreso">2023-09-15</field>
+            <field name="iCursoActual">4</field>
+        </record>
+
+        <!-- ============ Tipos de sesión ============ -->
+        <record id="tipo_sesion_eb" model="uprofe.tipo_sesion">
+            <field name="selTipo">eb</field>
+            <field name="name">Enseñanzas Básicas</field>
+            <field name="fDuracion_max">2.0</field>
+        </record>
+        <record id="tipo_sesion_epd" model="uprofe.tipo_sesion">
+            <field name="selTipo">epd</field>
+            <field name="name">Enseñanzas Prácticas y de Desarrollo</field>
+            <field name="fDuracion_max">2.0</field>
+        </record>
+        <record id="tipo_sesion_tutoria" model="uprofe.tipo_sesion">
+            <field name="selTipo">otro</field>
+            <field name="name">Tutoría Colectiva</field>
+            <field name="fDuracion_max">1.0</field>
+        </record>
+        <record id="tipo_sesion_seminario" model="uprofe.tipo_sesion">
+            <field name="selTipo">otro</field>
+            <field name="name">Seminario</field>
+            <field name="fDuracion_max">3.0</field>
+        </record>
+        <record id="tipo_sesion_examen" model="uprofe.tipo_sesion">
+            <field name="selTipo">otro</field>
+            <field name="name">Examen Parcial</field>
+            <field name="fDuracion_max">3.0</field>
+        </record>
+        <record id="tipo_sesion_laboratorio" model="uprofe.tipo_sesion">
+            <field name="selTipo">otro</field>
+            <field name="name">Prácticas de Laboratorio</field>
+            <field name="fDuracion_max">3.0</field>
+        </record>
+        <record id="tipo_sesion_salida" model="uprofe.tipo_sesion">
+            <field name="selTipo">otro</field>
+            <field name="name">Salida de Campo</field>
+            <field name="fDuracion_max">6.0</field>
+        </record>
+        <record id="tipo_sesion_conferencia" model="uprofe.tipo_sesion">
+            <field name="selTipo">otro</field>
+            <field name="name">Conferencia Invitada</field>
+            <field name="fDuracion_max">2.0</field>
+        </record>
+        <record id="tipo_sesion_taller" model="uprofe.tipo_sesion">
+            <field name="selTipo">otro</field>
+            <field name="name">Taller</field>
+            <field name="fDuracion_max">2.5</field>
+        </record>
+        <record id="tipo_sesion_repaso" model="uprofe.tipo_sesion">
+            <field name="selTipo">otro</field>
+            <field name="name">Clase de Repaso</field>
+            <field name="fDuracion_max">1.5</field>
+        </record>
+
+        <!-- ============ Sesiones ============ -->
+        <!-- Dos por asignatura: una ya dada (otoño de 2026) y otra futura (febrero de 2027). Cada asignatura tiene su
+             hora fija para que no se solapen los profesores. (6, 0, ids) pone los profesores y los alumnos -->
+        <record id="sesion_mineria_1" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_mineria"/>
+            <field name="iN_sesion">1</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_eb"/>
+            <field name="dtInicio">2026-10-05 08:00:00</field>
+            <field name="dtFin">2026-10-05 10:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_dolores_fuertes')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_aitor_tilla'), ref('alumno_mario_neta'), ref('alumno_elvis_teck'), ref('alumno_elsa_capunta')])]"/>
+        </record>
+        <record id="sesion_mineria_2" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_mineria"/>
+            <field name="iN_sesion">2</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_epd"/>
+            <field name="dtInicio">2027-02-15 08:00:00</field>
+            <field name="dtFin">2027-02-15 10:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_dolores_fuertes')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_aitor_tilla'), ref('alumno_mario_neta'), ref('alumno_elvis_teck'), ref('alumno_elsa_capunta')])]"/>
+        </record>
+        <record id="sesion_aprendizaje_1" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_aprendizaje"/>
+            <field name="iN_sesion">1</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_epd"/>
+            <field name="dtInicio">2026-10-06 08:00:00</field>
+            <field name="dtFin">2026-10-06 10:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_alan_brito')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_lola_mento'), ref('alumno_aitor_tilla'), ref('alumno_mario_neta'), ref('alumno_elvis_teck')])]"/>
+        </record>
+        <record id="sesion_aprendizaje_2" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_aprendizaje"/>
+            <field name="iN_sesion">2</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_eb"/>
+            <field name="dtInicio">2027-02-16 08:00:00</field>
+            <field name="dtFin">2027-02-16 10:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_alan_brito')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_lola_mento'), ref('alumno_aitor_tilla'), ref('alumno_mario_neta'), ref('alumno_elvis_teck')])]"/>
+        </record>
+        <record id="sesion_bd_1" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_bd"/>
+            <field name="iN_sesion">1</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_eb"/>
+            <field name="dtInicio">2026-10-07 08:00:00</field>
+            <field name="dtFin">2026-10-07 10:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_elena_nito'), ref('profesor_armando_esteban')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_susana_torio'), ref('alumno_lola_mento'), ref('alumno_aitor_tilla'), ref('alumno_mario_neta')])]"/>
+        </record>
+        <record id="sesion_bd_2" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_bd"/>
+            <field name="iN_sesion">2</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_epd"/>
+            <field name="dtInicio">2027-02-17 08:00:00</field>
+            <field name="dtFin">2027-02-17 10:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_elena_nito'), ref('profesor_armando_esteban')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_susana_torio'), ref('alumno_lola_mento'), ref('alumno_aitor_tilla'), ref('alumno_mario_neta')])]"/>
+        </record>
+        <record id="sesion_ia_1" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_ia"/>
+            <field name="iN_sesion">1</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_epd"/>
+            <field name="dtInicio">2026-10-08 08:00:00</field>
+            <field name="dtFin">2026-10-08 10:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_armando_esteban')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_andres_trozado'), ref('alumno_susana_torio'), ref('alumno_lola_mento'), ref('alumno_aitor_tilla')])]"/>
+        </record>
+        <record id="sesion_ia_2" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_ia"/>
+            <field name="iN_sesion">2</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_eb"/>
+            <field name="dtInicio">2027-02-18 08:00:00</field>
+            <field name="dtFin">2027-02-18 10:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_armando_esteban')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_andres_trozado'), ref('alumno_susana_torio'), ref('alumno_lola_mento'), ref('alumno_aitor_tilla')])]"/>
+        </record>
+        <record id="sesion_big_data_1" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_big_data"/>
+            <field name="iN_sesion">1</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_laboratorio"/>
+            <field name="dtInicio">2026-10-09 08:00:00</field>
+            <field name="dtFin">2026-10-09 10:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_zoila_vaca')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_igor_dito'), ref('alumno_andres_trozado'), ref('alumno_susana_torio'), ref('alumno_lola_mento')])]"/>
+        </record>
+        <record id="sesion_big_data_2" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_big_data"/>
+            <field name="iN_sesion">2</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_eb"/>
+            <field name="dtInicio">2027-02-19 08:00:00</field>
+            <field name="dtFin">2027-02-19 10:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_zoila_vaca')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_igor_dito'), ref('alumno_andres_trozado'), ref('alumno_susana_torio'), ref('alumno_lola_mento')])]"/>
+        </record>
+        <record id="sesion_sistemas_int_1" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_sistemas_int"/>
+            <field name="iN_sesion">1</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_eb"/>
+            <field name="dtInicio">2026-10-05 10:00:00</field>
+            <field name="dtFin">2026-10-05 12:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_aquiles_bailo')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_ana_conda'), ref('alumno_igor_dito'), ref('alumno_andres_trozado'), ref('alumno_susana_torio')])]"/>
+        </record>
+        <record id="sesion_sistemas_int_2" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_sistemas_int"/>
+            <field name="iN_sesion">2</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_epd"/>
+            <field name="dtInicio">2027-02-15 10:00:00</field>
+            <field name="dtFin">2027-02-15 12:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_aquiles_bailo')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_ana_conda'), ref('alumno_igor_dito'), ref('alumno_andres_trozado'), ref('alumno_susana_torio')])]"/>
+        </record>
+        <record id="sesion_historia_eu_1" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_historia_eu"/>
+            <field name="iN_sesion">1</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_seminario"/>
+            <field name="dtInicio">2026-10-06 10:00:00</field>
+            <field name="dtFin">2026-10-06 12:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_estela_gartija')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_rosa_melcacho'), ref('alumno_ana_conda'), ref('alumno_igor_dito'), ref('alumno_andres_trozado')])]"/>
+        </record>
+        <record id="sesion_historia_eu_2" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_historia_eu"/>
+            <field name="iN_sesion">2</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_eb"/>
+            <field name="dtInicio">2027-02-16 10:00:00</field>
+            <field name="dtFin">2027-02-16 12:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_estela_gartija')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_rosa_melcacho'), ref('alumno_ana_conda'), ref('alumno_igor_dito'), ref('alumno_andres_trozado')])]"/>
+        </record>
+        <record id="sesion_diseno_bd_1" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_diseno_bd"/>
+            <field name="iN_sesion">1</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_epd"/>
+            <field name="dtInicio">2026-10-07 10:00:00</field>
+            <field name="dtFin">2026-10-07 12:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_benito_camelo'), ref('profesor_encarna_vales')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_elsa_capunta'), ref('alumno_rosa_melcacho'), ref('alumno_ana_conda'), ref('alumno_igor_dito')])]"/>
+        </record>
+        <record id="sesion_diseno_bd_2" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_diseno_bd"/>
+            <field name="iN_sesion">2</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_eb"/>
+            <field name="dtInicio">2027-02-17 10:00:00</field>
+            <field name="dtFin">2027-02-17 12:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_benito_camelo'), ref('profesor_encarna_vales')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_elsa_capunta'), ref('alumno_rosa_melcacho'), ref('alumno_ana_conda'), ref('alumno_igor_dito')])]"/>
+        </record>
+        <record id="sesion_conocimiento_1" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_conocimiento"/>
+            <field name="iN_sesion">1</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_eb"/>
+            <field name="dtInicio">2026-10-08 10:00:00</field>
+            <field name="dtFin">2026-10-08 12:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_encarna_vales')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_elvis_teck'), ref('alumno_elsa_capunta'), ref('alumno_rosa_melcacho'), ref('alumno_ana_conda')])]"/>
+        </record>
+        <record id="sesion_conocimiento_2" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_conocimiento"/>
+            <field name="iN_sesion">2</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_epd"/>
+            <field name="dtInicio">2027-02-18 10:00:00</field>
+            <field name="dtFin">2027-02-18 12:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_encarna_vales')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_elvis_teck'), ref('alumno_elsa_capunta'), ref('alumno_rosa_melcacho'), ref('alumno_ana_conda')])]"/>
+        </record>
+        <record id="sesion_rel_intern_1" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_rel_intern"/>
+            <field name="iN_sesion">1</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_tutoria"/>
+            <field name="dtInicio">2026-10-09 10:00:00</field>
+            <field name="dtFin">2026-10-09 11:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_luz_cuesta')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_mario_neta'), ref('alumno_elvis_teck'), ref('alumno_elsa_capunta'), ref('alumno_rosa_melcacho')])]"/>
+        </record>
+        <record id="sesion_rel_intern_2" model="uprofe.sesion">
+            <field name="asignatura_id" ref="asig_upo_rel_intern"/>
+            <field name="iN_sesion">2</field>
+            <field name="tipo_sesion_id" ref="tipo_sesion_eb"/>
+            <field name="dtInicio">2027-02-19 10:00:00</field>
+            <field name="dtFin">2027-02-19 12:00:00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_luz_cuesta')])]"/>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_mario_neta'), ref('alumno_elvis_teck'), ref('alumno_elsa_capunta'), ref('alumno_rosa_melcacho')])]"/>
+        </record>
+
+        <!-- ============ Guías docentes ============ -->
+        <!-- Todas con el mismo PDF de ejemplo. Las dos últimas son del curso pasado (para probar "Copiar al curso siguiente")
+             y algunas tienen un nombre de fichero desordenado (para probar "Poner nombre estándar") -->
+        <record id="guia_mineria_2026" model="uprofe.guia_docente">
+            <field name="asignatura_id" ref="asig_upo_mineria"/>
+            <field name="sCurso_academico">2026/2027</field>
+            <field name="binFichero" type="base64" file="uprofe/data/ejemplo_guia_docente.pdf"/>
+            <field name="sNombre_fichero">guia_803101_2026-2027.pdf</field>
+            <field name="selEstado">publicada</field>
+            <field name="dFecha_publicacion">2026-07-15</field>
+        </record>
+        <record id="guia_aprendizaje_2026" model="uprofe.guia_docente">
+            <field name="asignatura_id" ref="asig_upo_aprendizaje"/>
+            <field name="sCurso_academico">2026/2027</field>
+            <field name="binFichero" type="base64" file="uprofe/data/ejemplo_guia_docente.pdf"/>
+            <field name="sNombre_fichero">guia FINAL definitiva (2).pdf</field>
+            <field name="selEstado">publicada</field>
+            <field name="dFecha_publicacion">2026-07-15</field>
+        </record>
+        <record id="guia_bd_2026" model="uprofe.guia_docente">
+            <field name="asignatura_id" ref="asig_upo_bd"/>
+            <field name="sCurso_academico">2026/2027</field>
+            <field name="binFichero" type="base64" file="uprofe/data/ejemplo_guia_docente.pdf"/>
+            <field name="sNombre_fichero">guia_802201_2026-2027.pdf</field>
+            <field name="selEstado">publicada</field>
+            <field name="dFecha_publicacion">2026-07-15</field>
+        </record>
+        <record id="guia_ia_2026" model="uprofe.guia_docente">
+            <field name="asignatura_id" ref="asig_upo_ia"/>
+            <field name="sCurso_academico">2026/2027</field>
+            <field name="binFichero" type="base64" file="uprofe/data/ejemplo_guia_docente.pdf"/>
+            <field name="sNombre_fichero">ahora si la buena.pdf</field>
+            <field name="selEstado">publicada</field>
+            <field name="dFecha_publicacion">2026-07-15</field>
+        </record>
+        <record id="guia_big_data_2026" model="uprofe.guia_docente">
+            <field name="asignatura_id" ref="asig_upo_big_data"/>
+            <field name="sCurso_academico">2026/2027</field>
+            <field name="binFichero" type="base64" file="uprofe/data/ejemplo_guia_docente.pdf"/>
+            <field name="sNombre_fichero">guia_804101_2026-2027.pdf</field>
+            <field name="selEstado">publicada</field>
+            <field name="dFecha_publicacion">2026-07-15</field>
+        </record>
+        <record id="guia_sistemas_int_2026" model="uprofe.guia_docente">
+            <field name="asignatura_id" ref="asig_upo_sistemas_int"/>
+            <field name="sCurso_academico">2026/2027</field>
+            <field name="binFichero" type="base64" file="uprofe/data/ejemplo_guia_docente.pdf"/>
+            <field name="sNombre_fichero">guia_804102_2026-2027.pdf</field>
+            <field name="selEstado">publicada</field>
+            <field name="dFecha_publicacion">2026-07-15</field>
+        </record>
+        <record id="guia_historia_eu_2026" model="uprofe.guia_docente">
+            <field name="asignatura_id" ref="asig_upo_historia_eu"/>
+            <field name="sCurso_academico">2026/2027</field>
+            <field name="binFichero" type="base64" file="uprofe/data/ejemplo_guia_docente.pdf"/>
+            <field name="sNombre_fichero">Guia_v3_corregida_OK.pdf</field>
+        </record>
+        <record id="guia_diseno_bd_2026" model="uprofe.guia_docente">
+            <field name="asignatura_id" ref="asig_upo_diseno_bd"/>
+            <field name="sCurso_academico">2026/2027</field>
+            <field name="binFichero" type="base64" file="uprofe/data/ejemplo_guia_docente.pdf"/>
+            <field name="sNombre_fichero">guia_803204_2026-2027.pdf</field>
+        </record>
+        <record id="guia_conocimiento_2025" model="uprofe.guia_docente">
+            <field name="asignatura_id" ref="asig_upo_conocimiento"/>
+            <field name="sCurso_academico">2025/2026</field>
+            <field name="binFichero" type="base64" file="uprofe/data/ejemplo_guia_docente.pdf"/>
+            <field name="sNombre_fichero">guia_804203_2025-2026.pdf</field>
+            <field name="selEstado">publicada</field>
+            <field name="dFecha_publicacion">2025-07-15</field>
+        </record>
+        <record id="guia_rel_intern_2025" model="uprofe.guia_docente">
+            <field name="asignatura_id" ref="asig_upo_rel_intern"/>
+            <field name="sCurso_academico">2025/2026</field>
+            <field name="binFichero" type="base64" file="uprofe/data/ejemplo_guia_docente.pdf"/>
+            <field name="sNombre_fichero">guia_802305_2025-2026.pdf</field>
+            <field name="selEstado">publicada</field>
+            <field name="dFecha_publicacion">2025-07-15</field>
+        </record>
+
+        <!-- ============ Expedientes ============ -->
+        <!-- Las asignaturas superadas son las aprobadas en las actas publicadas (lo que haría el botón Publicar) -->
+        <record id="expediente_aitor_tilla" model="uprofe.expediente">
+            <field name="iNum_expediente">1</field>
+            <field name="alumno_id" ref="alumno_aitor_tilla"/>
+            <field name="titulacion_id" ref="titulacion_giisi"/>
+            <field name="dFecha_apertura">2022-09-15</field>
+            <field name="asignatura_ids" eval="[(6, 0, [ref('asig_upo_mineria'), ref('asig_upo_bd'), ref('asig_upo_ia')])]"/>
+        </record>
+        <record id="expediente_lola_mento" model="uprofe.expediente">
+            <field name="iNum_expediente">2</field>
+            <field name="alumno_id" ref="alumno_lola_mento"/>
+            <field name="titulacion_id" ref="titulacion_giisi"/>
+            <field name="dFecha_apertura">2023-09-15</field>
+            <field name="asignatura_ids" eval="[(6, 0, [ref('asig_upo_aprendizaje'), ref('asig_upo_big_data')])]"/>
+        </record>
+        <record id="expediente_susana_torio" model="uprofe.expediente">
+            <field name="iNum_expediente">3</field>
+            <field name="alumno_id" ref="alumno_susana_torio"/>
+            <field name="titulacion_id" ref="titulacion_giisi"/>
+            <field name="dFecha_apertura">2024-09-15</field>
+            <field name="asignatura_ids" eval="[(6, 0, [ref('asig_upo_bd'), ref('asig_upo_ia'), ref('asig_upo_big_data'), ref('asig_upo_sistemas_int')])]"/>
+        </record>
+        <record id="expediente_andres_trozado" model="uprofe.expediente">
+            <field name="iNum_expediente">4</field>
+            <field name="alumno_id" ref="alumno_andres_trozado"/>
+            <field name="titulacion_id" ref="titulacion_giisi"/>
+            <field name="dFecha_apertura">2025-09-15</field>
+            <field name="asignatura_ids" eval="[(6, 0, [ref('asig_upo_ia'), ref('asig_upo_big_data'), ref('asig_upo_sistemas_int')])]"/>
+        </record>
+        <record id="expediente_igor_dito" model="uprofe.expediente">
+            <field name="iNum_expediente">5</field>
+            <field name="alumno_id" ref="alumno_igor_dito"/>
+            <field name="titulacion_id" ref="titulacion_giisi"/>
+            <field name="dFecha_apertura">2022-09-15</field>
+            <field name="asignatura_ids" eval="[(6, 0, [ref('asig_upo_sistemas_int')])]"/>
+        </record>
+        <record id="expediente_ana_conda" model="uprofe.expediente">
+            <field name="iNum_expediente">6</field>
+            <field name="alumno_id" ref="alumno_ana_conda"/>
+            <field name="titulacion_id" ref="titulacion_giisi"/>
+            <field name="dFecha_apertura">2023-09-15</field>
+        </record>
+        <record id="expediente_rosa_melcacho" model="uprofe.expediente">
+            <field name="iNum_expediente">7</field>
+            <field name="alumno_id" ref="alumno_rosa_melcacho"/>
+            <field name="titulacion_id" ref="titulacion_giisi"/>
+            <field name="dFecha_apertura">2024-09-15</field>
+        </record>
+        <record id="expediente_elsa_capunta" model="uprofe.expediente">
+            <field name="iNum_expediente">8</field>
+            <field name="alumno_id" ref="alumno_elsa_capunta"/>
+            <field name="titulacion_id" ref="titulacion_giisi"/>
+            <field name="dFecha_apertura">2025-09-15</field>
+            <field name="asignatura_ids" eval="[(6, 0, [ref('asig_upo_mineria')])]"/>
+        </record>
+        <record id="expediente_elvis_teck" model="uprofe.expediente">
+            <field name="iNum_expediente">9</field>
+            <field name="alumno_id" ref="alumno_elvis_teck"/>
+            <field name="titulacion_id" ref="titulacion_mcd"/>
+            <field name="dFecha_apertura">2022-09-15</field>
+            <field name="asignatura_ids" eval="[(6, 0, [ref('asig_upo_mineria'), ref('asig_upo_aprendizaje')])]"/>
+        </record>
+        <record id="expediente_mario_neta" model="uprofe.expediente">
+            <field name="iNum_expediente">10</field>
+            <field name="alumno_id" ref="alumno_mario_neta"/>
+            <field name="titulacion_id" ref="titulacion_dgadeder"/>
+            <field name="dFecha_apertura">2023-09-15</field>
+            <field name="asignatura_ids" eval="[(6, 0, [ref('asig_upo_aprendizaje')])]"/>
+        </record>
+
+        <!-- ============ Actas ============ -->
+        <!-- Una por asignatura. Las notas se crean con el acta con (0, 0, {...}). Las 6 primeras están publicadas (y firmadas),
+             la 7 y la 8 en borrador con notas y la 9 y la 10 en borrador vacías (para probar "Cargar alumnos" y el componente OWL) -->
+        <record id="acta_mineria" model="uprofe.acta">
+            <field name="iNum_acta">1</field>
+            <field name="dFecha">2026-11-16</field>
+            <field name="asignatura_id" ref="asig_upo_mineria"/>
+            <field name="profesor_id" ref="profesor_dolores_fuertes"/>
+            <field name="linea_ids" eval="[(0, 0, {'expediente_id': ref('expediente_aitor_tilla'), 'fNota': 7.5}),
+                       (0, 0, {'expediente_id': ref('expediente_mario_neta'), 'fNota': 4.7}),
+                       (0, 0, {'expediente_id': ref('expediente_elvis_teck'), 'fNota': 9.2}),
+                       (0, 0, {'expediente_id': ref('expediente_elsa_capunta'), 'fNota': 10.0})]"/>
+            <field name="binFirma" type="base64" file="uprofe/data/ejemplo_firma.png"/>
+            <field name="selEstado">publicada</field>
+        </record>
+        <record id="acta_aprendizaje" model="uprofe.acta">
+            <field name="iNum_acta">2</field>
+            <field name="dFecha">2026-11-17</field>
+            <field name="asignatura_id" ref="asig_upo_aprendizaje"/>
+            <field name="profesor_id" ref="profesor_alan_brito"/>
+            <field name="linea_ids" eval="[(0, 0, {'expediente_id': ref('expediente_lola_mento'), 'fNota': 5.0}),
+                       (0, 0, {'expediente_id': ref('expediente_aitor_tilla'), 'fNota': 3.2}),
+                       (0, 0, {'expediente_id': ref('expediente_mario_neta'), 'fNota': 8.4}),
+                       (0, 0, {'expediente_id': ref('expediente_elvis_teck'), 'fNota': 6.1})]"/>
+            <field name="binFirma" type="base64" file="uprofe/data/ejemplo_firma.png"/>
+            <field name="selEstado">publicada</field>
+        </record>
+        <record id="acta_bd" model="uprofe.acta">
+            <field name="iNum_acta">3</field>
+            <field name="dFecha">2026-11-18</field>
+            <field name="asignatura_id" ref="asig_upo_bd"/>
+            <field name="profesor_id" ref="profesor_elena_nito"/>
+            <field name="linea_ids" eval="[(0, 0, {'expediente_id': ref('expediente_susana_torio'), 'fNota': 9.6}),
+                       (0, 0, {'expediente_id': ref('expediente_lola_mento'), 'fNota': 4.9}),
+                       (0, 0, {'expediente_id': ref('expediente_aitor_tilla'), 'fNota': 5.5}),
+                       (0, 0, {'expediente_id': ref('expediente_mario_neta'), 'fNota': 2.8})]"/>
+            <field name="binFirma" type="base64" file="uprofe/data/ejemplo_firma.png"/>
+            <field name="selEstado">publicada</field>
+        </record>
+        <record id="acta_ia" model="uprofe.acta">
+            <field name="iNum_acta">4</field>
+            <field name="dFecha">2026-11-19</field>
+            <field name="asignatura_id" ref="asig_upo_ia"/>
+            <field name="profesor_id" ref="profesor_armando_esteban"/>
+            <field name="linea_ids" eval="[(0, 0, {'expediente_id': ref('expediente_andres_trozado'), 'fNota': 6.7}),
+                       (0, 0, {'expediente_id': ref('expediente_susana_torio'), 'fNota': 7.0}),
+                       (0, 0, {'expediente_id': ref('expediente_lola_mento'), 'fNota': 1.5}),
+                       (0, 0, {'expediente_id': ref('expediente_aitor_tilla'), 'fNota': 8.8})]"/>
+            <field name="binFirma" type="base64" file="uprofe/data/ejemplo_firma.png"/>
+            <field name="selEstado">publicada</field>
+        </record>
+        <record id="acta_big_data" model="uprofe.acta">
+            <field name="iNum_acta">5</field>
+            <field name="dFecha">2026-11-20</field>
+            <field name="asignatura_id" ref="asig_upo_big_data"/>
+            <field name="profesor_id" ref="profesor_zoila_vaca"/>
+            <field name="linea_ids" eval="[(0, 0, {'expediente_id': ref('expediente_igor_dito'), 'fNota': 4.5}),
+                       (0, 0, {'expediente_id': ref('expediente_andres_trozado'), 'fNota': 10.0}),
+                       (0, 0, {'expediente_id': ref('expediente_susana_torio'), 'fNota': 6.0}),
+                       (0, 0, {'expediente_id': ref('expediente_lola_mento'), 'fNota': 5.3})]"/>
+            <field name="binFirma" type="base64" file="uprofe/data/ejemplo_firma.png"/>
+            <field name="selEstado">publicada</field>
+        </record>
+        <record id="acta_sistemas_int" model="uprofe.acta">
+            <field name="iNum_acta">6</field>
+            <field name="dFecha">2026-11-21</field>
+            <field name="asignatura_id" ref="asig_upo_sistemas_int"/>
+            <field name="profesor_id" ref="profesor_aquiles_bailo"/>
+            <field name="linea_ids" eval="[(0, 0, {'expediente_id': ref('expediente_ana_conda'), 'fNota': 3.9}),
+                       (0, 0, {'expediente_id': ref('expediente_igor_dito'), 'fNota': 7.7}),
+                       (0, 0, {'expediente_id': ref('expediente_andres_trozado'), 'fNota': 9.0}),
+                       (0, 0, {'expediente_id': ref('expediente_susana_torio'), 'fNota': 5.0})]"/>
+            <field name="binFirma" type="base64" file="uprofe/data/ejemplo_firma.png"/>
+            <field name="selEstado">publicada</field>
+        </record>
+        <record id="acta_historia_eu" model="uprofe.acta">
+            <field name="iNum_acta">7</field>
+            <field name="dFecha">2026-11-22</field>
+            <field name="asignatura_id" ref="asig_upo_historia_eu"/>
+            <field name="profesor_id" ref="profesor_estela_gartija"/>
+            <field name="linea_ids" eval="[(0, 0, {'expediente_id': ref('expediente_rosa_melcacho'), 'fNota': 8.1}),
+                       (0, 0, {'expediente_id': ref('expediente_ana_conda'), 'fNota': 4.6}),
+                       (0, 0, {'expediente_id': ref('expediente_igor_dito'), 'fNota': 6.4}),
+                       (0, 0, {'expediente_id': ref('expediente_andres_trozado'), 'fNota': 7.2})]"/>
+        </record>
+        <record id="acta_diseno_bd" model="uprofe.acta">
+            <field name="iNum_acta">8</field>
+            <field name="dFecha">2026-11-23</field>
+            <field name="asignatura_id" ref="asig_upo_diseno_bd"/>
+            <field name="profesor_id" ref="profesor_benito_camelo"/>
+            <field name="linea_ids" eval="[(0, 0, {'expediente_id': ref('expediente_elsa_capunta'), 'fNota': 5.8}),
+                       (0, 0, {'expediente_id': ref('expediente_rosa_melcacho'), 'fNota': 9.4}),
+                       (0, 0, {'expediente_id': ref('expediente_ana_conda'), 'fNota': 3.0}),
+                       (0, 0, {'expediente_id': ref('expediente_igor_dito'), 'fNota': 6.6})]"/>
+        </record>
+        <record id="acta_conocimiento" model="uprofe.acta">
+            <field name="iNum_acta">9</field>
+            <field name="dFecha">2026-11-24</field>
+            <field name="asignatura_id" ref="asig_upo_conocimiento"/>
+            <field name="profesor_id" ref="profesor_encarna_vales"/>
+        </record>
+        <record id="acta_rel_intern" model="uprofe.acta">
+            <field name="iNum_acta">10</field>
+            <field name="dFecha">2026-11-25</field>
+            <field name="asignatura_id" ref="asig_upo_rel_intern"/>
+            <field name="profesor_id" ref="profesor_luz_cuesta"/>
+        </record>
+
+        <!-- ============ Reclamaciones ============ -->
+        <!-- Sobre las actas publicadas. Pendientes y rechazadas (las aceptadas se prueban con el botón Aceptar, que cambia la nota) -->
+        <record id="reclamacion_01" model="uprofe.reclamacion">
+            <field name="iNum_reclamacion">1</field>
+            <field name="dFecha">2026-11-19</field>
+            <field name="acta_id" ref="acta_mineria"/>
+            <field name="linea_id" search="[('acta_id', '=', ref('acta_mineria')), ('alumno_id', '=', ref('alumno_mario_neta'))]"/>
+            <field name="sMotivo">Me falta una décima para el aprobado y creo que la pregunta 3 estaba bien: puse lo mismo que en los apuntes.</field>
+            <field name="fNota_nueva">5.0</field>
+        </record>
+        <record id="reclamacion_02" model="uprofe.reclamacion">
+            <field name="iNum_reclamacion">2</field>
+            <field name="dFecha">2026-11-20</field>
+            <field name="acta_id" ref="acta_mineria"/>
+            <field name="linea_id" search="[('acta_id', '=', ref('acta_mineria')), ('alumno_id', '=', ref('alumno_aitor_tilla'))]"/>
+            <field name="sMotivo">Mi perro se comió la segunda hoja del examen y creo que por eso no me la corrigieron.</field>
+            <field name="fNota_nueva">8.5</field>
+            <field name="selEstado">rechazada</field>
+            <field name="sResolucion">Revisado el examen, las dos hojas están corregidas. La nota se mantiene.</field>
+            <field name="profesor_id" ref="profesor_dolores_fuertes"/>
+        </record>
+        <record id="reclamacion_03" model="uprofe.reclamacion">
+            <field name="iNum_reclamacion">3</field>
+            <field name="dFecha">2026-11-19</field>
+            <field name="acta_id" ref="acta_aprendizaje"/>
+            <field name="linea_id" search="[('acta_id', '=', ref('acta_aprendizaje')), ('alumno_id', '=', ref('alumno_aitor_tilla'))]"/>
+            <field name="sMotivo">En el ejercicio de SQL no se contó la consulta que hice en la cara de atrás del folio.</field>
+            <field name="fNota_nueva">5.0</field>
+        </record>
+        <record id="reclamacion_04" model="uprofe.reclamacion">
+            <field name="iNum_reclamacion">4</field>
+            <field name="dFecha">2026-11-22</field>
+            <field name="acta_id" ref="acta_aprendizaje"/>
+            <field name="linea_id" search="[('acta_id', '=', ref('acta_aprendizaje')), ('alumno_id', '=', ref('alumno_elvis_teck'))]"/>
+            <field name="sMotivo">Pido revisión: entregué la práctica a las 23:59:59 y me la contaron como fuera de plazo.</field>
+            <field name="fNota_nueva">7.0</field>
+            <field name="selEstado">rechazada</field>
+            <field name="sResolucion">Según el registro del aula virtual la entrega fue a las 00:00:03. La nota se mantiene.</field>
+            <field name="profesor_id" ref="profesor_alan_brito"/>
+        </record>
+        <record id="reclamacion_05" model="uprofe.reclamacion">
+            <field name="iNum_reclamacion">5</field>
+            <field name="dFecha">2026-11-19</field>
+            <field name="acta_id" ref="acta_bd"/>
+            <field name="linea_id" search="[('acta_id', '=', ref('acta_bd')), ('alumno_id', '=', ref('alumno_lola_mento'))]"/>
+            <field name="sMotivo">Un 4,9 duele más que un suspenso normal. Solicito revisar el ejercicio de normalización.</field>
+            <field name="fNota_nueva">5.0</field>
+        </record>
+        <record id="reclamacion_06" model="uprofe.reclamacion">
+            <field name="iNum_reclamacion">6</field>
+            <field name="dFecha">2026-11-24</field>
+            <field name="acta_id" ref="acta_bd"/>
+            <field name="linea_id" search="[('acta_id', '=', ref('acta_bd')), ('alumno_id', '=', ref('alumno_mario_neta'))]"/>
+            <field name="sMotivo">Contesté la pregunta de teoría en verso y creo que no se valoró la creatividad.</field>
+            <field name="fNota_nueva">5.0</field>
+            <field name="selEstado">rechazada</field>
+            <field name="sResolucion">El verso tenía rima, pero la consulta no devolvía ninguna fila. La nota se mantiene.</field>
+            <field name="profesor_id" ref="profesor_elena_nito"/>
+        </record>
+        <record id="reclamacion_07" model="uprofe.reclamacion">
+            <field name="iNum_reclamacion">7</field>
+            <field name="dFecha">2026-11-21</field>
+            <field name="acta_id" ref="acta_ia"/>
+            <field name="linea_id" search="[('acta_id', '=', ref('acta_ia')), ('alumno_id', '=', ref('alumno_lola_mento'))]"/>
+            <field name="sMotivo">La calculadora se quedó sin pilas a mitad del examen y no pude terminar el último ejercicio.</field>
+            <field name="fNota_nueva">4.0</field>
+        </record>
+        <record id="reclamacion_08" model="uprofe.reclamacion">
+            <field name="iNum_reclamacion">8</field>
+            <field name="dFecha">2026-11-23</field>
+            <field name="acta_id" ref="acta_big_data"/>
+            <field name="linea_id" search="[('acta_id', '=', ref('acta_big_data')), ('alumno_id', '=', ref('alumno_igor_dito'))]"/>
+            <field name="sMotivo">Solicito ver el examen: no recuerdo haber contestado tan mal, y eso que estudié toda la noche.</field>
+            <field name="fNota_nueva">5.0</field>
+        </record>
+        <record id="reclamacion_09" model="uprofe.reclamacion">
+            <field name="iNum_reclamacion">9</field>
+            <field name="dFecha">2026-11-24</field>
+            <field name="acta_id" ref="acta_big_data"/>
+            <field name="linea_id" search="[('acta_id', '=', ref('acta_big_data')), ('alumno_id', '=', ref('alumno_susana_torio'))]"/>
+            <field name="sMotivo">El enunciado decía elige dos preguntas y elegí tres; creo que alguna debería contar.</field>
+            <field name="fNota_nueva">7.0</field>
+            <field name="selEstado">rechazada</field>
+            <field name="sResolucion">Se corrigieron las dos primeras, como dicen las normas del examen. La nota se mantiene.</field>
+            <field name="profesor_id" ref="profesor_zoila_vaca"/>
+        </record>
+        <record id="reclamacion_10" model="uprofe.reclamacion">
+            <field name="iNum_reclamacion">10</field>
+            <field name="dFecha">2026-11-23</field>
+            <field name="acta_id" ref="acta_sistemas_int"/>
+            <field name="linea_id" search="[('acta_id', '=', ref('acta_sistemas_int')), ('alumno_id', '=', ref('alumno_ana_conda'))]"/>
+            <field name="sMotivo">La nota de las prácticas no se ha sumado a la del examen final, solicito que se revise.</field>
+            <field name="fNota_nueva">5.0</field>
+        </record>
+
+    </data>
+</odoo>

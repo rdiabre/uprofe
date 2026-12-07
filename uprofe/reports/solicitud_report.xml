@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_uprofe_solicitud_report" model="ir.actions.report">
+        <field name="name">Ficha de solicitud</field>
+        <field name="model">uprofe.solicitud</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uprofe.uprofe_solicitud_template</field>
+        <field name="print_report_name">'Solicitud - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_uprofe_solicitud" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="uprofe_solicitud_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page uprofe-sol">
+                        <style>
+                            .uprofe-sol { font-size: 13px; color: #2b2b2b; }
+                            .uprofe-sol .sol-titulo { border-bottom: 3px solid #714b67; padding-bottom: 8px; margin-bottom: 18px; }
+                            .uprofe-sol .sol-titulo h2 { margin: 0; color: #714b67; font-size: 24px; }
+                            .uprofe-sol .sol-subtitulo { color: #777777; font-size: 12px; margin-top: 4px; }
+                            .uprofe-sol .sol-badge { display: inline-block; padding: 3px 12px; border-radius: 10px; background: #714b67; color: #ffffff; font-weight: bold; font-size: 12px; }
+                            .uprofe-sol .sol-seccion { margin-top: 24px; margin-bottom: 8px; padding: 5px 10px; background: #f3edf2; border-left: 4px solid #714b67; font-size: 15px; font-weight: bold; color: #714b67; }
+                            .uprofe-sol table.sol-datos { width: 100%; border-collapse: collapse; }
+                            .uprofe-sol table.sol-datos td { padding: 7px 10px; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+                            .uprofe-sol table.sol-datos td.sol-etiqueta { width: 30%; font-weight: bold; color: #555555; background: #fafafa; }
+                            .uprofe-sol .sol-observ { padding: 10px 12px; border: 1px solid #e3e3e3; background: #fcfcfc; }
+                            .uprofe-sol table.sol-docs { width: 100%; border-collapse: collapse; }
+                            .uprofe-sol table.sol-docs th { background: #714b67; color: #ffffff; padding: 7px 10px; text-align: left; font-size: 12px; }
+                            .uprofe-sol table.sol-docs td { padding: 6px 10px; border-bottom: 1px solid #dddddd; }
+                            .uprofe-sol table.sol-docs tr { page-break-inside: avoid; }
+                            .uprofe-sol table.sol-docs tr:nth-child(even) td { background: #faf7fa; }
+                            .uprofe-sol .sol-vacio { padding: 12px; border: 1px dashed #bbbbbb; color: #888888; text-align: center; font-style: italic; }
+                        </style>
+
+                        <div class="sol-titulo">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td>
+                                        <h2>Solicitud <span t-field="doc.name" /></h2>
+                                        <div class="sol-subtitulo">Ficha de solicitud · Fecha: <span t-field="doc.dFechaSolicitud" /></div>
+                                    </td>
+                                    <td style="text-align: right; vertical-align: middle;">
+                                        <span class="sol-badge" t-esc="doc.estado_solicitud_id.display_name" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="sol-seccion">Datos de la solicitud</div>
+                        <table class="sol-datos">
+                            <tr>
+                                <td class="sol-etiqueta">Número de solicitud</td>
+                                <td><span t-field="doc.name" /></td>
+                            </tr>
+                            <tr>
+                                <td class="sol-etiqueta">Fecha de solicitud</td>
+                                <td><span t-field="doc.dFechaSolicitud" /></td>
+                            </tr>
+                            <tr>
+                                <td class="sol-etiqueta">Tipo de solicitud</td>
+                                <td><span t-esc="doc.tipo_solicitud_id.display_name" /></td>
+                            </tr>
+                            <tr>
+                                <td class="sol-etiqueta">Estado</td>
+                                <td><span t-esc="doc.estado_solicitud_id.display_name" /></td>
+                            </tr>
+                        </table>
+
+                        <div class="sol-seccion">Observaciones</div>
+                        <div class="sol-observ">
+                            <t t-if="doc.sObservaciones">
+                                <span t-field="doc.sObservaciones" />
+                            </t>
+                            <t t-else="">
+                                <em>Sin observaciones.</em>
+                            </t>
+                        </div>
+
+                        <div class="sol-seccion">Documentos adjuntos (<span t-esc="len(doc.doc_adjunta_ids)" />)</div>
+                        <t t-if="doc.doc_adjunta_ids">
+                            <table class="sol-docs">
+                                <thead>
+                                    <tr>
+                                        <th>Nº</th>
+                                        <th>Documento</th>
+                                        <th>Fichero</th>
+                                        <th>Tipo</th>
+                                        <th>Fecha de subida</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.doc_adjunta_ids.sorted('dFechaSubida')" t-as="adj">
+                                        <tr>
+                                            <td><span t-esc="adj_index + 1" /></td>
+                                            <td><span t-esc="adj.name" /></td>
+                                            <td><span t-esc="adj.sNombreFichero" /></td>
+                                            <td><span t-esc="adj.sTipoDocumento or '-'" /></td>
+                                            <td><span t-field="adj.dFechaSubida" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <div class="sol-vacio">Esta solicitud no tiene documentos adjuntos.</div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

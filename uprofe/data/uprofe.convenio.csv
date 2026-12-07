@@ -1,0 +1,11 @@
+id,name,dFechaFirma,dFechaFin,estado_convenio_id:id
+convenio_roma,CONV-ROMA-2025,2025-03-01,2029-02-28,estado_convenio_vigente
+convenio_paris,CONV-PARIS-2025,2025-04-10,2029-04-09,estado_convenio_vigente
+convenio_berlin,CONV-BERLIN-2022,2022-02-01,2026-01-31,estado_convenio_caducado
+convenio_bolonia,CONV-BOLONIA-2026,2026-09-01,2030-08-31,estado_convenio_borrador
+convenio_amsterdam,CONV-AMSTERDAM-2024,2024-05-15,2028-05-14,estado_convenio_vigente
+convenio_estocolmo,CONV-ESTOCOLMO-2023,2023-06-01,2027-05-31,estado_convenio_vigente
+convenio_lisboa,CONV-LISBOA-2021,2021-03-10,2025-03-09,estado_convenio_caducado
+convenio_viena,CONV-VIENA-2026,2026-10-01,2030-09-30,estado_convenio_borrador
+convenio_praga,CONV-PRAGA-2022,2022-09-01,2026-08-31,estado_convenio_caducado
+convenio_dublin,CONV-DUBLIN-2025,2025-09-15,2029-09-14,estado_convenio_vigente

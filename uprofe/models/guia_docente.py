@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from datetime import date
 
 from odoo import models, fields, api
 
@@ -36,6 +37,12 @@ class GuiaDocente(models.Model):
     name = fields.Char(string="Guía docente", compute='_compute_name')
     # Si la guía es la del curso académico actual (no se guarda)
     bEs_actual = fields.Boolean(string="Curso actual", compute='_compute_es_actual')
+
+    # Una guía se prepara en borrador y después se publica (workflow como el de Users en el gym, EPD 5)
+    selEstado = fields.Selection([('borrador', 'Borrador'),
+                                  ('publicada', 'Publicada')],
+                                 string="Estado", default='borrador')
+    dFecha_publicacion = fields.Date(string="Fecha de publicación", readonly=True)
 
     # Solo puede haber una guía por asignatura y curso académico
     _sql_constraints = [
@@ -105,3 +112,99 @@ class GuiaDocente(models.Model):
     def _onchange_curso_academico(self):
         if self.sCurso_academico:
             self.sCurso_academico = self.sCurso_academico.replace(' ', '').replace('-', '/')
+
+    # Una guía publicada tiene que tener la fecha de publicación, y esa fecha no puede ser futura
+    @api.constrains('dFecha_publicacion', 'selEstado')
+    def _check_fecha_publicacion(self):
+        for record in self:
+            if record.selEstado == 'publicada' and not record.dFecha_publicacion:
+                raise models.ValidationError("Una guía publicada tiene que tener la fecha de publicación.")
+            if record.dFecha_publicacion and record.dFecha_publicacion > fields.Date.context_today(self):
+                raise models.ValidationError("La fecha de publicación no puede ser posterior a hoy.")
+
+    # No se puede publicar una guía después de que acabe su curso (31 de agosto del segundo año)
+    @api.constrains('dFecha_publicacion', 'sCurso_academico')
+    def _check_publicacion_curso(self):
+        for record in self:
+            if record.dFecha_publicacion and record.sCurso_academico:
+                fin_curso = int(record.sCurso_academico[5:])
+                if record.dFecha_publicacion > date(fin_curso, 8, 31):
+                    raise models.ValidationError(f"El curso {record.sCurso_academico} ya ha terminado: su guía no se puede publicar.")
+
+    """REGLAS DE NEGOCIO (botones de la cabecera). Como en los btn_submit del gym, pero antes de escribir
+    se valida: los atributos sencillos, las claves ajenas (FK) y el estado (si el botón se puede pulsar).
+    No se usa create() ni unlink(): todo se hace con write() y las tuplas del Tema 6"""
+
+    # Publicar la guía
+    def btn_submit_to_publicada(self):
+        for record in self:
+            # Botón
+            if record.selEstado == 'publicada':
+                raise models.ValidationError(f"La guía {record.name} ya está publicada.")
+            # Atributo sencillo
+            if not record.sNombre_fichero or not record.sNombre_fichero.lower().endswith('.pdf'):
+                raise models.ValidationError(f"La guía {record.name} tiene que tener un fichero PDF.")
+            # FK: la asignatura tiene que tener las sesiones programadas
+            if not record.asignatura_id.sesion_ids:
+                raise models.ValidationError(f"{record.asignatura_id.name} todavía no tiene sesiones programadas.")
+        self.write({'selEstado': 'publicada', 'dFecha_publicacion': fields.Date.context_today(self)})
+
+    # Volver a borrador para poder cambiarla
+    def btn_submit_to_borrador(self):
+        for record in self:
+            # Botón
+            if record.selEstado == 'borrador':
+                raise models.ValidationError(f"La guía {record.name} ya está en borrador.")
+            # Atributo sencillo: la guía de un curso que ya ha terminado no se cambia
+            fin_curso = int(record.sCurso_academico[5:])
+            if fields.Date.context_today(self) > date(fin_curso, 8, 31):
+                raise models.ValidationError(f"El curso {record.sCurso_academico} ya ha terminado: su guía no se puede cambiar.")
+        self.write({'selEstado': 'borrador', 'dFecha_publicacion': False})
+
+    # Copiar la guía en el curso siguiente (la copia queda en borrador)
+    def btn_copiar_siguiente_curso(self):
+        for record in self:
+            # Botón: solo se copian las guías publicadas
+            if record.selEstado != 'publicada':
+                raise models.ValidationError("Solo se pueden copiar las guías publicadas.")
+            inicio = int(record.sCurso_academico[:4]) + 1
+            curso = f"{inicio}/{inicio + 1}"
+            # FK
+            existe = self.search([('asignatura_id', '=', record.asignatura_id.id), ('sCurso_academico', '=', curso)], limit=1)
+            if existe:
+                raise models.ValidationError(f"Ya existe la guía de {record.asignatura_id.name} del curso {curso}.")
+            # (0, 0, {...}): crea la guía desde la relación de la asignatura (en lugar de create)
+            record.asignatura_id.write({'guia_ids': [(0, 0, {'sCurso_academico': curso,
+                                                              'binFichero': record.binFichero,
+                                                              'sNombre_fichero': record.sNombre_fichero})]})
+
+    # Poner al fichero el nombre estándar: GD_código_curso.pdf (por ejemplo GD_702023_2026-2027.pdf)
+    def btn_nombre_estandar(self):
+        for record in self:
+            # Botón: una guía publicada no se cambia
+            if record.selEstado == 'publicada':
+                raise models.ValidationError("La guía está publicada: pásala a borrador para cambiarla.")
+            # Atributo sencillo
+            if not record.binFichero:
+                raise models.ValidationError("La guía no tiene fichero.")
+            nombre = f"GD_{record.asignatura_id.sCod_asig}_{record.sCurso_academico.replace('/', '-')}.pdf"
+            if record.sNombre_fichero == nombre:
+                raise models.ValidationError("El fichero ya tiene el nombre estándar.")
+            record.write({'sNombre_fichero': nombre})
+
+    # Publicar de una vez todas las guías del curso actual que siguen en borrador
+    def btn_publicar_curso_actual(self):
+        borradores = self.search([('selEstado', '=', 'borrador'), ('sCurso_academico', '=', self._curso_actual())])
+        # FK
+        if not borradores:
+            raise models.ValidationError("No hay guías del curso actual en borrador.")
+        # Atributo sencillo: todas tienen que tener un PDF
+        sin_pdf = borradores.filtered(lambda g: not g.sNombre_fichero or not g.sNombre_fichero.lower().endswith('.pdf'))
+        if sin_pdf:
+            raise models.ValidationError(f"Estas guías no tienen un PDF: {', '.join(sin_pdf.mapped('name'))}.")
+        # FK: sus asignaturas tienen que tener las sesiones programadas
+        sin_sesiones = borradores.filtered(lambda g: not g.asignatura_id.sesion_ids)
+        if sin_sesiones:
+            raise models.ValidationError(f"Estas asignaturas no tienen sesiones: {', '.join(sin_sesiones.mapped('asignatura_id.name'))}.")
+        # Todas con los mismos valores: un solo write (opción 3 del Tema 6)
+        borradores.write({'selEstado': 'publicada', 'dFecha_publicacion': fields.Date.context_today(self)})

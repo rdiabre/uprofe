@@ -1,0 +1,11 @@
+id,sCod_titulacion,name,iCreditos_totales,iDuracion_cursos
+titulacion_giisi,GIISI,Grado en Ingeniería Informática en Sistemas de Información,240,4
+titulacion_gade,GADE,Grado en Administración y Dirección de Empresas,240,4
+titulacion_gder,GDER,Grado en Derecho,240,4
+titulacion_gbiot,GBIOT,Grado en Biotecnología,240,4
+titulacion_ghum,GHUM,Grado en Humanidades,240,4
+titulacion_gcafd,GCAFD,Grado en Ciencias de la Actividad Física y del Deporte,240,4
+titulacion_dgadeder,DGADEDER,Doble Grado en Administración y Dirección de Empresas y Derecho,360,6
+titulacion_mcd,MCD,Máster en Ciencia de Datos,60,1
+titulacion_mia,MIA,Máster en Inteligencia Artificial,90,2
+titulacion_mds,MDS,Máster en Desarrollo de Software,60,1

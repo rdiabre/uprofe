@@ -14,7 +14,7 @@
                 <field name="universidad_id" optional="show"/>
                 <field name="dFecha_inicio"/>
                 <field name="dFecha_fin"/>
-                <field name="iDuracion_dias"/>
+                <field name="iDuracion_dias" widget="uprofe_progreso_estancia"/>
                 <field name="estado_id"/>
             </list>
         </field>
@@ -44,7 +44,7 @@
                         <group string="Periodo de la estancia">
                             <field name="dFecha_inicio"/>
                             <field name="dFecha_fin"/>
-                            <field name="iDuracion_dias"/>
+                            <field name="iDuracion_dias" widget="uprofe_progreso_estancia"/>
                             <field name="fDuracion_meses"/>
                         </group>
                         <group string="Learning agreement">
