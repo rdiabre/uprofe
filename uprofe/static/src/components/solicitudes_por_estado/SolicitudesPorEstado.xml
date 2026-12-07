@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.SolicitudesPorEstado" owl="1">
+        <div class="uprofe-bloque">
+            <h4 class="uprofe-owl-titulo">Solicitudes por estado</h4>
+            <t t-if="grupos.length">
+                <div t-foreach="grupos" t-as="g" t-key="g.estado" class="uprofe-barra-fila">
+                    <span class="uprofe-barra-etiqueta"><t t-esc="g.estado"/> (<t t-esc="g.n"/>)</span>
+                    <div class="uprofe-barra">
+                        <div class="uprofe-barra-relleno" t-attf-style="width: {{g.porcentaje}}%"/>
+                    </div>
+                </div>
+            </t>
+            <p t-else="" class="text-muted">No hay solicitudes.</p>
+        </div>
+    </t>
+</templates>
