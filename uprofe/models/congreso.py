@@ -10,7 +10,7 @@ TIPOS_PUBLICACION = [
     'uprofe.congreso',
 ]
 
-class congreso(models.Model):
+class Congreso(models.Model):
     _name = 'uprofe.congreso'
     _description = "Aportación a congreso"
     _inherits = {'uprofe.publicacion': 'publicacion_id'}

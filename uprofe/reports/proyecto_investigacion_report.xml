@@ -5,29 +5,29 @@
             <t t-foreach="docs" t-as="doc">
                 <t t-call="web.external_layout">
                     <div class="page">
-                        <h2 t-esc="doc.name" />
-                        <p><strong>Título: </strong> <span t-esc="doc.sTitulo" /></p>
-                        <p><strong>Presupuesto: </strong> <span t-esc="doc.fPresupuesto" /></p>
-                        <p><strong>Título: </strong> <span t-esc="doc.sTitulo" /></p>
-                        <p><strong>Inicio: </strong> <span t-field="doc.dFecha_inicio" /></p>
-                        <p><strong>Fin: </strong> <span t-field="doc.dFecha_fin" /></p>
+                        <h2 t-esc="doc.name" style="color:#1f3a5f; font-size:26px; font-weight:bold; margin:0 0 20px 0; padding-bottom:8px; border-bottom:3px solid #2e86ab;" />
+                        <p style="margin:0 0 8px 0; padding:6px 12px; background-color:#f4f8fb; border-left:4px solid #2e86ab; font-size:14px; color:#333333;"><strong style="color:#1f3a5f;">Título: </strong> <span t-esc="doc.sTitulo" /></p>
+                        <p style="margin:0 0 8px 0; padding:6px 12px; background-color:#f4f8fb; border-left:4px solid #2e86ab; font-size:14px; color:#333333;"><strong style="color:#1f3a5f;">Presupuesto: </strong> <span t-esc="doc.fPresupuesto" /></p>
+                        <p style="margin:0 0 8px 0; padding:6px 12px; background-color:#f4f8fb; border-left:4px solid #2e86ab; font-size:14px; color:#333333;"><strong style="color:#1f3a5f;">Título: </strong> <span t-esc="doc.sTitulo" /></p>
+                        <p style="margin:0 0 8px 0; padding:6px 12px; background-color:#f4f8fb; border-left:4px solid #2e86ab; font-size:14px; color:#333333;"><strong style="color:#1f3a5f;">Inicio: </strong> <span t-field="doc.dFecha_inicio" /></p>
+                        <p style="margin:0 0 8px 0; padding:6px 12px; background-color:#f4f8fb; border-left:4px solid #2e86ab; font-size:14px; color:#333333;"><strong style="color:#1f3a5f;">Fin: </strong> <span t-field="doc.dFecha_fin" /></p>
 
-                        <div t-if="doc.publicacion_ids" class="row" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                        <div t-if="doc.publicacion_ids" class="row" style="margin-top:40px; margin-bottom:0; padding:8px 12px; background-color:#1f3a5f; color:#ffffff; font-weight:bold; font-size:19px;">
                             Publicaciones asociadas
                         </div>
                         <div t-if="doc.publicacion_ids" id="publicaciones_asociadas" class="row" style="margin-top: 10px;">
-                            <table class="table">
+                            <table class="table" style="width:100%; border-collapse:collapse; font-size:13px;">
                                 <thead>
                                     <tr>
-                                        <th>Título</th>
-                                        <th>Fecha de publicación</th>
+                                        <th style="background-color:#e3eef6; color:#1f3a5f; padding:8px 12px; border-bottom:2px solid #2e86ab; text-align:left;">Título</th>
+                                        <th style="background-color:#e3eef6; color:#1f3a5f; padding:8px 12px; border-bottom:2px solid #2e86ab; text-align:left;">Fecha de publicación</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <t t-foreach="doc.publicacion_ids" t-as="publicacion">
                                         <tr>
-                                            <td><p t-field="publicacion.sTitulo" /></td>
-                                            <td><p t-field="publicacion.dFecha_publicacion" /></td>
+                                            <td style="padding:6px 12px; border-bottom:1px solid #d9e2ea;"><p style="margin:0;" t-field="publicacion.sTitulo" /></td>
+                                            <td style="padding:6px 12px; border-bottom:1px solid #d9e2ea;"><p style="margin:0;" t-field="publicacion.dFecha_publicacion" /></td>
                                         </tr>
                                     </t>
                                 </tbody>
