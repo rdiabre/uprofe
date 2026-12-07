@@ -77,7 +77,8 @@
     <record id="libro_inv_list_action" model="ir.actions.act_window">
         <field name="name">Libros de investigación</field>
         <field name="res_model">uprofe.libro_inv</field>
-        <field name="view_mode">list,form,search</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="uprofe_libro_inv_search_view"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Añade el primer libro de investigación</p>
         </field>
