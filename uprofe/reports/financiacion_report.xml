@@ -5,35 +5,35 @@
             <t t-foreach="docs" t-as="doc">
                 <t t-call="web.external_layout">
                     <div class="page">
-                        <h2 t-esc="doc.name" />
-                        <p><strong>Código: </strong> <span t-esc="doc.name" /></p>
-                        <p><strong>Importe: </strong> <span t-esc="doc.fImporte" /></p>
-                        <p><strong>Fecha de concesión: </strong> <span t-field="doc.dFecha_concesion" /></p>
-                        <p>
-                            <strong>Empresa financiadora: </strong>
+                        <h2 t-esc="doc.name" style="color:#1f3a5f; font-size:26px; font-weight:bold; margin:0 0 20px 0; padding-bottom:8px; border-bottom:3px solid #2e86ab;" />
+                        <p style="margin:0 0 8px 0; padding:6px 12px; background-color:#f4f8fb; border-left:4px solid #2e86ab; font-size:14px; color:#333333;"><strong style="color:#1f3a5f;">Código: </strong> <span t-esc="doc.name" /></p>
+                        <p style="margin:0 0 8px 0; padding:6px 12px; background-color:#f4f8fb; border-left:4px solid #2e86ab; font-size:14px; color:#333333;"><strong style="color:#1f3a5f;">Importe: </strong> <span t-esc="doc.fImporte" /></p>
+                        <p style="margin:0 0 8px 0; padding:6px 12px; background-color:#f4f8fb; border-left:4px solid #2e86ab; font-size:14px; color:#333333;"><strong style="color:#1f3a5f;">Fecha de concesión: </strong> <span t-field="doc.dFecha_concesion" /></p>
+                        <p style="margin:0 0 8px 0; padding:6px 12px; background-color:#f4f8fb; border-left:4px solid #2e86ab; font-size:14px; color:#333333;">
+                            <strong style="color:#1f3a5f;">Empresa financiadora: </strong>
                             <span t-esc="doc.empresa_id.name" />; CIF: <span t-esc="doc.empresa_id.sCif" />
                         </p>
-                        <p>
-                            <strong>Proyecto asociado: </strong>
+                        <p style="margin:0 0 8px 0; padding:6px 12px; background-color:#f4f8fb; border-left:4px solid #2e86ab; font-size:14px; color:#333333;">
+                            <strong style="color:#1f3a5f;">Proyecto asociado: </strong>
                             <span t-esc="doc.proyecto_investigacion_id.sTitulo" />; Código: <span t-esc="doc.proyecto_investigacion_id.name" />
                         </p>
 
-                        <div t-if="doc.persona_ids" class="row" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                        <div t-if="doc.persona_ids" class="row" style="margin-top:40px; margin-bottom:0; padding:8px 12px; background-color:#1f3a5f; color:#ffffff; font-weight:bold; font-size:19px;">
                             Personas financiadas
                         </div>
                         <div t-if="doc.persona_ids" id="personas_financiadas" class="row" style="margin-top: 10px;">
-                            <table class="table">
+                            <table class="table" style="width:100%; border-collapse:collapse; font-size:13px;">
                                 <thead>
                                     <tr>
-                                        <th>DNI</th>
-                                        <th>Nombre completo</th>
+                                        <th style="background-color:#e3eef6; color:#1f3a5f; padding:8px 12px; border-bottom:2px solid #2e86ab; text-align:left;">DNI</th>
+                                        <th style="background-color:#e3eef6; color:#1f3a5f; padding:8px 12px; border-bottom:2px solid #2e86ab; text-align:left;">Nombre completo</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <t t-foreach="doc.persona_ids" t-as="persona">
                                         <tr>
-                                            <td><p t-field="persona.sDni" /></td>
-                                            <td><p><span t-esc="persona.name"></span> <span t-esc="persona.sApellidos"></span></p></td>
+                                            <td style="padding:6px 12px; border-bottom:1px solid #d9e2ea;"><p style="margin:0;" t-field="persona.sDni" /></td>
+                                            <td style="padding:6px 12px; border-bottom:1px solid #d9e2ea;"><p style="margin:0;"><span t-esc="persona.name"></span> <span t-esc="persona.sApellidos"></span></p></td>
                                         </tr>
                                     </t>
                                 </tbody>

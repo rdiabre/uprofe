@@ -4,21 +4,21 @@ from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 from datetime import timedelta
 
-class proyecto_investigacion(models.Model):
+class Proyecto_investigacion(models.Model):
     _name = 'uprofe.proyecto_investigacion'
     _description = "Proyecto de investigación"
     
     name = fields.Char(string="Código", required=True)
     sTitulo = fields.Char(string="Título", required=True)
-    fPresupuesto = fields.Float(string="Presupuesto", compute='_compute_presupuesto')
-    dFecha_inicio = fields.Datetime(string="Fecha de inicio", autodate=True, required=True)
-    dFecha_fin = fields.Datetime(string="Fecha de fin", required=True)
+    fPresupuesto = fields.Float(string="Presupuesto", compute='_compute_presupuesto', store=True)
+    dFecha_inicio = fields.Date(string="Fecha de inicio", autodate=True, required=True)
+    dFecha_fin = fields.Date(string="Fecha de fin", required=True)
     
     grupo_inv_id = fields.Many2one('uprofe.grupo_inv', string="Grupo de investigación", required=True)
     financiacion_ids = fields.One2many('uprofe.financiacion', 'proyecto_investigacion_id', "Financiaciones")
     publicacion_ids = fields.One2many('uprofe.publicacion', 'proyecto_investigacion_id', "Publicaciones")
     
-    def action_print_class(self):
+    def action_print_proyecto(self):
             self.ensure_one()
             report = self.env.ref('uprofe.action_uprofe_proyecto_investigacion_report', raise_if_not_found=False)
             if not report:
@@ -35,6 +35,9 @@ class proyecto_investigacion(models.Model):
             
             return report.report_action(self)
     
+    def btn_desvincular_publicaciones(self):
+        self.write({'publicacion_ids': [(5,)]})
+    
     @api.constrains('name')
     def _check_codigo_unico(self):
         for record in self:
@@ -50,11 +53,11 @@ class proyecto_investigacion(models.Model):
     @api.constrains('sTitulo')
     def _check_titulo_valido(self):
         for record in self:
-            if len((record.sTitle or '').strip()) == 0:
+            if len((record.sTitulo or '').strip()) == 0:
                 raise ValidationError("El título no puede estar vacío.")
             
     @api.constrains('fPresupuesto')
-    def _check_titulo_valido(self):
+    def _check_presupuesto_valido(self):
         for record in self:
             if record.fPresupuesto <= 0:
                 raise ValidationError("El presupuesto debe ser mayor a 0.")
@@ -83,7 +86,7 @@ class proyecto_investigacion(models.Model):
                     }
                 }
                 
-    @api.depends('financiacion_ids')
+    @api.depends('financiacion_ids.fImporte')
     def _compute_presupuesto(self):
         for record in self:
             record.fPresupuesto = sum(record.financiacion_ids.mapped('fImporte'))
