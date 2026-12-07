@@ -9,6 +9,7 @@
                 <field name="name"/>
                 <field name="sNombreFichero"/>
                 <field name="sTipoDocumento"/>
+                <field name="sExtension"/>
                 <field name="dFechaSubida"/>
                 <field name="solicitud_id"/>
             </list>
@@ -26,6 +27,7 @@
                         <group>
                             <field name="name"/>
                             <field name="sTipoDocumento"/>
+                            <field name="sExtension"/>
                             <field name="dFechaSubida"/>
                         </group>
                         <group>
@@ -50,6 +52,7 @@
                         <field name="name" class="fw-bold fs-5"/>
                         <field name="sNombreFichero"/>
                         <field name="sTipoDocumento"/>
+                        <field name="sExtension"/>
                         <field name="dFechaSubida"/>
                     </t>
                 </templates>
