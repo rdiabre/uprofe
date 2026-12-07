@@ -14,6 +14,12 @@ class convenio(models.Model):
     dFechaFin = fields.Date(string="Fecha de fin", required=True)
 
     estado_convenio_id = fields.Many2one('uprofe.estado_convenio', string="Estado del convenio", required=True)
+    universidad_id = fields.Many2one(
+        'uprofe.universidad_destino',
+        string="Universidad de destino",
+        ondelete='restrict',
+        index=True,
+    )
 
     bVigente = fields.Boolean(string="Vigente", compute='_compute_vigente')
 

@@ -115,6 +115,8 @@
     <menuitem id="menu_uprofe_configuracion_movilidad" name="Configuración" parent="menu_uprofe_movilidad" sequence="90"/>
 
     <!-- Entidades de movilidad (antes en cada *_views.xml) -->
+    <menuitem id="menu_uprofe_panel_erasmus" name="Panel Erasmus" parent="menu_uprofe_movilidad"
+              groups="group_uprofe_manager" action="action_uprofe_panel_erasmus" sequence="1"/>
     <menuitem id="menu_uprofe_universidad_destino" name="Universidades" parent="menu_uprofe_movilidad" action="action_uprofe_universidad_destino" sequence="10"/>
     <menuitem id="menu_uprofe_plaza_erasmus" name="Plazas" parent="menu_uprofe_movilidad" action="action_uprofe_plaza_erasmus" sequence="20"/>
     <menuitem id="menu_uprofe_asignatura_destino" name="Asignaturas de destino" parent="menu_uprofe_movilidad" action="action_uprofe_asignatura_destino" sequence="30"/>

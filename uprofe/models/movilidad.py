@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Autor: Isabel Cherino
+# Autora: Isabel Cherino
 
 import re
 from dateutil.relativedelta import relativedelta
@@ -47,7 +47,7 @@ class Movilidad(models.Model):
     universidad_id = fields.Many2one(related='plaza_erasmus_id.universidad_id', string="Universidad", store=True)
     pais_id = fields.Many2one(related='plaza_erasmus_id.pais_id', string="País", store=True)
 
-    # El UNIQUE de abajo refleja el (0,1) de "origina": una solicitud origina como mucho una movilidad.
+    # El UNIQUE de abajo refleja el (0,1) de "origina": una solicitud origina como mucho una movilidad
     solicitud_id = fields.Many2one(
         'uprofe.solicitud',
         string="Solicitud de origen",
@@ -70,7 +70,7 @@ class Movilidad(models.Model):
          'Esa solicitud ya ha originado una movilidad.'),
     ]
 
-    # ------------------------------------------------------------------ validaciones
+    # validaciones
     @api.constrains('dFecha_inicio', 'dFecha_fin')
     def _check_fechas(self):
         for record in self:
@@ -158,3 +158,49 @@ class Movilidad(models.Model):
             raise UserError("No se puede borrar %s porque tiene learning agreements."
                             % ', '.join(con_la.mapped('sNum_movilidad')))
         return super().unlink()
+
+    # ------------------------------------------------------------------ panel OWL
+    @api.model
+    def get_datos_panel(self):
+        """Datos del Panel Erasmus (componente OWL PanelErasmus, llamado por RPC con orm.call).
+
+        Devuelve los KPI (con el dominio para abrir la lista filtrada), las movilidades por
+        estado, las vacantes por país y la lista de movilidades en curso y próximas.
+        """
+        hoy = fields.Date.to_string(fields.Date.context_today(self))
+        LA = self.env['uprofe.learning_agreement']
+        Plaza = self.env['uprofe.plaza_erasmus']
+        Linea = self.env['uprofe.la_linea']
+
+        dom_curso = [('dFecha_inicio', '<=', hoy), ('dFecha_fin', '>=', hoy)]
+        dom_proximas = [('dFecha_inicio', '>', hoy)]
+        dom_sin_firmar = [('bFirmado', '=', False)]
+        plazas_libres = Plaza.search([]).filtered(lambda p: p.iVacantes_libres > 0)
+        kpis = [
+            {'clave': 'en_curso', 'titulo': "Movilidades en curso", 'valor': self.search_count(dom_curso),
+             'icono': 'fa-plane', 'color': 'primary', 'modelo': 'uprofe.movilidad', 'dominio': dom_curso},
+            {'clave': 'proximas', 'titulo': "Próximas movilidades", 'valor': self.search_count(dom_proximas),
+             'icono': 'fa-calendar', 'color': 'info', 'modelo': 'uprofe.movilidad', 'dominio': dom_proximas},
+            {'clave': 'vacantes', 'titulo': "Plazas con vacantes", 'valor': len(plazas_libres),
+             'icono': 'fa-graduation-cap', 'color': 'success', 'modelo': 'uprofe.plaza_erasmus',
+             'dominio': [('id', 'in', plazas_libres.ids)]},
+            {'clave': 'sin_firmar', 'titulo': "Acuerdos sin firmar", 'valor': LA.search_count(dom_sin_firmar),
+             'icono': 'fa-pencil', 'color': 'warning', 'modelo': 'uprofe.learning_agreement', 'dominio': dom_sin_firmar},
+            {'clave': 'creditos', 'titulo': "Créditos reconocidos",
+             'valor': sum(Linea.search([]).mapped('fCreditos_reconocidos')),
+             'icono': 'fa-check-circle', 'color': 'secondary', 'modelo': 'uprofe.la_linea',
+             'dominio': [('fCreditos_reconocidos', '>', 0)]},
+        ]
+        por_estado = [
+            {'id': estado.id, 'etiqueta': estado.sName.replace('_', ' ').capitalize(), 'valor': total, 'color': estado.iColor}
+            for estado, total in self._read_group([], ['estado_id'], ['__count'])
+        ]
+        por_pais = [
+            {'id': pais.id, 'etiqueta': pais.sName or "Sin país", 'valor': vacantes, 'color': indice % 11 + 1}
+            for indice, (pais, vacantes) in enumerate(Plaza._read_group([], ['pais_id'], ['iNum_vacantes:sum']))
+        ]
+        movilidades = self.search_read(
+            ['|', ('dFecha_fin', '>=', hoy), ('dFecha_inicio', '>', hoy)],
+            ['sNum_movilidad', 'universidad_id', 'pais_id', 'dFecha_inicio', 'dFecha_fin', 'iDuracion_dias', 'estado_id'],
+            order='dFecha_inicio')
+        return {'hoy': hoy, 'kpis': kpis, 'por_estado': por_estado, 'por_pais': por_pais, 'movilidades': movilidades}

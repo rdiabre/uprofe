@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="uprofe.VacantesErasmus">
+        <span class="badge rounded-pill"
+              t-att-class="libres ? 'text-bg-success' : 'text-bg-secondary'"
+              t-esc="etiqueta"/>
+    </t>
+</templates>

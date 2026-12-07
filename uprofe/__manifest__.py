@@ -114,6 +114,9 @@ Descripción del módulo
         'views/financiacion_views.xml',
         'views/catalogos_views.xml',
         'views/movilidad_views.xml',
+        'report/learning_agreement_report.xml',
+        'report/learning_agreement_templates.xml',
+        'report/oferta_erasmus.xml',
         'views/learning_agreement_views.xml',
         'views/la_linea_views.xml',
         'views/plaza_erasmus_views.xml',
@@ -149,6 +152,7 @@ Descripción del módulo
         'views/linea_acta_views.xml',
         'views/reclamacion_views.xml',
         'views/owl_views.xml',
+        'views/panel_views.xml',
         'views/menu.xml',
         'views/owl_panel_views.xml'
     ],

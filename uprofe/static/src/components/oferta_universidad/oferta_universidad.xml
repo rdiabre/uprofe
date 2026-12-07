@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="uprofe.OfertaUniversidad">
+        <section class="o_uprofe_oferta_widget">
+            <p t-if="!props.record.resId">Guarda la universidad para consultar su oferta.</p>
+            <p t-elif="state.cargando" role="status">Cargando la oferta Erasmus…</p>
+            <div t-elif="state.error" class="alert alert-warning" role="alert">
+                No se ha podido cargar la oferta.
+                <button type="button" class="btn btn-link" t-on-click="cargarOferta">Reintentar</button>
+            </div>
+            <t t-else="">
+                <div class="o_uprofe_oferta_widget_resumen">
+                    <span><strong t-esc="state.plazas.length"/> plazas</span>
+                    <span><strong t-esc="vacantes"/> vacantes libres</span>
+                    <span><strong t-esc="state.asignaturas.length"/> asignaturas</span>
+                </div>
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                    <div class="btn-group" role="group" aria-label="Tipo de oferta">
+                        <button type="button" t-att-class="state.pestana === 'plazas' ? 'btn btn-primary' : 'btn btn-outline-primary'"
+                                t-att-aria-pressed="state.pestana === 'plazas' ? 'true' : 'false'"
+                                t-on-click="() => this.seleccionar('plazas')">Plazas</button>
+                        <button type="button" t-att-class="state.pestana === 'asignaturas' ? 'btn btn-primary' : 'btn btn-outline-primary'"
+                                t-att-aria-pressed="state.pestana === 'asignaturas' ? 'true' : 'false'"
+                                t-on-click="() => this.seleccionar('asignaturas')">Asignaturas</button>
+                    </div>
+                    <input type="search" class="form-control o_uprofe_oferta_widget_busqueda"
+                           aria-label="Buscar en la oferta" placeholder="Buscar por código, nombre o idioma"
+                           t-model="state.texto"/>
+                    <label class="form-check" t-if="state.pestana === 'plazas'">
+                        <input type="checkbox" class="form-check-input" t-model="state.soloLibres"/>
+                        Solo con vacantes
+                    </label>
+                    <button type="button" class="btn btn-outline-secondary" t-on-click="cargarOferta">Actualizar oferta</button>
+                </div>
+                <p t-if="!filas.length" role="status">No hay resultados para la selección.</p>
+                <div t-else="" class="table-responsive">
+                    <table class="table table-sm table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th scope="col">Código</th>
+                                <th scope="col" t-esc="state.pestana === 'plazas' ? 'Nivel de estudios' : 'Asignatura'"/>
+                                <th scope="col">Idioma</th>
+                                <th scope="col" t-esc="state.pestana === 'plazas' ? 'Vacantes libres' : 'ECTS'"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="filas" t-as="fila" t-key="fila.id">
+                                <td><button type="button" class="btn btn-link p-0" t-on-click="() => this.abrir(fila)"
+                                            t-esc="fila.cod_plaza || fila.cod_asig_destino"/></td>
+                                <td t-esc="(fila.nivel_estudios_id and fila.nivel_estudios_id[1]) || fila.sName || '—'"/>
+                                <td t-esc="(fila.idioma_id and fila.idioma_id[1]) || '—'"/>
+                                <td t-esc="state.pestana === 'plazas' ? fila.iVacantes_libres + ' / ' + fila.iNum_vacantes : fila.fCreditos_ects"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </section>
+    </t>
+</templates>
