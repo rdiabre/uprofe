@@ -68,6 +68,7 @@ Descripción del módulo
         'data/uprofe.horario_tutoria.csv',
         'data/uprofe.tutoria.csv',
         'data/tutoria_cron.xml',
+        'data/uprofe.aula.csv',
         #Informes
         'reports/reports.xml',
         'reports/financiacion_report.xml',
