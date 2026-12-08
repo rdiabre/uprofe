@@ -7,6 +7,7 @@
             <list>
                 <field name="name"/>
                 <field name="sDescripcion"/>
+                <field name="iNumSolicitudes"/>
             </list>
         </field>
     </record>
@@ -21,6 +22,7 @@
                     <group>
                         <field name="name"/>
                         <field name="sDescripcion"/>
+                        <field name="iNumSolicitudes"/>
                     </group>
                 </sheet>
             </form>
@@ -37,6 +39,7 @@
                     <t t-name="card">
                         <field name="name" class="fw-bold fs-5"/>
                         <field name="sDescripcion"/>
+                        <field name="iNumSolicitudes"/>
                     </t>
                 </templates>
             </kanban>
