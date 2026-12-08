@@ -40,7 +40,11 @@ class Tutoria(models.Model):
     @api.constrains('horario_tutoria_id')
     def _check_horario_unico(self):
         for record in self:
-            if len(record.horario_tutoria_id.tutoria_ids) > 1:
+            otras = self.search_count([
+                ('horario_tutoria_id', '=', record.horario_tutoria_id.id),
+                ('id', '!=', record.id),
+            ])
+            if otras:
                 raise ValidationError("Este horario de tutoría ya está reservado")
 
     # Impide que el profesor y el alumno tengan exactamente el mismo usuario
@@ -95,6 +99,12 @@ class Tutoria(models.Model):
                 record.estado = 'no_asistida'
             else:
                 record.estado = 'pendiente'
+
+    @api.model
+    def _cron_actualizar_estado(self):
+        tutorias = self.search([('bAsiste', '=', False)])
+        self.env.add_to_compute(self._fields['estado'], tutorias)
+        tutorias._recompute_recordset(['estado'])
 
     # Limpia espacios y pasa a minúsculas los nombres de usuario al escribirlos
     @api.onchange('sUsuProfesor', 'sUsuAlumno', 'bTelematico')

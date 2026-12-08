@@ -13,7 +13,7 @@
                     <group>
                         <group>
                             <field name="sNumPrestamo"/>
-                            <!-- <field name="alumno_id"/> -->
+                            <field name="alumno_id"/>
                             <field name="libro_id"/>
                             <field name="dias_prestamo"/>
                         </group>
@@ -38,7 +38,7 @@
         <field name="arch" type="xml">
             <list>
                 <field name="sNumPrestamo"/>
-                <!-- <field name="alumno_id"/> -->
+                <field name="alumno_id"/>
                 <field name="libro_id"/>
                 <field name="dFechaPrestamo"/>
                 <field name="dFechaLimite"/>
@@ -56,11 +56,13 @@
         <field name="arch" type="xml">
             <search>
                 <field name="sNumPrestamo"/>
+                <field name="alumno_id"/>
                 <field name="libro_id"/>
                 <filter string="En Préstamo" name="activos" domain="[('estado', '=', 'activo')]"/>
                 <filter string="Con Retraso" name="retrasados" domain="[('estado', '=', 'retrasado')]"/>
                 <filter string="Devueltos" name="devueltos" domain="[('estado', '=', 'devuelto')]"/>
                 <group expand="0" string="Agrupar por">
+                    <filter string="Alumno" name="group_alumno" context="{'group_by': 'alumno_id'}"/>
                     <filter string="Libro" name="group_libro" context="{'group_by': 'libro_id'}"/>
                     <filter string="Estado" name="group_estado" context="{'group_by': 'estado'}"/>
                     <filter string="Fecha de Préstamo" name="group_fecha" context="{'group_by': 'dFechaPrestamo'}"/>
@@ -76,7 +78,7 @@
         <field name="arch" type="xml">
             <kanban>
                 <field name="sNumPrestamo"/>
-                <!-- <field name="alumno_id"/> -->
+                <field name="alumno_id"/>
                 <field name="libro_id"/>
                 <field name="dFechaPrestamo"/>
                 <field name="estado"/>
@@ -84,7 +86,7 @@
                     <t t-name="kanban-box">
                         <div class="oe_kanban_global_click">
                             <strong>Préstamo: <field name="sNumPrestamo"/></strong>
-                            <!-- <div>Alumno: <field name="alumno_id"/></div> -->
+                            <div>Alumno: <field name="alumno_id"/></div>
                             <div>Libro: <field name="libro_id"/></div>
                             <div>Fecha: <field name="dFechaPrestamo"/></div>
                             <div>Estado: <field name="estado"/></div>

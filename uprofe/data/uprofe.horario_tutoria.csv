@@ -1,0 +1,11 @@
+id,sUsuProfesor,dFecha,fHoraIni,fHoraFin
+horario_tutoria_01,dolores.fuertes@upo.es,2026-11-03,10.0,11.0
+horario_tutoria_02,alan.brito@upo.es,2026-11-05,12.0,13.0
+horario_tutoria_03,elena.nito@upo.es,2026-11-10,9.5,10.5
+horario_tutoria_04,armando.esteban@upo.es,2026-11-12,16.0,17.0
+horario_tutoria_05,zoila.vaca@upo.es,2026-11-18,11.0,12.0
+horario_tutoria_06,dolores.fuertes@upo.es,2026-11-25,10.0,11.0
+horario_tutoria_07,alan.brito@upo.es,2026-12-02,12.0,13.5
+horario_tutoria_08,elena.nito@upo.es,2026-12-10,9.5,10.5
+horario_tutoria_09,armando.esteban@upo.es,2026-12-14,16.0,17.0
+horario_tutoria_10,zoila.vaca@upo.es,2026-12-17,11.0,12.0

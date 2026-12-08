@@ -93,6 +93,8 @@
 
 
     <menuitem name="Libros" id="menu_uprofe_libro" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_libro"/>
+    <menuitem name="Préstamos" id="menu_uprofe_prestamo" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_prestamo"/>
+    <menuitem name="Tutorías" id="menu_uprofe_tutoria" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_tutoria"/>
     <menuitem name="Profesores" id="profesor_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="profesor_list_action"/>
 
     <menuitem name="Tipos de sesión" id="tipo_sesion_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="tipo_sesion_list_action"/>

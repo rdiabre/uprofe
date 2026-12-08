@@ -42,7 +42,7 @@ class Prestamo(models.Model):
         for record in self:
             if record.libro_id.estado == 'descatalogado':
                 raise ValidationError("No se puede prestar un libro descatalogado.")
-            prestamos_activos = len(record.libro_id.prestamo_id.filtered(lambda p: not p.dFechaDevolucion))
+            prestamos_activos = len(record.libro_id.prestamo_ids.filtered(lambda p: not p.dFechaDevolucion))
             if prestamos_activos > record.libro_id.ejemplares_totales:
                 raise ValidationError("No quedan ejemplares disponibles de este libro.")
 
@@ -99,6 +99,12 @@ class Prestamo(models.Model):
                 record.estado = 'retrasado'
             else:
                 record.estado = 'activo'
+
+    @api.model
+    def _cron_actualizar_estado(self):
+        prestamos = self.search([('dFechaDevolucion', '=', False)])
+        self.env.add_to_compute(self._fields['estado'], prestamos)
+        prestamos._recompute_recordset(['estado'])
 
     # Pone el número de préstamo en mayúsculas automáticamente al escribirlo
     @api.onchange('sNumPrestamo')

@@ -111,10 +111,23 @@
         </field>
     </record>
 
+    <record id="view_tutoria_calendar" model="ir.ui.view">
+        <field name="name">uprofe.tutoria.calendar</field>
+        <field name="model">uprofe.tutoria</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendario de Tutorías" date_start="dFecha" color="estado" mode="month">
+                <field name="sUsuProfesor"/>
+                <field name="sUsuAlumno"/>
+                <field name="horario_tutoria_id"/>
+                <field name="bTelematico"/>
+            </calendar>
+        </field>
+    </record>
+
     <!-- ACCIÓN -->
     <record id="action_uprofe_tutoria" model="ir.actions.act_window">
         <field name="name">Citas de Tutoría</field>
         <field name="res_model">uprofe.tutoria</field>
-        <field name="view_mode">list,kanban,form</field>
+        <field name="view_mode">list,kanban,calendar,form</field>
     </record>
 </odoo>
