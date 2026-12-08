@@ -6,24 +6,21 @@
         <field name="model">uprofe.horario_tutoria</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_duplicar_semana_siguiente" string="Duplicar a la semana siguiente" type="object"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
                             <field name="sUsuProfesor"/>
                             <field name="dFecha"/>
+                            <field name="aula_id"/>
                         </group>
                         <group>
                             <field name="fHoraIni" widget="float_time"/>
                             <field name="fHoraFin" widget="float_time"/>
                         </group>
                     </group>
-                    <!--
-                    <group string="Asignaciones">
-                        <field name="tutoria_id"/>
-                        <field name="profesor_id"/>
-                        <field name="aula_id"/>
-                    </group>
-                    -->
                 </sheet>
             </form>
         </field>
@@ -39,8 +36,30 @@
                 <field name="sUsuProfesor"/>
                 <field name="fHoraIni" widget="float_time"/>
                 <field name="fHoraFin" widget="float_time"/>
-                <!-- <field name="aula_id"/> -->
+                <field name="aula_id"/>
             </list>
+        </field>
+    </record>
+
+    <record id="view_horario_tutoria_search" model="ir.ui.view">
+        <field name="name">uprofe.horario_tutoria.search</field>
+        <field name="model">uprofe.horario_tutoria</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sUsuProfesor"/>
+                <field name="dFecha"/>
+                <field name="aula_id"/>
+                <filter string="Próximos" name="proximos" domain="[('dFecha', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Pasados" name="pasados" domain="[('dFecha', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="Con aula" name="con_aula" domain="[('aula_id', '!=', False)]"/>
+                <filter string="Sin aula" name="sin_aula" domain="[('aula_id', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Profesor" name="group_profesor" context="{'group_by': 'sUsuProfesor'}"/>
+                    <filter string="Aula" name="group_aula" context="{'group_by': 'aula_id'}"/>
+                    <filter string="Fecha" name="group_fecha" context="{'group_by': 'dFecha'}"/>
+                </group>
+            </search>
         </field>
     </record>
 
