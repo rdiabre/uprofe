@@ -1,0 +1,7 @@
+id,sCod_espacio,edificio_id:id,iPlanta,iCapacidad,tipo_aula,calendario_academico
+aula_01,AULA-0.01,edificio_pru_01,0,120,docente,2026-2027
+aula_02,AULA-0.02,edificio_pru_01,0,90,docente,2026-2027
+aula_03,AULA-1.01,edificio_pru_01,1,40,informatica,2026-2027
+aula_04,AULA-1.02,edificio_pru_01,1,35,informatica,2026-2027
+aula_05,SEM-2.01,edificio_pru_01,2,20,seminario,2026-2027
+aula_06,LAB-2.02,edificio_pru_01,2,25,laboratorio,2026-2027
