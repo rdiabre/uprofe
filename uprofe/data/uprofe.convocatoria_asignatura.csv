@@ -1,0 +1,13 @@
+id,asignatura_id:id,sTipo,dFecha,fHora,fDuracion,fPorcentaje
+convocatoria_asignatura_01,asig_upo_mineria,ordinaria,2026-06-10,9.0,3.0,60
+convocatoria_asignatura_02,asig_upo_mineria,extraordinaria,2026-07-08,9.0,3.0,100
+convocatoria_asignatura_03,asig_upo_aprendizaje,ordinaria,2026-06-15,10.0,2.0,70
+convocatoria_asignatura_04,asig_upo_aprendizaje,extraordinaria,2026-07-10,10.0,2.0,100
+convocatoria_asignatura_05,asig_upo_bd,ordinaria,2027-01-20,9.0,3.0,60
+convocatoria_asignatura_06,asig_upo_bd,extraordinaria,2027-06-28,9.0,3.0,100
+convocatoria_asignatura_07,asig_upo_ia,ordinaria,2027-06-08,16.0,2.5,50
+convocatoria_asignatura_08,asig_upo_big_data,ordinaria,2027-01-25,12.0,2.0,60
+convocatoria_asignatura_09,asig_upo_sistemas_int,ordinaria,2027-06-12,9.0,3.0,60
+convocatoria_asignatura_10,asig_upo_historia_eu,ordinaria,2027-01-18,10.0,2.0,100
+convocatoria_asignatura_11,asig_upo_diseno_bd,ordinaria,2027-01-22,16.0,3.0,70
+convocatoria_asignatura_12,asig_upo_conocimiento,ordinaria,2027-06-03,9.0,2.0,60

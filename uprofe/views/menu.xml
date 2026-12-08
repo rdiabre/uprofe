@@ -109,6 +109,7 @@
     <menuitem name="Guías docentes" id="menu_uprofe_guia_docente" parent="uprofe_menu" groups="group_uprofe_manager" action="guia_docente_list_action"/>
 
     <menuitem name="Asignaturas" id="menu_uprofe_asignatura" parent="uprofe_menu" groups="group_uprofe_manager" action="asignatura_list_action"/>
+    <menuitem name="Convocatorias de asignatura" id="menu_uprofe_convocatoria_asignatura" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_convocatoria_asignatura"/>
 
     <!-- ===================== MOVILIDAD ===================== -->
     <!-- Menús estructurales (antes en catalogos_views.xml) -->

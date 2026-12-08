@@ -47,6 +47,7 @@ Descripción del módulo
         'data/uprofe.solicitud.csv',
         'data/uprofe.doc_adjunta.csv',
         'data/uprofe.asignatura.csv',
+        'data/uprofe.convocatoria_asignatura.csv',
         'data/uprofe.ciudad.csv',
         'data/uprofe.universidad_destino.csv',
         'data/uprofe.plaza_erasmus.csv',

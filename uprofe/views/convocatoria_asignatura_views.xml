@@ -6,11 +6,16 @@
         <field name="model">uprofe.convocatoria_asignatura</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_crear_extraordinaria" string="Crear convocatoria extraordinaria" type="object" invisible="sTipo != 'ordinaria'"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
+                            <field name="asignatura_id"/>
                             <field name="sTipo"/>
                             <field name="fPorcentaje"/>
+                            <field name="aula_id"/>
                         </group>
                         <group>
                             <field name="dFecha"/>
@@ -18,15 +23,6 @@
                             <field name="fDuracion" widget="float_time"/>
                         </group>
                     </group>
-                    <!-- Relaciones futuras (Comentadas temporalmente) -->
-                    <!--
-                    <group string="Asignaciones">
-                        <field name="asignatura_id"/>
-                        <field name="aula_id"/>
-                        <field name="alumno_id"/>
-                        <field name="linea_acta_id"/>
-                    </group>
-                    -->
                 </sheet>
             </form>
         </field>
@@ -38,11 +34,13 @@
         <field name="model">uprofe.convocatoria_asignatura</field>
         <field name="arch" type="xml">
             <list>
+                <field name="asignatura_id"/>
                 <field name="dFecha"/>
                 <field name="sTipo"/>
                 <field name="fHora" widget="float_time"/>
                 <field name="fDuracion" widget="float_time"/>
                 <field name="fPorcentaje"/>
+                <field name="aula_id"/>
             </list>
         </field>
     </record>
@@ -53,6 +51,7 @@
         <field name="model">uprofe.convocatoria_asignatura</field>
         <field name="arch" type="xml">
             <kanban>
+                <field name="asignatura_id"/>
                 <field name="sTipo"/>
                 <field name="dFecha"/>
                 <field name="fHora"/>
@@ -61,7 +60,8 @@
                 <templates>
                     <t t-name="kanban-box">
                         <div class="oe_kanban_global_click">
-                            <strong>Convocatoria <field name="sTipo"/></strong>
+                            <strong><field name="asignatura_id"/></strong>
+                            <div>Convocatoria <field name="sTipo"/></div>
                             <div>Fecha: <field name="dFecha"/> (<field name="fHora" widget="float_time"/>)</div>
                             <div>Duración: <field name="fDuracion" widget="float_time"/> h | Peso: <field name="fPorcentaje"/>%</div>
                         </div>
@@ -80,9 +80,48 @@
                       date_start="dFecha" 
                       color="sTipo" 
                       mode="month">
+                <field name="asignatura_id"/>
                 <field name="sTipo"/>
                 <field name="fHora" widget="float_time"/>
+                <field name="aula_id"/>
             </calendar>
+        </field>
+    </record>
+
+    <record id="view_convocatoria_asignatura_search" model="ir.ui.view">
+        <field name="name">uprofe.convocatoria_asignatura.search</field>
+        <field name="model">uprofe.convocatoria_asignatura</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="asignatura_id"/>
+                <field name="aula_id"/>
+                <field name="dFecha"/>
+                <filter string="Ordinarias" name="ordinarias" domain="[('sTipo', '=', 'ordinaria')]"/>
+                <filter string="Extraordinarias" name="extraordinarias" domain="[('sTipo', '=', 'extraordinaria')]"/>
+                <separator/>
+                <filter string="Próximas" name="proximas" domain="[('dFecha', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Celebradas" name="celebradas" domain="[('dFecha', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="Sin aula asignada" name="sin_aula" domain="[('aula_id', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Asignatura" name="group_asignatura" context="{'group_by': 'asignatura_id'}"/>
+                    <filter string="Tipo" name="group_tipo" context="{'group_by': 'sTipo'}"/>
+                    <filter string="Aula" name="group_aula" context="{'group_by': 'aula_id'}"/>
+                    <filter string="Mes" name="group_mes" context="{'group_by': 'dFecha:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_convocatoria_asignatura_graph" model="ir.ui.view">
+        <field name="name">uprofe.convocatoria_asignatura.graph</field>
+        <field name="model">uprofe.convocatoria_asignatura</field>
+        <field name="arch" type="xml">
+            <graph string="Horas de examen por asignatura" type="bar" stacked="True">
+                <field name="asignatura_id"/>
+                <field name="sTipo"/>
+                <field name="fDuracion" type="measure"/>
+            </graph>
         </field>
     </record>
 
@@ -90,7 +129,7 @@
     <record id="action_uprofe_convocatoria_asignatura" model="ir.actions.act_window">
         <field name="name">Convocatorias</field>
         <field name="res_model">uprofe.convocatoria_asignatura</field>
-        <field name="view_mode">list,kanban,form,calendar</field>
+        <field name="view_mode">list,kanban,calendar,graph,form</field>
     </record>
 
 
