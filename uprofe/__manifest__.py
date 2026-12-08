@@ -60,6 +60,8 @@ Descripción del módulo
         'data/uprofe.departamento.csv',
         'data/uprofe.titulacion.csv',
         'data/datos_prueba_docencia.xml',
+        'data/uprofe.evento.csv',
+        'data/uprofe.evento_inscripcion.csv',
         # Datos de prueba de Rodrigo: apartado investigacion
         'data/datos_prueba_investigacion.xml',
         #Informes
@@ -138,6 +140,7 @@ Descripción del módulo
         'views/laboratorio_views.xml',
         'views/horario_tutoria_views.xml',
         'views/evento_views.xml',
+        'views/evento_inscripcion_views.xml',
         'views/convocatoria_asignatura_views.xml',
         'views/aula_views.xml',
         'views/libro_views.xml',

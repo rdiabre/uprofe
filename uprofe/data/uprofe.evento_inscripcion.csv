@@ -1,0 +1,13 @@
+id,evento_id:id,alumno_id:id,fecha_inscripcion,estado,asiste
+evento_inscripcion_01,evento_01,alumno_aitor_tilla,2026-10-01,confirmado,True
+evento_inscripcion_02,evento_01,alumno_lola_mento,2026-10-02,confirmado,True
+evento_inscripcion_03,evento_01,alumno_susana_torio,2026-10-03,cancelado,False
+evento_inscripcion_04,evento_02,alumno_andres_trozado,2026-10-10,confirmado,True
+evento_inscripcion_05,evento_03,alumno_igor_dito,2026-10-20,confirmado,False
+evento_inscripcion_06,evento_05,alumno_ana_conda,2026-11-01,confirmado,True
+evento_inscripcion_07,evento_07,alumno_rosa_melcacho,2026-11-25,confirmado,True
+evento_inscripcion_08,evento_08,alumno_elsa_capunta,2026-11-30,confirmado,False
+evento_inscripcion_09,evento_08,alumno_elvis_teck,2026-12-01,pendiente,False
+evento_inscripcion_10,evento_09,alumno_mario_neta,2026-12-02,confirmado,False
+evento_inscripcion_11,evento_09,alumno_aitor_tilla,2026-12-04,confirmado,False
+evento_inscripcion_12,evento_09,alumno_lola_mento,2026-12-05,pendiente,False
