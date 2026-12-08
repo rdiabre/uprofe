@@ -101,6 +101,7 @@
     <menuitem name="Sesiones" id="sesion_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="sesion_list_action"/>
     
     <menuitem name="Aulas" id="menu_uprofe_aula" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_aula"/>
+    <menuitem name="Tipos de evento" id="menu_uprofe_tipo_evento" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_tipo_evento"/>
 
     <menuitem name="Estados de convenio" id="estado_convenio_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="estado_convenio_list_action"/>
 
