@@ -1,0 +1,6 @@
+id,sCod_espacio,edificio_id:id,iPlanta,iCapacidad,especialidad,normas_seguridad
+laboratorio_02,LAB-INV-02,edificio_pru_01,1,15,Robótica,Uso obligatorio de gafas de protección al manipular los robots.
+laboratorio_03,LAB-INV-03,edificio_pru_01,2,25,Química orgánica,Uso obligatorio de bata y guantes. Prohibido comer y beber.
+laboratorio_04,LAB-INV-04,edificio_pru_01,2,20,Biología celular,Uso obligatorio de bata y guantes. Desinfectar la mesa al terminar.
+laboratorio_05,LAB-INV-05,edificio_pru_01,3,30,Redes y sistemas,Prohibido desconectar equipos sin autorización del responsable.
+laboratorio_06,LAB-INV-06,edificio_pru_01,-1,12,Electrónica,Desconectar la alimentación antes de manipular los circuitos.
