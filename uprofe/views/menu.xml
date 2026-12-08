@@ -106,6 +106,10 @@
 
     <menuitem name="Laboratorios" id="menu_uprofe_laboratorio" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_laboratorio"/>
 
+    <menuitem name="Eventos" id="menu_uprofe_eventos_root" parent="uprofe_menu" groups="group_uprofe_manager"/>
+    <menuitem name="Eventos" id="menu_uprofe_evento" parent="menu_uprofe_eventos_root" groups="group_uprofe_manager" action="action_uprofe_evento" sequence="1"/>
+    <menuitem name="Inscripciones" id="menu_uprofe_evento_inscripcion" parent="menu_uprofe_eventos_root" groups="group_uprofe_manager" action="action_uprofe_evento_inscripcion" sequence="2"/>
+
     <menuitem name="Guías docentes" id="menu_uprofe_guia_docente" parent="uprofe_menu" groups="group_uprofe_manager" action="guia_docente_list_action"/>
 
     <menuitem name="Asignaturas" id="menu_uprofe_asignatura" parent="uprofe_menu" groups="group_uprofe_manager" action="asignatura_list_action"/>
