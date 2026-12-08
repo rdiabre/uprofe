@@ -9,15 +9,16 @@
             <form string="Laboratorio">
                 <sheet>
                     <div class="oe_title">
-                        <label for="cod_espacio"/>
+                        <label for="sCod_espacio"/>
                         <h1>
-                            <field name="cod_espacio" placeholder="Ej. LAB-01, LAB-QUIM..."/>
+                            <field name="sCod_espacio" placeholder="Ej. LAB-01, LAB-QUIM..."/>
                         </h1>
                     </div>
                     <group>
                         <group string="Datos del Espacio">
-                            <field name="planta"/>
-                            <field name="capacidad"/>
+                            <field name="edificio_id"/>
+                            <field name="iPlanta"/>
+                            <field name="iCapacidad"/>
                         </group>
                         <group string="Datos del Laboratorio">
                             <field name="especialidad"/>
@@ -46,10 +47,11 @@
         <field name="model">uprofe.laboratorio</field>
         <field name="arch" type="xml">
             <list string="Laboratorios">
-                <field name="cod_espacio"/>
+                <field name="sCod_espacio"/>
+                <field name="edificio_id"/>
                 <field name="especialidad"/>
-                <field name="planta"/>
-                <field name="capacidad"/>
+                <field name="iPlanta"/>
+                <field name="iCapacidad"/>
             </list>
         </field>
     </record>
@@ -60,13 +62,24 @@
         <field name="model">uprofe.laboratorio</field>
         <field name="arch" type="xml">
             <search string="Buscar Laboratorio">
-                <field name="cod_espacio"/>
+                <field name="sCod_espacio"/>
                 <field name="especialidad"/>
                 <group expand="0" string="Agrupar por">
-                    <filter string="Planta" name="group_by_planta" context="{'group_by': 'planta'}"/>
+                    <filter string="Planta" name="group_by_planta" context="{'group_by': 'iPlanta'}"/>
                     <filter string="Especialidad" name="group_by_especialidad" context="{'group_by': 'especialidad'}"/>
                 </group>
             </search>
+        </field>
+    </record>
+
+    <record id="view_uprofe_laboratorio_graph" model="ir.ui.view">
+        <field name="name">uprofe.laboratorio.graph</field>
+        <field name="model">uprofe.laboratorio</field>
+        <field name="arch" type="xml">
+            <graph string="Capacidad por especialidad">
+                <field name="especialidad"/>
+                <field name="iCapacidad" type="measure"/>
+            </graph>
         </field>
     </record>
 
@@ -74,7 +87,7 @@
     <record id="action_uprofe_laboratorio" model="ir.actions.act_window">
         <field name="name">Laboratorios</field>
         <field name="res_model">uprofe.laboratorio</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,graph,form</field>
         <field name="search_view_id" ref="view_uprofe_laboratorio_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
