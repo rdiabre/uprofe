@@ -1,0 +1,11 @@
+id,horario_tutoria_id:id,dFecha,sUsuProfesor,sUsuAlumno,bTelematico,sEnlace,bAsiste
+tutoria_01,horario_tutoria_01,2026-11-03,dolores.fuertes@upo.es,aitor.tilla@alu.upo.es,False,,True
+tutoria_02,horario_tutoria_02,2026-11-05,alan.brito@upo.es,lola.mento@alu.upo.es,True,https://meet.upo.es/tutoria-brito-mento,True
+tutoria_03,horario_tutoria_03,2026-11-10,elena.nito@upo.es,susana.torio@alu.upo.es,False,,False
+tutoria_04,horario_tutoria_04,2026-11-12,armando.esteban@upo.es,andres.trozado@alu.upo.es,False,,True
+tutoria_05,horario_tutoria_05,2026-11-18,zoila.vaca@upo.es,igor.dito@alu.upo.es,True,https://meet.upo.es/tutoria-vaca-dito,True
+tutoria_06,horario_tutoria_06,2026-11-25,dolores.fuertes@upo.es,ana.conda@alu.upo.es,False,,False
+tutoria_07,horario_tutoria_07,2026-12-02,alan.brito@upo.es,rosa.melcacho@alu.upo.es,False,,True
+tutoria_08,horario_tutoria_08,2026-12-10,elena.nito@upo.es,elsa.capunta@alu.upo.es,True,https://meet.upo.es/tutoria-nito-capunta,False
+tutoria_09,horario_tutoria_09,2026-12-14,armando.esteban@upo.es,elvis.teck@alu.upo.es,False,,False
+tutoria_10,horario_tutoria_10,2026-12-17,zoila.vaca@upo.es,mario.neta@alu.upo.es,True,https://meet.upo.es/tutoria-vaca-neta,False

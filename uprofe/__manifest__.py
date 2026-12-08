@@ -62,6 +62,12 @@ Descripción del módulo
         'data/datos_prueba_docencia.xml',
         # Datos de prueba de Rodrigo: apartado investigacion
         'data/datos_prueba_investigacion.xml',
+        'data/uprofe.libro.csv',
+        'data/uprofe.prestamo.csv',
+        'data/prestamo_cron.xml',
+        'data/uprofe.horario_tutoria.csv',
+        'data/uprofe.tutoria.csv',
+        'data/tutoria_cron.xml',
         #Informes
         'reports/reports.xml',
         'reports/financiacion_report.xml',

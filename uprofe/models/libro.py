@@ -21,7 +21,7 @@ class Libro(models.Model):
 
 
     # Relación con préstamo. 
-    prestamo_id = fields.One2many('uprofe.prestamo', 'libro_id', string='Historial de préstamos')
+    prestamo_ids = fields.One2many('uprofe.prestamo', 'libro_id', string='Historial de préstamos')
 
     esta_descatalogado = fields.Boolean(string='Descatalogado', default=False)
 
@@ -71,6 +71,16 @@ class Libro(models.Model):
             if record.ejemplares_totales <= 0:
                 raise ValidationError("El número de ejemplares totales debe ser al menos 1.")
 
+    @api.constrains('ejemplares_totales')
+    def _check_ejemplares_prestados(self):
+        for record in self:
+            prestamos_activos = len(record.prestamo_ids.filtered(lambda p: not p.dFechaDevolucion))
+            if record.ejemplares_totales < prestamos_activos:
+                raise ValidationError(
+                    f"No puedes indicar {record.ejemplares_totales} ejemplares totales: "
+                    f"hay {prestamos_activos} ejemplares prestados pendientes de devolución."
+                )
+
     # Exige que el título tenga al menos 2 caracteres.
     @api.constrains('name', 'sAutor')
     def _check_titulo_autor(self):
@@ -80,10 +90,10 @@ class Libro(models.Model):
 
 
     # Calcula ÚNICAMENTE los ejemplares disponibles
-    @api.depends('ejemplares_totales', 'prestamo_id', 'prestamo_id.dFechaDevolucion')
+    @api.depends('ejemplares_totales', 'prestamo_ids', 'prestamo_ids.dFechaDevolucion')
     def _compute_disponibilidad(self):
         for record in self:
-            prestamos_activos = len(record.prestamo_id.filtered(lambda p: not p.dFechaDevolucion))
+            prestamos_activos = len(record.prestamo_ids.filtered(lambda p: not p.dFechaDevolucion))
             disponibles = record.ejemplares_totales - prestamos_activos
             record.ejemplares_disponibles = max(disponibles, 0)
 
@@ -100,10 +110,10 @@ class Libro(models.Model):
 
 
     # Contabiliza el histórico total de préstamos del libro.
-    @api.depends('prestamo_id')
+    @api.depends('prestamo_ids')
     def _compute_total_prestamos(self):
         for record in self:
-            record.total_prestamos = len(record.prestamo_id)
+            record.total_prestamos = len(record.prestamo_ids)
 
     # Formatea el ISBN eliminando espacios extra al escribirlo
     # y si no se indica autor, sugiere automáticamente el tipo 'consulta'.

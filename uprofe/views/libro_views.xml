@@ -21,15 +21,15 @@
                         <group>
                             <field name="sIsbn"/>
                             <field name="tipo"/>
-                            <field name="prestamo_id"/>
-                            <field name="prestamo_id"/>
+                            <field name="prestamo_ids"/>
+                            <field name="prestamo_ids"/>
                             <field name="ejemplares_totales"/>
                             <field name="ejemplares_disponibles"/>
                             <field name="total_prestamos"/>
                         </group>
                     </group>
                     <group string="Historial de Préstamos">
-                        <field name="prestamo_id"/>
+                        <field name="prestamo_ids"/>
                     </group>
                 </sheet>
             </form>
