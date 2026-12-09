@@ -59,7 +59,7 @@
                 <field name="tipo_tasa_id"/>
                 <field name="fImporte"/>
                 <field name="iCantidad_plazos"/>
-                <field name="sEstado"/>
+                <field name="sEstado" widget="badge"/>
             </list>
         </field>
     </record>
@@ -82,6 +82,10 @@
                     <filter name="group_tipo" string="Tipo de tasa"
                             context="{'group_by': 'tipo_tasa_id'}"/>
                 </group>
+                <searchpanel>
+                <field name="sEstado" string="Estado" icon="fa-check-square-o" enable_counters="1"/>
+                <field name="tipo_tasa_id" string="Tipo de tasa" icon="fa-list" enable_counters="1"/>
+            </searchpanel>
             </search>
         </field>
     </record>

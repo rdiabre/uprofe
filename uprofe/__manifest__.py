@@ -68,6 +68,10 @@ Descripción del módulo
         'data/uprofe.horario_tutoria.csv',
         'data/uprofe.tutoria.csv',
         'data/tutoria_cron.xml',
+        #datos sandra apartado encuestas, practicas y tasas
+        'data/datos_prueba_practicas.xml',
+        'data/datos_prueba_tasas.xml',
+        'data/datos_prueba_encuestas.xml',
         #Informes
         'reports/reports.xml',
         'reports/financiacion_report.xml',
@@ -76,6 +80,8 @@ Descripción del módulo
         'reports/tribunal_tf_report.xml',
         'reports/solicitud_report.xml',
         'reports/acta_report.xml',
+        'reports/acuerdo_report.xml',
+        'reports/encuesta_report.xml',
         #Vistas
         'views/titulacion_views.xml',
         'views/estado_convenio_views.xml',
