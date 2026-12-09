@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.PanelPracticasComponente" owl="1">
+        <div class="uprofe-panel-practicas">
+            <header class="practicas-cabecera">
+                <div>
+                    <span class="practicas-etiqueta">UPROFE · PRÁCTICAS</span>
+                    <h1>Acuerdos y Seguimientos de prácticas</h1>
+                    <p>Consulta las oportunidades disponibles y los acuerdos sin seguimiento registrado.</p>
+                </div>
+                <button class="btn practicas-actualizar" t-on-click="cargar" t-att-disabled="state.cargando">
+                    <i class="fa fa-refresh me-2" aria-hidden="true"/>Actualizar
+                </button>
+            </header>
+            <div t-if="state.error" class="alert alert-danger mt-3" role="alert"><t t-esc="state.error"/></div>
+            <p t-elif="state.cargando" class="p-4" role="status">Cargando el panel de prácticas…</p>
+            <t t-else="">
+                <div class="practicas-indicadores">
+                    <button class="practicas-indicador" t-on-click="abrirEmpresas">
+                        <span class="practicas-icono"><i class="fa fa-building" aria-hidden="true"/></span>
+                        <span><strong t-esc="state.empresas"/><span>Empresas registradas</span></span>
+                        <i class="fa fa-angle-right" aria-hidden="true"/>
+                    </button>
+                    <button class="practicas-indicador" t-on-click="abrirOfertas">
+                        <span class="practicas-icono"><i class="fa fa-briefcase" aria-hidden="true"/></span>
+                        <span><strong t-esc="state.ofertas.length"/><span>Ofertas abiertas</span></span>
+                        <i class="fa fa-angle-right" aria-hidden="true"/>
+                    </button>
+                    <button class="practicas-indicador" t-on-click="abrirPlazas">
+                        <span class="practicas-icono"><i class="fa fa-users" aria-hidden="true"/></span>
+                        <span><strong t-esc="plazas"/><span>Plazas en ofertas abiertas</span></span>
+                        <i class="fa fa-angle-right" aria-hidden="true"/>
+                    </button>
+                    <button class="practicas-indicador practicas-atencion" t-on-click="mostrarSinSeguimiento">
+                        <span class="practicas-icono"><i class="fa fa-clipboard" aria-hidden="true"/></span>
+                        <span><strong t-esc="sinSeguimiento"/><span>Acuerdos sin seguimiento</span></span>
+                        <i class="fa fa-angle-right" aria-hidden="true"/>
+                    </button>
+                </div>
+                <div class="practicas-resumen">
+                    <section class="practicas-bloque">
+                        <div class="practicas-titulo-seccion">
+                            <h2>Acuerdos por estado</h2>
+                            <span><t t-esc="state.acuerdos.length"/> en total</span>
+                        </div>
+                        <p class="practicas-ayuda">Selecciona un estado para ver sus acuerdos en la tabla.</p>
+                        <div t-if="!estados.length" class="practicas-vacio">Todavía no hay acuerdos registrados.</div>
+                        <button t-foreach="estados" t-as="grupo" t-key="grupo.id" class="practicas-barra-fila"
+                                t-on-click="() => this.seleccionarEstado(grupo.id)"
+                                t-att-aria-label="grupo.nombre + ': ' + grupo.cantidad + ' acuerdos'">
+                            <span t-esc="grupo.nombre"/>
+                            <span class="practicas-barra-fondo"><span class="practicas-barra" t-att-style="'width: ' + grupo.porcentaje + '%'"/></span>
+                            <strong t-esc="grupo.cantidad"/>
+                        </button>
+                    </section>
+                    <section class="practicas-bloque practicas-cobertura">
+                        <span class="practicas-etiqueta">SEGUIMIENTO REGISTRADO</span>
+                        <h2>Una visión de los acuerdos</h2>
+                        <t t-if="state.acuerdos.length">
+                            <strong class="practicas-porcentaje"><t t-esc="porcentajeConSeguimiento"/>%</strong>
+                            <p><strong t-esc="state.acuerdos.length - sinSeguimiento"/> de <t t-esc="state.acuerdos.length"/> acuerdos tienen al menos un seguimiento de prácticas.</p>
+                            <div class="practicas-cobertura-fondo"><span t-att-style="'width: ' + porcentajeConSeguimiento + '%'"/></div>
+                        </t>
+                        <p t-else="" class="practicas-vacio">Sin acuerdos para calcular el porcentaje.</p>
+                        <p class="practicas-ayuda mt-3">Se cuentan los seguimientos de práctica del tutor externo. Se incluyen todos los estados del acuerdo.</p>
+                        <button class="btn btn-outline-primary" t-on-click="mostrarSinSeguimiento">Ver acuerdos sin seguimiento</button>
+                    </section>
+                </div>
+                <section class="practicas-bloque practicas-listado">
+                    <div class="practicas-titulo-seccion">
+                        <h2>Revisión de acuerdos</h2>
+                        <span><t t-esc="acuerdosFiltrados.length"/> resultados</span>
+                    </div>
+                    <div class="practicas-filtros">
+                        <label class="practicas-busqueda">Buscar acuerdo o alumno
+                            <input type="search" class="form-control" placeholder="Número de acuerdo o nombre del alumno" t-model="state.texto"/>
+                        </label>
+                        <label>Tutor interno
+                            <select class="form-select" t-model="state.tutor">
+                                <option value="">Todos los tutores</option>
+                                <option t-foreach="tutores" t-as="tutor" t-key="tutor.id" t-att-value="tutor.id"><t t-esc="tutor.nombre"/></option>
+                            </select>
+                        </label>
+                        <label>Estado
+                            <select class="form-select" t-model="state.estado">
+                                <option value="">Todos los estados</option>
+                                <option t-foreach="estados" t-as="grupo" t-key="grupo.id" t-att-value="grupo.id"><t t-esc="grupo.nombre"/></option>
+                            </select>
+                        </label>
+                        <button class="btn btn-outline-secondary" t-on-click="limpiarFiltros">Limpiar filtros</button>
+                    </div>
+                    <label class="practicas-checkbox"><input type="checkbox" t-model="state.soloSinSeguimiento"/> Solo acuerdos sin seguimiento de prácticas</label>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead><tr><th>Acuerdo / alumno</th><th>Tutor interno</th><th>Periodo</th><th>Estado</th><th>Seguimientos</th><th>Acciones</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="acuerdosFiltrados" t-as="acuerdo" t-key="acuerdo.id">
+                                    <td><strong t-esc="acuerdo.name"/><small class="d-block text-muted" t-esc="acuerdo.alumno_id ? acuerdo.alumno_id[1] : 'Sin alumno'"/></td>
+                                    <td t-esc="acuerdo.tutor_interno_id ? acuerdo.tutor_interno_id[1] : 'Sin tutor'"/>
+                                    <td class="text-nowrap"><t t-esc="fecha(acuerdo.dFecha_inicio)"/><br/><span class="text-muted">a <t t-esc="fecha(acuerdo.dFecha_fin)"/></span></td>
+                                    <td><span class="practicas-estado" t-esc="acuerdo.estado_acuerdo_id ? acuerdo.estado_acuerdo_id[1] : 'Sin estado'"/></td>
+                                    <td><span t-att-class="acuerdo.seguimiento_ids.length ? 'practicas-con-seguimiento' : 'practicas-sin-seguimiento'"><t t-esc="acuerdo.seguimiento_ids.length"/></span></td>
+                                    <td><div class="practicas-acciones">
+                                        <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.abrirAcuerdo(acuerdo.id)">Abrir acuerdo</button>
+                                        <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.abrirSeguimientos(acuerdo.id)">Seguimientos</button>
+                                    </div></td>
+                                </tr>
+                                <tr t-if="!acuerdosFiltrados.length"><td colspan="6" class="practicas-vacio">No hay acuerdos que coincidan con los filtros seleccionados.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="practicas-ayuda mt-3 mb-0">La ausencia de seguimientos no implica un incumplimiento: comprueba las fechas y el estado del acuerdo. Los contadores y el gráfico muestran el resumen general; los filtros se aplican a esta tabla.</p>
+                </section>
+            </t>
+        </div>
+    </t>
+</templates>
