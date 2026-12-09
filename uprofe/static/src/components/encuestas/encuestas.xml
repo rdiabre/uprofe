@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.EncuestasComponente">
+        <div class="uprofe-encuestas h-100 overflow-auto p-4">
+            <div class="panel-cabecera"><span>UPROFE · CONSULTAS</span><h1>Encuestas</h1><p>Consulta las encuestas y abre sus preguntas.</p></div>
+            <form class="d-flex flex-wrap gap-3 align-items-center mb-3" t-on-submit.prevent="buscar">
+                <input class="form-control panel-buscador" type="search" t-ref="busqueda" placeholder="Buscar por nombre o número…" aria-label="Buscar por nombre o número"/>
+                
+                <button class="btn btn-primary" type="submit" t-att-disabled="state.cargando">Buscar / actualizar</button>
+            </form>
+            <div t-if="state.error" class="alert alert-danger" role="alert"><t t-esc="state.error"/></div>
+            <p t-elif="state.cargando">Cargando…</p>
+            <div t-else="" class="table-responsive panel-tabla">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Encuesta</th><th>Código</th><th>Curso</th><th>Revisor</th><th>Inicio</th><th>Fin</th><th>Acciones</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="state.filas" t-as="fila" t-key="fila.id"><td><t t-esc='fila.name || "—"'/></td>
+                            <td><t t-esc='fila.sCod_encuesta || "—"'/></td>
+                            <td><t t-esc='fila.sCurso_academico || "—"'/></td>
+                            <td><t t-esc='fila.profesor_id ? fila.profesor_id[1] : "—"'/></td>
+                            <td><t t-esc='fila.dtFecha_inicio || "—"'/></td>
+                            <td><t t-esc='fila.dtFecha_fin || "—"'/></td>
+                            <td class="text-nowrap">
+                                <button class="btn btn-outline-primary btn-sm" t-on-click="() => this.abrir(fila.id)">Abrir</button>
+                                <button class="btn btn-outline-secondary btn-sm ms-2" t-on-click="() => this.verRelacion(fila.id)">Preguntas</button>
+                            </td>
+                        </tr>
+                        <tr t-if="!state.filas.length">
+                            <td colspan="7" class="text-center p-4">No hay resultados para esta búsqueda.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -5,4 +5,13 @@
         <field name="name">Calificar acta</field>
         <field name="tag">owl.action_CalificarComponente_js</field>
     </record>
+
+    <record id="action_owl_panel_practicas" model="ir.actions.client">
+        <field name="name">Panel de prácticas</field>
+        <field name="tag">owl.action_PanelPracticasComponente_js</field>
+    </record>
+    <record id="action_owl_encuestas" model="ir.actions.client">
+        <field name="name">Encuestas</field>
+        <field name="tag">owl.action_EncuestasComponente_js</field>
+    </record>
 </odoo>

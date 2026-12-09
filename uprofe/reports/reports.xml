@@ -49,4 +49,24 @@
         <field name="binding_model_id" ref="model_uprofe_acta" />
         <field name="binding_type">report</field>
     </record>
+
+    <record id="action_uprofe_acuerdo_report" model="ir.actions.report">
+        <field name="name">Acuerdo y seguimiento de prácticas</field>
+        <field name="model">uprofe.acuerdo</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uprofe.uprofe_acuerdo_template</field>
+        <field name="print_report_name">'Acuerdo - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_uprofe_acuerdo"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_uprofe_encuesta_report" model="ir.actions.report">
+        <field name="name">Ficha de encuesta docente</field>
+        <field name="model">uprofe.encuesta</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uprofe.uprofe_encuesta_template</field>
+        <field name="print_report_name">'Encuesta - %s' % (object.sCod_encuesta)</field>
+        <field name="binding_model_id" ref="model_uprofe_encuesta"/>
+        <field name="binding_type">report</field>
+    </record>
 </odoo>

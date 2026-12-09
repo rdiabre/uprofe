@@ -16,6 +16,12 @@
         <field name="model">uprofe.encuesta</field>
         <field name="arch" type="xml">
             <form string="Encuesta de satisfacción docente">
+                <header>
+                    <button name="action_print_encuesta"
+                            string="Imprimir encuesta PDF"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
@@ -24,7 +30,7 @@
                             <field name="sCurso_academico"/>
                         </group>
                         <group>
-                            <field name="asignatura_ids"/>
+                            <field name="asignatura_ids" widget="many2many_tags"/>
                             <field name="profesor_id"/>
                             <field name="dtFecha_inicio"/>
                             <field name="dtFecha_fin"/>
@@ -70,7 +76,7 @@
                 <field name="sCod_encuesta"/>
                 <field name="name"/>
                 <field name="sCurso_academico"/>
-                <field name="asignatura_ids"/>
+                <field name="asignatura_ids" widget="many2many_tags"/>
                 <field name="profesor_id"/>
                 <field name="dtFecha_inicio"/>
                 <field name="dtFecha_fin"/>
@@ -95,6 +101,11 @@
                     <filter name="group_profesor" string="Profesor revisor"
                             context="{'group_by': 'profesor_id'}"/>
                 </group>
+                <searchpanel>
+                <!-- hierarchize="0" para desactivar la jerarquía para mostrar los profesores como una lista
+                y evitar el conflicto con el campo parent_id heredado de res.partner -->
+                    <field name="profesor_id" string="Profesor revisor" icon="fa-user" enable_counters="1" hierarchize="0"/>
+                </searchpanel>
             </search>
         </field>
     </record>

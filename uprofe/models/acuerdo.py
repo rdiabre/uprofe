@@ -24,6 +24,12 @@ class Acuerdo(models.Model):
         ('solicitud_acuerdo_unique', 'unique(solicitud_id)', 'Esta solicitud ya tiene un acuerdo.'),
     ]
     
+    def action_print_acuerdo(self):
+        self.ensure_one()
+        return self.env.ref(
+            'uprofe.action_uprofe_acuerdo_report'
+        ).report_action(self)
+    
     @api.constrains('name')
     def _check_num_acuerdo(self):
         for record in self:

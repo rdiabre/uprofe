@@ -18,6 +18,12 @@
         <field name="model">uprofe.acuerdo</field>
         <field name="arch" type="xml">
             <form string="Acuerdo de prácticas">
+                <header>
+                    <button name="action_print_acuerdo"
+                            string="Imprimir acuerdo PDF"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
@@ -76,6 +82,12 @@
                     <filter name="group_tutor"  string="Tutor interno" context="{'group_by': 'tutor_interno_id'}"/>
                     <filter name="group_estado" string="Estado" context="{'group_by': 'estado_acuerdo_id'}"/>
                 </group>
+                <searchpanel>
+                    <field name="estado_acuerdo_id" string="Estado" icon="fa-check-square-o" enable_counters="1"/>
+                    <!-- hierarchize="0" para desactivar la jerarquía para mostrar los profesores como una lista
+                    y evitar el conflicto con el campo parent_id heredado de res.partner -->
+                    <field name="tutor_interno_id" string="Tutor interno" icon="fa-user" enable_counters="1" hierarchize="0"/>
+                </searchpanel>
             </search>
         </field>
     </record>

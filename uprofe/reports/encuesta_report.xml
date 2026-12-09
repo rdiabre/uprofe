@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="uprofe_encuesta_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size:13px; color:#263248;">
+
+                        <p>UPROFE · ENCUESTAS DOCENTES</p>
+
+                        <h2 style="color:#1f6173; font-size:26px; border-bottom:3px solid #1f6173; padding-bottom:10px;">
+                            <span t-field="doc.name"/>
+                        </h2>
+
+                        <div style="background-color:#edf5f8; padding:16px; border-left:4px solid #1f6173;">
+                            <p>
+                                <strong>Código: </strong>
+                                <span t-field="doc.sCod_encuesta"/>
+                            </p>
+                            <p>
+                                <strong>Curso académico: </strong>
+                                <span t-field="doc.sCurso_academico"/>
+                            </p>
+                            <p>
+                                <strong>Profesor revisor: </strong>
+                                <span t-field="doc.profesor_id"/>
+                            </p>
+                            <p>
+                                <strong>Fecha de inicio: </strong>
+                                <span t-field="doc.dtFecha_inicio"/>
+                            </p>
+                            <p>
+                                <strong>Fecha de fin: </strong>
+                                <span t-field="doc.dtFecha_fin"/>
+                            </p>
+                        </div>
+
+                        <h3 style="color:#1f6173; margin-top:24px;">
+                            Descripción
+                        </h3>
+
+                        <p t-if="doc.sDescripcion"
+                           style="white-space:pre-wrap; overflow-wrap:break-word;">
+                            <span t-field="doc.sDescripcion"/>
+                        </p>
+                        <p t-else="" style="color:#657187; font-style:italic;">
+                            Sin descripción registrada.
+                        </p>
+
+                        <h3 style="color:#1f6173; margin-top:24px;">
+                            Asignaturas asociadas
+                        </h3>
+
+                        <t t-if="doc.asignatura_ids">
+                            <ul style="padding-left:22px;">
+                                <t t-foreach="doc.asignatura_ids" t-as="asignatura">
+                                    <li style="margin-bottom:6px;">
+                                        <span t-esc="asignatura.display_name"/>
+                                    </li>
+                                </t>
+                            </ul>
+                        </t>
+                        <p t-else="" style="color:#657187; font-style:italic;">
+                            No hay asignaturas asociadas.
+                        </p>
+
+                        <h3 style="color:#1f6173; margin-top:24px; border-bottom:1px solid #cbdde5; padding-bottom:8px;">
+                            Preguntas de la encuesta
+                        </h3>
+
+                        <p>
+                            Número de preguntas:
+                            <strong t-esc="len(doc.pregunta_ids)"/>
+                        </p>
+
+                        <t t-if="doc.pregunta_ids">
+                            <t t-foreach="doc.pregunta_ids.sorted('iNum_pregunta')"
+                               t-as="pregunta">
+
+                                <div style="margin-top:16px; padding:14px; border:1px solid #cbdde5; page-break-inside:avoid;">
+                                    <p style="font-size:15px; color:#1f6173; margin-top:0;">
+                                        <strong>
+                                            Pregunta
+                                            <span t-field="pregunta.iNum_pregunta"/>
+                                        </strong>
+                                    </p>
+
+                                    <p style="font-weight:bold;">
+                                        <span t-field="pregunta.name"/>
+                                    </p>
+
+                                    <p style="font-size:12px; color:#657187;">
+                                        <strong>Tipo de respuesta: </strong>
+                                        <span t-field="pregunta.tipo_respuesta_id"/>
+                                    </p>
+
+                                    <t t-if="pregunta.tipo_respuesta_id.bCon_opciones">
+                                        <p><strong>Opciones disponibles:</strong></p>
+
+                                        <p t-if="pregunta.sOpciones"
+                                           style="white-space:pre-wrap; overflow-wrap:break-word; background-color:#f5f8fa; padding:10px;">
+                                            <span t-field="pregunta.sOpciones"/>
+                                        </p>
+                                        <p t-else=""
+                                           style="color:#657187; font-style:italic;">
+                                            No hay opciones registradas.
+                                        </p>
+                                    </t>
+                                    <p t-else=""
+                                       style="color:#657187; font-style:italic;">
+                                        Pregunta sin opciones predefinidas.
+                                    </p>
+                                </div>
+
+                            </t>
+                        </t>
+                        <p t-else=""
+                           style="padding:14px; background-color:#f5f8fa; color:#657187;">
+                            Esta encuesta no tiene preguntas registradas.
+                        </p>
+
+                        <p style="margin-top:24px; font-size:11px; color:#657187;">
+                            Ficha del contenido de la encuesta docente.
+                            No incluye respuestas individuales ni resultados estadísticos.
+                        </p>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
