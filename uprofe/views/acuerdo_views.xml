@@ -18,6 +18,12 @@
         <field name="model">uprofe.acuerdo</field>
         <field name="arch" type="xml">
             <form string="Acuerdo de prácticas">
+                <header>
+                    <button name="action_print_acuerdo"
+                            string="Imprimir acuerdo PDF"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
