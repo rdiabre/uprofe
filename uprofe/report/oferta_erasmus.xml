@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autora: Isabel Cherino -->
+<odoo>
+    <template id="report_oferta_erasmus">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="doc" t-value="o"/>
+                <t t-call="uprofe.layout_impresion_erasmus">
+                    <div class="page o_uprofe_oferta">
+                        <div class="o_uprofe_oferta_header">
+                            <p>OFERTA ERASMUS</p>
+                            <h1 t-field="o.sName"/>
+                            <span t-field="o.cod_erasmus"/>
+                            <span> · </span>
+                            <span t-field="o.ciudad_id.sName"/>, <span t-field="o.pais_id.sName"/>
+                        </div>
+                        <p class="o_uprofe_oferta_resumen">
+                            <strong>Idiomas de docencia</strong>
+                            <span t-out="', '.join(o.idioma_ids.mapped('sName')) or 'Sin especificar'"/>
+                        </p>
+                        <h2>Plazas y disponibilidad</h2>
+                        <p t-if="not o.plaza_ids">Esta universidad todavía no tiene plazas registradas.</p>
+                        <table t-if="o.plaza_ids">
+                            <colgroup>
+                                <col style="width: 20%"/><col style="width: 19%"/>
+                                <col style="width: 22%"/><col style="width: 9%"/>
+                                <col style="width: 14%"/><col style="width: 16%"/>
+                            </colgroup>
+                            <thead><tr>
+                                <th>Plaza</th><th>Nivel de estudios</th><th>Idioma requerido</th>
+                                <th class="o_uprofe_oferta_num">Meses</th>
+                                <th class="o_uprofe_oferta_num">Vacantes libres</th>
+                                <th class="o_uprofe_oferta_num">Ayuda mensual</th>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="o.plaza_ids.sorted('cod_plaza')" t-as="plaza">
+                                    <td><span t-field="plaza.cod_plaza"/></td>
+                                    <td><span t-field="plaza.nivel_estudios_id"/></td>
+                                    <td><span t-field="plaza.idioma_id"/> · <span t-field="plaza.sNivel_idioma"/></td>
+                                    <td class="o_uprofe_oferta_num"><span t-field="plaza.iDuracion_meses"/></td>
+                                    <td class="o_uprofe_oferta_num"><span t-field="plaza.iVacantes_libres"/> / <span t-field="plaza.iNum_vacantes"/></td>
+                                    <td class="o_uprofe_oferta_num"><span t-field="plaza.fAyuda_mensual"/> €</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h2>Asignaturas de destino</h2>
+                        <p t-if="not o.asignatura_ids">Esta universidad todavía no tiene asignaturas registradas.</p>
+                        <table t-if="o.asignatura_ids">
+                            <colgroup>
+                                <col style="width: 17%"/><col style="width: 34%"/>
+                                <col style="width: 19%"/><col style="width: 20%"/>
+                                <col style="width: 10%"/>
+                            </colgroup>
+                            <thead><tr>
+                                <th>Código</th><th>Asignatura</th><th>Idioma</th><th>Semestre</th>
+                                <th class="o_uprofe_oferta_num">ECTS</th>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="o.asignatura_ids.sorted('cod_asig_destino')" t-as="asignatura">
+                                    <td><span t-field="asignatura.cod_asig_destino"/></td>
+                                    <td><span t-field="asignatura.sName"/></td>
+                                    <td><span t-field="asignatura.idioma_id"/></td>
+                                    <td><span t-field="asignatura.sSemestre"/></td>
+                                    <td class="o_uprofe_oferta_num"><span t-field="asignatura.fCreditos_ects"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="action_report_oferta_erasmus" model="ir.actions.report">
+        <field name="name">Oferta Erasmus por universidad</field>
+        <field name="model">uprofe.universidad_destino</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uprofe.report_oferta_erasmus</field>
+        <field name="paperformat_id" ref="paperformat_uprofe_a4"/>
+        <field name="binding_model_id" ref="model_uprofe_universidad_destino"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Oferta Erasmus - %s' % object.cod_erasmus</field>
+    </record>
+</odoo>

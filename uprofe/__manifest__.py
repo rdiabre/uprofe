@@ -18,7 +18,7 @@ Descripción del módulo
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'maintenance', 'resource'],
+    'depends': ['base', 'web', 'maintenance', 'resource'],
 
     # always loaded
     'data': [
@@ -34,6 +34,10 @@ Descripción del módulo
         'data/uprofe.estado_movilidad.csv',
         'data/uprofe.estado_learning_agreement.csv',
         'data/uprofe.estado_la_linea.csv',
+        # Datos de prueba de Fernando: catálogos de convenio y acuerdo, y convenios
+        'data/uprofe.estado_convenio.csv',
+        'data/uprofe.estado_acuerdo.csv',
+        'data/uprofe.convenio.csv',
         # Datos de prueba de entidades de compañeros que exigen plaza, movilidad y línea
         'data/uprofe.tipo_convocatoria.csv',
         'data/uprofe.estado_convocatoria.csv',
@@ -41,7 +45,9 @@ Descripción del módulo
         'data/uprofe.tipo_solicitud.csv',
         'data/uprofe.estado_solicitud.csv',
         'data/uprofe.solicitud.csv',
+        'data/uprofe.doc_adjunta.csv',
         'data/uprofe.asignatura.csv',
+        'data/uprofe.convocatoria_asignatura.csv',
         'data/uprofe.ciudad.csv',
         'data/uprofe.universidad_destino.csv',
         'data/uprofe.plaza_erasmus.csv',
@@ -49,10 +55,39 @@ Descripción del módulo
         'data/uprofe.movilidad.csv',
         'data/uprofe.learning_agreement.csv',
         'data/uprofe.la_linea.csv',
+        # Datos de prueba de Ignacio: direcciones, departamentos y titulaciones (entidades de compañeros que
+        # necesitan sus modelos) y después personas, sesiones, expedientes, actas, reclamaciones...
+        'data/uprofe.direccion.csv',
+        'data/uprofe.departamento.csv',
+        'data/uprofe.titulacion.csv',
+        'data/uprofe.tipo_evento.csv',
+        'data/datos_prueba_docencia.xml',
+        'data/uprofe.evento.csv',
+        'data/uprofe.evento_inscripcion.csv',
+        # Datos de prueba de Rodrigo: apartado investigacion
+        'data/datos_prueba_investigacion.xml',
+        'data/uprofe.laboratorio.csv',
+        'data/uprofe.libro.csv',
+        'data/uprofe.prestamo.csv',
+        'data/prestamo_cron.xml',
+        'data/uprofe.horario_tutoria.csv',
+        'data/uprofe.tutoria.csv',
+        'data/tutoria_cron.xml',
+        #datos sandra apartado encuestas, practicas y tasas
+        'data/datos_prueba_practicas.xml',
+        'data/datos_prueba_tasas.xml',
+        'data/datos_prueba_encuestas.xml',
+        'data/uprofe.aula.csv',
         #Informes
         'reports/reports.xml',
         'reports/financiacion_report.xml',
         'reports/proyecto_investigacion_report.xml',
+        'reports/defensa_tf_report.xml',
+        'reports/tribunal_tf_report.xml',
+        'reports/solicitud_report.xml',
+        'reports/acta_report.xml',
+        'reports/acuerdo_report.xml',
+        'reports/encuesta_report.xml',
         #Vistas
         'views/titulacion_views.xml',
         'views/estado_convenio_views.xml',
@@ -99,6 +134,9 @@ Descripción del módulo
         'views/financiacion_views.xml',
         'views/catalogos_views.xml',
         'views/movilidad_views.xml',
+        'report/learning_agreement_report.xml',
+        'report/learning_agreement_templates.xml',
+        'report/oferta_erasmus.xml',
         'views/learning_agreement_views.xml',
         'views/la_linea_views.xml',
         'views/plaza_erasmus_views.xml',
@@ -118,6 +156,7 @@ Descripción del módulo
         'views/laboratorio_views.xml',
         'views/horario_tutoria_views.xml',
         'views/evento_views.xml',
+        'views/evento_inscripcion_views.xml',
         'views/convocatoria_asignatura_views.xml',
         'views/aula_views.xml',
         'views/libro_views.xml',
@@ -129,11 +168,30 @@ Descripción del módulo
         'views/tribunal_tf_views.xml',
         'views/defensa_tf_views.xml',
         'views/departamento_views.xml',
-        'views/menu.xml'
+        'views/expediente_views.xml',
+        'views/acta_views.xml',
+        'views/linea_acta_views.xml',
+        'views/reclamacion_views.xml',
+        'views/owl_views.xml',
+        'views/panel_views.xml',
+        'views/menu.xml',
+        'views/owl_panel_views.xml'
     ],
     # only loaded in demonstration mode
     'demo': [
 
     ],
+    'assets': {
+        # Hoja de estilos del informe del acta
+        'web.report_assets_common': [
+            'uprofe/static/src/css/uprofe_report.css',
+        ],
+        # Componente OWL: en su carpeta con su .js, .xml y .scss (como en la EPD 10)
+        'web.assets_backend': [
+            'uprofe/static/src/components/*/*.js',
+            'uprofe/static/src/components/*/*.xml',
+            'uprofe/static/src/components/*/*.scss',
+        ],
+    },
     'application': True,
 }

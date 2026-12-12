@@ -9,6 +9,8 @@
                 <field name="sCurso_academico"/>
                 <field name="sNombre_fichero"/>
                 <field name="bEs_actual"/>
+                <field name="selEstado" widget="badge"/>
+                <field name="dFecha_publicacion" optional="show"/>
             </list>
         </field>
     </record>
@@ -19,16 +21,26 @@
         <field name="model">uprofe.guia_docente</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="btn_submit_to_publicada" string="Publicar" type="object" class="oe_highlight" invisible="selEstado != 'borrador'"/>
+                    <button name="btn_submit_to_borrador" string="Volver a borrador" type="object" invisible="selEstado != 'publicada'"/>
+                    <button name="btn_copiar_siguiente_curso" string="Copiar al curso siguiente" type="object" invisible="selEstado != 'publicada'"/>
+                    <button name="btn_nombre_estandar" string="Nombre estándar del fichero" type="object" invisible="selEstado != 'borrador'"/>
+                    <button name="btn_publicar_curso_actual" string="Publicar todas las del curso actual" type="object"/>
+                    <field name="selEstado" widget="statusbar"/>
+                </header>
                 <sheet>
                     <group>
                         <group string="Guía docente">
-                            <field name="asignatura_id"/>
-                            <field name="sCurso_academico"/>
+                            <!-- Una guía publicada no se puede cambiar: hay que pasarla antes a borrador -->
+                            <field name="asignatura_id" readonly="selEstado == 'publicada'"/>
+                            <field name="sCurso_academico" readonly="selEstado == 'publicada'"/>
                             <field name="bEs_actual"/>
+                            <field name="dFecha_publicacion"/>
                         </group>
                         <group string="Fichero">
                             <!-- filename: al subir el fichero, Odoo guarda su nombre en sNombre_fichero (así se comprueba que es .pdf) -->
-                            <field name="binFichero" filename="sNombre_fichero"/>
+                            <field name="binFichero" filename="sNombre_fichero" readonly="selEstado == 'publicada'"/>
                             <field name="sNombre_fichero" invisible="1"/>
                         </group>
                     </group>
@@ -50,10 +62,20 @@
             <search>
                 <field name="asignatura_id"/>
                 <field name="sCurso_academico"/>
+                <filter name="filtro_borrador" string="En borrador" domain="[('selEstado', '=', 'borrador')]"/>
+                <filter name="filtro_publicadas" string="Publicadas" domain="[('selEstado', '=', 'publicada')]"/>
+                <separator/>
+                <filter name="filtro_fecha_publicacion" string="Fecha de publicación" date="dFecha_publicacion"/>
                 <group expand="0" string="Agrupar por">
                     <filter name="agrupar_asignatura" string="Asignatura" context="{'group_by': 'asignatura_id'}"/>
                     <filter name="agrupar_curso" string="Curso académico" context="{'group_by': 'sCurso_academico'}"/>
+                    <filter name="agrupar_estado" string="Estado" context="{'group_by': 'selEstado'}"/>
                 </group>
+                <!-- Búsqueda avanzada no vista en clase: panel lateral (searchpanel) por estado y asignatura -->
+                <searchpanel>
+                    <field name="selEstado" string="Estado" icon="fa-check-square-o" enable_counters="1"/>
+                    <field name="asignatura_id" icon="fa-book" enable_counters="1"/>
+                </searchpanel>
             </search>
         </field>
     </record>
@@ -74,6 +96,7 @@
         <field name="name">Guías docentes</field>
         <field name="res_model">uprofe.guia_docente</field>
         <field name="view_mode">list,form,graph</field>
+        <field name="search_view_id" ref="view_guia_docente_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Sube la primera guía docente</p>
         </field>

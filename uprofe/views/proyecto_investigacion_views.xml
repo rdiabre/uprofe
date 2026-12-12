@@ -23,7 +23,8 @@
         <field name="arch" type="xml">
             <form string="Proyectos de investigación">
                 <header>
-                    <button name="action_print_class" string="Imprimir clase (PDF)" type="object" class="btn-primary"/>
+                    <button name="btn_desvincular_publicaciones" string="Desvincular publicaciones" type="object" class="oe_highlight"/>
+                    <button name="action_print_proyecto" string="Imprimir proyecto (PDF)" type="object" class="btn-primary"/>                   
                 </header>
                 <sheet layout="auto">
                     <group>

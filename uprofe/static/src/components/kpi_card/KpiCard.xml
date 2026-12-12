@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.KpiCard" owl="1">
+        <div t-attf-class="uprofe-kpi uprofe-kpi-{{props.color}}">
+            <div class="uprofe-kpi-valor" t-esc="props.valor"/>
+            <div class="uprofe-kpi-titulo" t-esc="props.titulo"/>
+        </div>
+    </t>
+</templates>

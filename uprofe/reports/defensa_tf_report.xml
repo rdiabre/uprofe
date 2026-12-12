@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="uprofe_defensa_tf_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-esc="doc.sNum_defensa" />
+                        <p><strong>Fecha: </strong> <span t-field="doc.dFecha" /></p>
+                        <p><strong>Hora: </strong> <span t-field="doc.fHora" t-options='{"widget": "float_time"}' /></p>
+                        <p>
+                            <strong>Lugar: </strong>
+                            <span t-esc="doc.espacio_id.sCod_espacio" />
+                            <t t-if="doc.espacio_id.edificio_id">; Edificio: <span t-esc="doc.espacio_id.edificio_id.sNombre" /></t>
+                        </p>
+                        <p>
+                            <strong>Calificación: </strong>
+                            <t t-if="doc.fCalificacion"><span t-esc="'%.2f' % doc.fCalificacion" /></t>
+                            <t t-else="">Sin calificar</t>
+                        </p>
+
+                        <div class="row" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                            Trabajo final
+                        </div>
+                        <div id="trabajo_final" class="row" style="margin-top: 10px;">
+                            <p><strong>Nº de trabajo: </strong> <span t-esc="doc.trabajo_final_id.sNum_tf" /></p>
+                            <p><strong>Título: </strong> <span t-esc="doc.trabajo_final_id.sTitulo" /></p>
+                            <p><strong>Curso académico: </strong> <span t-esc="doc.trabajo_final_id.sCurso_academico" /></p>
+                            <p><strong>Titulación: </strong> <span t-esc="doc.trabajo_final_id.titulacion_id.name" /></p>
+                            <p>
+                                <strong>Tutor: </strong>
+                                <span t-esc="doc.trabajo_final_id.profesor_id.name" /> <span t-esc="doc.trabajo_final_id.profesor_id.sApellidos" />
+                            </p>
+                        </div>
+
+                        <div class="row" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                            Alumno
+                        </div>
+                        <div id="alumno" class="row" style="margin-top: 10px;">
+                            <p>
+                                <strong>Nombre completo: </strong>
+                                <span t-esc="doc.alumno_id.name" /> <span t-esc="doc.alumno_id.sApellidos" />
+                            </p>
+                            <p><strong>DNI: </strong> <span t-esc="doc.alumno_id.sDni" /></p>
+                        </div>
+
+                        <div class="row" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                            Tribunal
+                        </div>
+                        <div id="tribunal" class="row" style="margin-top: 10px;">
+                            <p>
+                                <strong>Nº de tribunal: </strong> <span t-esc="doc.tribunal_tf_id.sNum_tribunal" />;
+                                constituido el <span t-field="doc.tribunal_tf_id.dFecha_constitucion" />
+                            </p>
+                        </div>
+
+                        <div t-if="doc.tribunal_tf_id.profesor_ids or doc.tribunal_tf_id.investigador_ids" id="miembros_tribunal" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Cargo</th>
+                                        <th>DNI</th>
+                                        <th>Nombre completo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.tribunal_tf_id.profesor_ids" t-as="profesor">
+                                        <tr>
+                                            <td>Profesor</td>
+                                            <td><p t-field="profesor.sDni" /></td>
+                                            <td><p><span t-esc="profesor.name"></span> <span t-esc="profesor.sApellidos"></span></p></td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="doc.tribunal_tf_id.investigador_ids" t-as="investigador">
+                                        <tr>
+                                            <td>Investigador</td>
+                                            <td><p t-field="investigador.sDni" /></td>
+                                            <td><p><span t-esc="investigador.name"></span> <span t-esc="investigador.sApellidos"></span></p></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

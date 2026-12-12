@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_uprofe_panel_erasmus" model="ir.actions.client">
+        <field name="name">Panel Erasmus</field>
+        <field name="tag">uprofe.panel_erasmus</field>
+    </record>
+</odoo>

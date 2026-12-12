@@ -1,0 +1,11 @@
+id,sCodEvento,sTitulo,sDescripcion,dFecha,fHoraIni,iAforo
+evento_01,JORN-IA-2026,Jornada de Inteligencia Artificial,Ponencias sobre aplicaciones de la IA en la universidad,2026-10-15,10.0,50
+evento_02,TALL-PY-2026,Taller de Python para principiantes,Taller práctico de introducción a la programación en Python,2026-10-22,16.0,20
+evento_03,CONF-CIBER-2026,Conferencia de Ciberseguridad,Conferencia sobre amenazas actuales y buenas prácticas de seguridad,2026-11-05,12.0,100
+evento_04,SEM-EMPLEO-2026,Seminario de Empleabilidad,Seminario de orientación laboral para estudiantes de último curso,2026-11-12,11.0,40
+evento_05,HACK-UPO-2026,Hackathon UPO 2026,Competición de programación por equipos durante una jornada,2026-11-20,9.0,30
+evento_06,TALL-GIT-2026,Taller de Git y GitHub,Taller sobre control de versiones y trabajo colaborativo,2026-11-27,17.0,25
+evento_07,CHAR-TFG-2026,Charla sobre el Trabajo Fin de Grado,Charla informativa sobre la elaboración y defensa del TFG,2026-12-03,13.0,60
+evento_08,JORN-ERAS-2026,Jornada informativa Erasmus,Información sobre destinos y plazos de la convocatoria Erasmus,2026-12-15,10.0,80
+evento_09,TALL-ODOO-2026,Taller de desarrollo en Odoo,Taller práctico de creación de módulos en Odoo,2026-12-18,16.0,2
+evento_10,CONF-DATOS-2027,Conferencia de Ciencia de Datos,Conferencia sobre análisis de datos y aprendizaje automático,2027-01-20,12.0,100

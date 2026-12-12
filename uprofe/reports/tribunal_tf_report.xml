@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="uprofe_tribunal_tf_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-esc="doc.sNum_tribunal" />
+                        <p><strong>Fecha de constitución: </strong> <span t-field="doc.dFecha_constitucion" /></p>
+                        <p><strong>Nº de miembros: </strong> <span t-esc="doc.iNum_miembros" /></p>
+
+                        <div t-if="doc.profesor_ids" class="row" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                            Profesores
+                        </div>
+                        <div t-if="doc.profesor_ids" id="profesores_tribunal" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>DNI</th>
+                                        <th>Nombre completo</th>
+                                        <th>Departamento</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.profesor_ids" t-as="profesor">
+                                        <tr>
+                                            <td><p t-field="profesor.sDni" /></td>
+                                            <td><p><span t-esc="profesor.name"></span> <span t-esc="profesor.sApellidos"></span></p></td>
+                                            <td><p t-esc="profesor.departamento_id.name" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div t-if="doc.investigador_ids" class="row" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                            Investigadores
+                        </div>
+                        <div t-if="doc.investigador_ids" id="investigadores_tribunal" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>DNI</th>
+                                        <th>Nombre completo</th>
+                                        <th>Área de investigación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.investigador_ids" t-as="investigador">
+                                        <tr>
+                                            <td><p t-field="investigador.sDni" /></td>
+                                            <td><p><span t-esc="investigador.name"></span> <span t-esc="investigador.sApellidos"></span></p></td>
+                                            <td><p t-esc="investigador.sArea_investigacion" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div t-if="doc.defensa_tf_ids" class="row" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                            Defensas juzgadas
+                        </div>
+                        <div t-if="doc.defensa_tf_ids" id="defensas_tribunal" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nº de defensa</th>
+                                        <th>Trabajo final</th>
+                                        <th>Alumno</th>
+                                        <th>Fecha</th>
+                                        <th>Hora</th>
+                                        <th>Calificación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.defensa_tf_ids" t-as="defensa">
+                                        <tr>
+                                            <td><p t-esc="defensa.sNum_defensa" /></td>
+                                            <td><p><span t-esc="defensa.trabajo_final_id.sNum_tf"></span> · <span t-esc="defensa.trabajo_final_id.sTitulo"></span></p></td>
+                                            <td><p><span t-esc="defensa.alumno_id.name"></span> <span t-esc="defensa.alumno_id.sApellidos"></span></p></td>
+                                            <td><p t-field="defensa.dFecha" /></td>
+                                            <td><p t-field="defensa.fHora" t-options='{"widget": "float_time"}' /></td>
+                                            <td>
+                                                <p t-if="defensa.fCalificacion" t-esc="'%.2f' % defensa.fCalificacion" />
+                                                <p t-else="">Sin calificar</p>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

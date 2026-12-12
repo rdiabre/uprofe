@@ -1,0 +1,22 @@
+.o_uprofe_oferta_widget {
+    padding: 1rem 0;
+}
+
+.o_uprofe_oferta_widget_resumen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+    margin-bottom: 1rem;
+    padding: .8rem 1rem;
+    border-inline-start: .25rem solid var(--primary, #714b67);
+    background: var(--body-bg, #f8f9fa);
+}
+
+.o_uprofe_oferta_widget_resumen strong {
+    font-size: 1.2em;
+}
+
+.o_uprofe_oferta_widget_busqueda {
+    flex: 1 1 15rem;
+    max-width: 24rem;
+}

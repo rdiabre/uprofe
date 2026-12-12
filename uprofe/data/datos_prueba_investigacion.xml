@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ============ Empresas financiadoras ============ -->
+        <record id="empresa_pru_01" model="uprofe.empresa">
+            <field name="sCif">A41000011</field>
+            <field name="name">Tecnologías Andaluzas S.A.</field>
+            <field name="sNombre_sector">Tecnología</field>
+            <field name="sEmail">contacto@tecandaluzas.es</field>
+            <field name="direccion_id" ref="direccion_prueba_01"/>
+        </record>
+        <record id="empresa_pru_02" model="uprofe.empresa">
+            <field name="sCif">G41000022</field>
+            <field name="name">Fundación Guadalquivir Innova</field>
+            <field name="sNombre_sector">Investigación e innovación</field>
+            <field name="sEmail">info@guadalquivirinnova.org</field>
+            <field name="direccion_id" ref="direccion_prueba_02"/>
+        </record>
+
+        <!-- ============ Laboratorio (ubicación → edificio → laboratorio, que hereda de espacio) ============ -->
+        <record id="ubicacion_pru_01" model="uprofe.ubicacion">
+            <field name="sCod_ubicacion">UBI-PRU-01</field>
+            <field name="fLatitud">37.3547</field>
+            <field name="fLongitud">-5.9390</field>
+        </record>
+        <record id="edificio_pru_01" model="uprofe.edificio">
+            <field name="sNumero_edificio">PRU-01</field>
+            <field name="sNombre">Edificio de Investigación</field>
+            <field name="ubicacion_id" ref="ubicacion_pru_01"/>
+        </record>
+        <record id="laboratorio_pru_01" model="uprofe.laboratorio">
+            <!-- Campos heredados de espacio -->
+            <field name="sCod_espacio">LAB-INV-01</field>
+            <field name="iCapacidad">20</field>
+            <field name="iPlanta">1</field>
+            <field name="edificio_id" ref="edificio_pru_01"/>
+            <!-- Campos propios del laboratorio -->
+            <field name="cod_espacio">LAB-INV-01</field>
+            <field name="capacidad">20</field>
+            <field name="planta">1</field>
+            <field name="especialidad">Inteligencia artificial y computación</field>
+            <field name="normas_seguridad">Uso obligatorio de acreditación. Prohibido comer y beber junto a los equipos.</field>
+        </record>
+
+        <!-- ============ Grupos de investigación (con sus líneas dentro, porque exigen al menos una) ============ -->
+        <record id="grupo_inv_pru_01" model="uprofe.grupo_inv">
+            <field name="name">GI-001</field>
+            <field name="sNombre">Grupo de Inteligencia Artificial Aplicada</field>
+            <field name="departamento_id" ref="departamento_inf"/>
+            <field name="laboratorio_id" ref="laboratorio_pru_01"/>
+            <field name="linea_investigacion_ids" eval="[
+                (0, 0, {
+                    'name': 'LIN-001',
+                    'sNombre': 'Aprendizaje automático',
+                    'sDescripcion': 'Modelos supervisados y no supervisados aplicados a datos reales.',
+                    'profesor_ids': [(6, 0, [ref('profesor_dolores_fuertes'), ref('profesor_alan_brito')])],
+                }),
+                (0, 0, {
+                    'name': 'LIN-002',
+                    'sNombre': 'Visión por computador',
+                    'sDescripcion': 'Detección y clasificación de objetos en imágenes y vídeo.',
+                    'profesor_ids': [(6, 0, [ref('profesor_alan_brito')])],
+                }),
+            ]"/>
+        </record>
+        <record id="grupo_inv_pru_02" model="uprofe.grupo_inv">
+            <field name="name">GI-002</field>
+            <field name="sNombre">Grupo de Matemática Computacional</field>
+            <field name="departamento_id" ref="departamento_mat"/>
+            <field name="laboratorio_id" ref="laboratorio_pru_01"/>
+            <field name="linea_investigacion_ids" eval="[
+                (0, 0, {
+                    'name': 'LIN-003',
+                    'sNombre': 'Optimización estocástica',
+                    'sDescripcion': 'Métodos de optimización bajo incertidumbre y sus aplicaciones logísticas.',
+                    'profesor_ids': [(6, 0, [ref('profesor_elena_nito')])],
+                }),
+            ]"/>
+        </record>
+
+        <!-- ============ Proyectos de investigación (con sus financiaciones dentro: el presupuesto se calcula de ellas
+             y no puede ser 0) ============ -->
+        <record id="proyecto_inv_pru_01" model="uprofe.proyecto_investigacion">
+            <field name="name">PI-2024-001</field>
+            <field name="sTitulo">Detección temprana de anomalías con redes neuronales</field>
+            <field name="dFecha_inicio">2024-01-15</field>
+            <field name="dFecha_fin">2026-12-31</field>
+            <field name="grupo_inv_id" ref="grupo_inv_pru_01"/>
+            <field name="financiacion_ids" eval="[
+                (0, 0, {
+                    'name': 'FIN-001',
+                    'fImporte': 45000,
+                    'dFecha_concesion': '2024-01-10',
+                    'empresa_id': ref('empresa_pru_01'),
+                    'persona_ids': [(6, 0, [ref('persona_dolores_fuertes'), ref('persona_alan_brito')])],
+                }),
+                (0, 0, {
+                    'name': 'FIN-002',
+                    'fImporte': 15000,
+                    'dFecha_concesion': '2024-03-01',
+                    'empresa_id': ref('empresa_pru_02'),
+                    'persona_ids': [(6, 0, [ref('persona_alan_brito')])],
+                }),
+            ]"/>
+        </record>
+        <record id="proyecto_inv_pru_02" model="uprofe.proyecto_investigacion">
+            <field name="name">PI-2025-002</field>
+            <field name="sTitulo">Optimización de rutas logísticas bajo incertidumbre</field>
+            <field name="dFecha_inicio">2025-02-01</field>
+            <field name="dFecha_fin">2027-01-31</field>
+            <field name="grupo_inv_id" ref="grupo_inv_pru_02"/>
+            <field name="financiacion_ids" eval="[
+                (0, 0, {
+                    'name': 'FIN-003',
+                    'fImporte': 30000,
+                    'dFecha_concesion': '2025-01-20',
+                    'empresa_id': ref('empresa_pru_02'),
+                    'persona_ids': [(6, 0, [ref('persona_elena_nito')])],
+                }),
+            ]"/>
+        </record>
+        <record id="proyecto_inv_pru_03" model="uprofe.proyecto_investigacion">
+            <field name="name">PI-2023-003</field>
+            <field name="sTitulo">Clasificación automática de imágenes médicas</field>
+            <field name="dFecha_inicio">2023-03-01</field>
+            <field name="dFecha_fin">2025-06-30</field>
+            <field name="grupo_inv_id" ref="grupo_inv_pru_01"/>
+            <field name="financiacion_ids" eval="[
+                (0, 0, {
+                    'name': 'FIN-004',
+                    'fImporte': 8000,
+                    'dFecha_concesion': '2023-02-15',
+                    'empresa_id': ref('empresa_pru_01'),
+                }),
+            ]"/>
+        </record>
+
+        <!-- ============ Publicaciones ============
+             Se crea directamente el hijo (artículo, libro...) con los campos de la publicación: Odoo crea solo
+             la fila de uprofe.publicacion por la herencia por delegación. -->
+        <record id="articulo_pru_01" model="uprofe.articulo">
+            <field name="name">ART-001</field>
+            <field name="sTitulo">Redes neuronales para la detección de anomalías en series temporales</field>
+            <field name="dFecha_publicacion">2024-11-20</field>
+            <field name="proyecto_investigacion_id" ref="proyecto_inv_pru_01"/>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_dolores_fuertes'), ref('profesor_alan_brito')])]"/>
+            <field name="sRevista">Journal of Applied Machine Learning</field>
+            <field name="sDoi">10.5555/pru.2024.001</field>
+        </record>
+        <record id="articulo_pru_02" model="uprofe.articulo">
+            <field name="name">ART-002</field>
+            <field name="sTitulo">Heurísticas de optimización para el reparto urbano de mercancías</field>
+            <field name="dFecha_publicacion">2025-09-05</field>
+            <field name="proyecto_investigacion_id" ref="proyecto_inv_pru_02"/>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_elena_nito')])]"/>
+            <field name="sRevista">Revista de Investigación Operativa</field>
+            <field name="sDoi">10.5555/pru.2025.002</field>
+        </record>
+
+        <record id="libro_inv_pru_01" model="uprofe.libro_inv">
+            <field name="name">LIB-001</field>
+            <field name="sTitulo">Introducción práctica al aprendizaje automático</field>
+            <field name="dFecha_publicacion">2025-04-10</field>
+            <field name="proyecto_investigacion_id" ref="proyecto_inv_pru_01"/>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_dolores_fuertes')])]"/>
+            <field name="sIsbn">978-84-0000-001-1</field>
+            <field name="sEditorial">Editorial Universitaria Andaluza</field>
+        </record>
+
+        <record id="congreso_pru_01" model="uprofe.congreso">
+            <field name="name">CON-001</field>
+            <field name="sTitulo">Optimización estocástica aplicada a rutas logísticas</field>
+            <field name="dFecha_publicacion">2025-06-18</field>
+            <field name="proyecto_investigacion_id" ref="proyecto_inv_pru_02"/>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_elena_nito'), ref('profesor_alan_brito')])]"/>
+            <field name="sNombre_congreso">Congreso Nacional de Computación Aplicada</field>
+            <field name="sLugar">Sevilla</field>
+        </record>
+
+        <record id="patente_pru_01" model="uprofe.patente">
+            <field name="name">PAT-001</field>
+            <field name="sTitulo">Sistema de detección de anomalías en tiempo real</field>
+            <field name="dFecha_publicacion">2025-02-14</field>
+            <field name="proyecto_investigacion_id" ref="proyecto_inv_pru_01"/>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_dolores_fuertes'), ref('profesor_alan_brito')])]"/>
+            <field name="sNumero_patente">ES2345678A1</field>
+            <field name="dFecha_concesion">2025-05-12</field>
+        </record>
+        <record id="patente_pru_02" model="uprofe.patente">
+            <field name="name">PAT-002</field>
+            <field name="sTitulo">Método de planificación de rutas bajo incertidumbre</field>
+            <field name="dFecha_publicacion">2025-10-01</field>
+            <field name="proyecto_investigacion_id" ref="proyecto_inv_pru_02"/>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_elena_nito')])]"/>
+            <field name="sNumero_patente">WO2025123456</field>
+            <field name="dFecha_concesion">2025-11-20</field>
+        </record>
+
+    </data>
+</odoo>

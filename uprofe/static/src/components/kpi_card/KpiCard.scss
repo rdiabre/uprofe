@@ -1,0 +1,32 @@
+.uprofe-kpi {
+    text-align: center;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-top: 5px solid #6c757d;
+    border-radius: 6px;
+
+    .uprofe-kpi-valor {
+        font-size: 28px;
+        font-weight: bold;
+        color: #333333;
+    }
+
+    .uprofe-kpi-titulo {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #777777;
+    }
+
+    &.uprofe-kpi-verde {
+        border-top-color: #00694b;
+    }
+
+    &.uprofe-kpi-roja {
+        border-top-color: #dc3545;
+    }
+
+    &.uprofe-kpi-azul {
+        border-top-color: #007bff;
+    }
+}

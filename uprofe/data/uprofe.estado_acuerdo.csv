@@ -1,0 +1,4 @@
+id,name,sDescripcion
+estado_acuerdo_propuesto,Propuesto,Acuerdo propuesto pendiente de aceptación
+estado_acuerdo_firmado,Firmado,Acuerdo firmado por las partes
+estado_acuerdo_cancelado,Cancelado,Acuerdo cancelado antes de su finalización

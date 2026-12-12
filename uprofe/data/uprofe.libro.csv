@@ -1,0 +1,11 @@
+id,sIsbn,name,sAutor,anio_publicacion,ejemplares_totales,tipo,esta_descatalogado
+libro_quijote,9788424116446,Don Quijote De La Mancha,Miguel De Cervantes,2015,3,literatura,False
+libro_calculo,9788429150940,Cálculo Infinitesimal,Michael Spivak,2012,4,texto,False
+libro_bases_datos,9788448146443,Fundamentos De Bases De Datos,Abraham Silberschatz,2006,2,texto,False
+libro_redes,9786073208178,Redes De Computadoras,Andrew S. Tanenbaum,2012,2,texto,False
+libro_diccionario,9788467041897,Diccionario De La Lengua Española,Real Academia Española,2014,1,consulta,False
+libro_python,9781491946008,Fluent Python,Luciano Ramalho,2015,2,texto,False
+libro_cien_anios,9788497592208,Cien Años De Soledad,Gabriel García Márquez,2003,2,literatura,False
+libro_atlas,9788467021820,Atlas Universal,,2010,1,consulta,False
+libro_algoritmos,9780262033848,Introduction To Algorithms,Thomas H. Cormen,2009,3,texto,False
+libro_enciclopedia,9788434506916,Enciclopedia Universal Ilustrada,,1998,1,consulta,True

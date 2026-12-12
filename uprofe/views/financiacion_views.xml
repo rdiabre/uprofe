@@ -18,7 +18,8 @@
         <field name="arch" type="xml">
             <form string="Financiaciones">
                 <header>
-                    <button name="action_print_class" string="Imprimir clase (PDF)" type="object" class="btn-primary"/>
+                    <button name="btn_desvincular_personas" string="Quitar personas financiadas" type="object" class="oe_highlight"/>
+                    <button name="action_print_financiacion" string="Imprimir financiación (PDF)" type="object" class="btn-primary"/>
                 </header>
                 <sheet layout="auto">
                     <group>
@@ -62,5 +63,10 @@
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Añade la primera financiación</p>
         </field>
+    </record>
+
+    <record id="action_owl_gestor_financiaciones" model="ir.actions.client">
+        <field name="name">Gestor de financiaciones</field>
+        <field name="tag">owl.action_GestorFinanciaciones_js</field>
     </record>
 </odoo>

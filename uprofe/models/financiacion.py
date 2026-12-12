@@ -3,19 +3,19 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
-class financiacion(models.Model):
+class Financiacion(models.Model):
     _name = 'uprofe.financiacion'
     _description = 'Financiación de los proyectos de investigación'
     
     name = fields.Char(string="Código de la financiación", required=True)
     fImporte = fields.Float(string="Importe", digits="Account", required=True, default=1000)
-    dFecha_concesion = fields.Datetime(string="Fecha de concesión", autodate=True, required=True)
+    dFecha_concesion = fields.Date(string="Fecha de concesión", autodate=True, required=True)
     
     proyecto_investigacion_id = fields.Many2one('uprofe.proyecto_investigacion', string="Proyecto de investigación", required=True)
     empresa_id = fields.Many2one('uprofe.empresa', string="Empresa financiadora", required=True)
     persona_ids = fields.Many2many('uprofe.persona', string="Personas financiadas")
     
-    def action_print_class(self):
+    def action_print_financiacion(self):
         self.ensure_one()
         report = self.env.ref('uprofe.action_uprofe_financiacion_report', raise_if_not_found=False)
         if not report:
@@ -31,6 +31,9 @@ class financiacion(models.Model):
             )
         
         return report.report_action(self)
+    
+    def btn_desvincular_personas(self):
+        self.write({'persona_ids': [(5,)]})
     
     @api.constrains('name')
     def _check_codigo_unico(self):

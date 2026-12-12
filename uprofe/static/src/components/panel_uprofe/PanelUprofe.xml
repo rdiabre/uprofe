@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.PanelUprofe" owl="1">
+        <div class="uprofe-owl">
+            <div class="row mx-2 mt-3">
+                <div class="col">
+                    <h3 class="uprofe-owl-titulo">Panel UPROFE</h3>
+                </div>
+            </div>
+            <t t-if="state.cargado">
+                <div class="row m-2">
+                    <div class="col-6 col-lg-3 mb-2">
+                        <KpiCard titulo="'Solicitudes'" valor="state.solicitudes.length" color="'verde'"/>
+                    </div>
+                    <div class="col-6 col-lg-3 mb-2">
+                        <KpiCard titulo="'Convocatorias abiertas'" valor="state.convocatorias.length" color="'azul'"/>
+                    </div>
+                    <div class="col-6 col-lg-3 mb-2">
+                        <KpiCard titulo="'Convenios'" valor="state.numConvenios"/>
+                    </div>
+                    <div class="col-6 col-lg-3 mb-2">
+                        <KpiCard titulo="'Días al próximo cierre'" valor="cierreMasProximo" color="'roja'"/>
+                    </div>
+                </div>
+                <div class="row m-2">
+                    <div class="col-lg-6 mb-3">
+                        <SolicitudesPorEstado solicitudes="state.solicitudes"/>
+                    </div>
+                    <div class="col-lg-6 mb-3">
+                        <ConvocatoriasAbiertas convocatorias="state.convocatorias"/>
+                    </div>
+                </div>
+                <div class="row m-2">
+                    <div class="col">
+                        <BuscadorSolicitudes solicitudes="state.solicitudes"/>
+                    </div>
+                </div>
+            </t>
+            <p t-else="" class="m-3 text-muted">Cargando...</p>
+        </div>
+    </t>
+</templates>

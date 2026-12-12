@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Autor: Isabel Cherino
+# Autora: Isabel Cherino
 
 import re
 from odoo import models, fields, api
@@ -53,9 +53,7 @@ class UniversidadDestino(models.Model):
     idioma_ids = fields.Many2many('uprofe.idioma', 'uprofe_universidad_idioma_rel',
                                   'universidad_id', 'idioma_id', string="Idiomas de docencia")
 
-    # Descomentar cuando convenio tenga el campo universidad_id (inverso de esta relación).
-    # A 11/11/2026 uprofe.convenio sigue sin ese campo, así que no se puede activar.
-    # convenio_ids = fields.One2many('uprofe.convenio', 'universidad_id', string="Convenios")
+    convenio_ids = fields.One2many('uprofe.convenio', 'universidad_id', string="Convenios")
     plaza_ids = fields.One2many('uprofe.plaza_erasmus', 'universidad_id', string="Plazas")
     asignatura_ids = fields.One2many('uprofe.asignatura_destino', 'universidad_id', string="Asignaturas")
 
@@ -68,7 +66,7 @@ class UniversidadDestino(models.Model):
          'Ya existe una universidad con ese código Erasmus.'),
     ]
 
-    # ------------------------------------------------------------------ validaciones
+    # validaciones
     @api.constrains('cod_erasmus')
     def _check_cod_erasmus(self):
         regex_codigo = r'^[A-Z0-9][A-Z0-9 \-]*$'
@@ -112,7 +110,7 @@ class UniversidadDestino(models.Model):
                     "No se puede quitar %s: hay plazas o asignaturas en ese idioma."
                     % ', '.join(faltan.mapped('sName')))
 
-    # ------------------------------------------------------------------ reglas de negocio
+    # reglas de negocio
     @api.depends('plaza_ids', 'asignatura_ids')
     def _compute_totales(self):
         for record in self:
@@ -152,9 +150,9 @@ class UniversidadDestino(models.Model):
             self.sWeb = self._completar_web(self.sWeb)
 
     def unlink(self):
-        con_datos = self.filtered(lambda u: u.plaza_ids or u.asignatura_ids)
+        con_datos = self.filtered(lambda u: u.plaza_ids or u.asignatura_ids or u.convenio_ids)
         if con_datos:
-            raise UserError("No se puede borrar %s porque tiene plazas o asignaturas."
+            raise UserError("No se puede borrar %s porque tiene plazas, asignaturas o convenios."
                             % ', '.join(con_datos.mapped('sName')))
         return super().unlink()
 

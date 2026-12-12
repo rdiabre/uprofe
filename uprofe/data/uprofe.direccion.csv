@@ -1,0 +1,11 @@
+id,name,sCalle,sNumero,sCiudad,sCod_postal
+direccion_prueba_01,DIR-PRU-01,Calle de la Risa,7,Sevilla,41013
+direccion_prueba_02,DIR-PRU-02,Avenida del Despiste,12,Sevilla,41005
+direccion_prueba_03,DIR-PRU-03,Plaza del Café Frío,3,Dos Hermanas,41701
+direccion_prueba_04,DIR-PRU-04,Calle Sin Salida,S/N,Sevilla,41020
+direccion_prueba_05,DIR-PRU-05,Calle del Examen Sorpresa,24,Alcalá de Guadaíra,41500
+direccion_prueba_06,DIR-PRU-06,Callejón del Wifi Lento,5,Sevilla,41010
+direccion_prueba_07,DIR-PRU-07,Avenida de la Siesta,40,Mairena del Aljarafe,41927
+direccion_prueba_08,DIR-PRU-08,Calle del Lunes Eterno,1,Sevilla,41003
+direccion_prueba_09,DIR-PRU-09,Ronda de los Apuntes,18,Utrera,41710
+direccion_prueba_10,DIR-PRU-10,Calle de la Prórroga,9,Sevilla,41018

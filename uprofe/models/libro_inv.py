@@ -10,7 +10,7 @@ TIPOS_PUBLICACION = [
     'uprofe.congreso',
 ]
 
-class libro_inv(models.Model):
+class Libro_inv(models.Model):
     _name = 'uprofe.libro_inv'
     _description = "Libro de investigación"
     _inherits = {'uprofe.publicacion': 'publicacion_id'}
@@ -33,7 +33,7 @@ class libro_inv(models.Model):
                 raise ValidationError("El ISBN no puede estar vacío.")
     
     @api.constrains('sEditorial')
-    def _check_isbn_valido(self):
+    def _check_editorial_valida(self):
         for record in self:
             if (record.sEditorial or '').strip() == "":
                 raise ValidationError("La editorial no puede estar vacía.")

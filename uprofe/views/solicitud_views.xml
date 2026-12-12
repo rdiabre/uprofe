@@ -5,8 +5,12 @@
         <field name="model">uprofe.solicitud</field>
         <field name="arch" type="xml">
             <list>
+                <header>
+                    <button name="action_analizar" type="object" string="Analizar solicitudes"/>
+                </header>
                 <field name="name"/>
                 <field name="dFechaSolicitud"/>
+                <field name="iDiasDesdeSolicitud"/>
                 <field name="tipo_solicitud_id"/>
                 <field name="estado_solicitud_id"/>
             </list>
@@ -24,6 +28,7 @@
                         <group>
                             <field name="name"/>
                             <field name="dFechaSolicitud"/>
+                            <field name="iDiasDesdeSolicitud"/>
                         </group>
                         <group>
                             <field name="tipo_solicitud_id" widget="many2one"/>
@@ -33,6 +38,18 @@
                     <group>
                         <field name="sObservaciones"/>
                     </group>
+                    <notebook>
+                        <page string="Documentos adjuntos">
+                            <field name="doc_adjunta_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="sNombreFichero"/>
+                                    <field name="sTipoDocumento"/>
+                                    <field name="dFechaSubida"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
@@ -49,6 +66,7 @@
                         <field name="name" class="fw-bold fs-5"/>
                         <field name="tipo_solicitud_id"/>
                         <field name="dFechaSolicitud"/>
+                        <field name="iDiasDesdeSolicitud"/>
                     </t>
                 </templates>
             </kanban>
@@ -72,11 +90,22 @@
         </field>
     </record>
 
+    <!-- Gráfico -->
+    <record id="view_solicitud_graph" model="ir.ui.view">
+        <field name="name">uprofe.solicitud.graph</field>
+        <field name="model">uprofe.solicitud</field>
+        <field name="arch" type="xml">
+            <graph string="Solicitudes por estado" type="bar">
+                <field name="estado_solicitud_id"/>
+            </graph>
+        </field>
+    </record>
+
     <!-- Acción -->
     <record id="solicitud_list_action" model="ir.actions.act_window">
         <field name="name">Solicitudes</field>
         <field name="res_model">uprofe.solicitud</field>
-        <field name="view_mode">list,kanban,form</field>
+        <field name="view_mode">list,kanban,graph,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Crea la primera solicitud</p>
         </field>

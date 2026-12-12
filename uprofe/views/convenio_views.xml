@@ -6,8 +6,10 @@
         <field name="arch" type="xml">
             <list>
                 <field name="name"/>
+                <field name="universidad_id"/>
                 <field name="dFechaFirma"/>
                 <field name="dFechaFin"/>
+                <field name="bVigente"/>
                 <field name="estado_convenio_id"/>
             </list>
         </field>
@@ -23,11 +25,13 @@
                     <group>
                         <group>
                             <field name="name"/>
+                            <field name="universidad_id"/>
                             <field name="estado_convenio_id" widget="many2one"/>
                         </group>
                         <group>
                             <field name="dFechaFirma"/>
                             <field name="dFechaFin"/>
+                            <field name="bVigente"/>
                         </group>
                     </group>
                 </sheet>
@@ -54,9 +58,11 @@
         <field name="arch" type="xml">
             <search>
                 <field name="name"/>
+                <field name="universidad_id"/>
                 <field name="estado_convenio_id"/>
                 <group expand="0" string="Agrupar por">
                     <filter name="group_estado" string="Estado" context="{'group_by': 'estado_convenio_id'}"/>
+                    <filter name="group_universidad" string="Universidad de destino" context="{'group_by': 'universidad_id'}"/>
                 </group>
             </search>
         </field>

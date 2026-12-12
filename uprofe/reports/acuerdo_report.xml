@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="uprofe_acuerdo_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size:12px; color:#263248;">
+
+                        <p>UPROFE · GESTIÓN DE PRÁCTICAS</p>
+
+                        <h1 style="color:#51416f; border-bottom:3px solid #51416f; padding-bottom:12px;">
+                            Acuerdo <span t-field="doc.name"/>
+                        </h1>
+
+                        <div style="background-color:#f1eef7; padding:18px; border-left:4px solid #78649c;">
+                            <p>
+                                <strong>Alumno: </strong>
+                                <span t-field="doc.alumno_id"/>
+                            </p>
+                            <p>
+                                <strong>Tutor interno: </strong>
+                                <span t-field="doc.tutor_interno_id"/>
+                            </p>
+                            <p>
+                                <strong>Solicitud: </strong>
+                                <span t-field="doc.solicitud_id"/>
+                            </p>
+                            <p>
+                                <strong>Estado: </strong>
+                                <span t-field="doc.estado_acuerdo_id"/>
+                            </p>
+                        </div>
+
+                        <h2 style="font-size:18px; color:#51416f; margin-top:24px;">
+                            Periodo del acuerdo
+                        </h2>
+
+                        <table style="width:100%; border-collapse:collapse; margin:14px 0;">
+                            <thead style="display:table-header-group;">
+                                <tr style="page-break-inside:avoid;">
+                                    <th style="background-color:#51416f; color:white; padding:8px;">
+                                        Firma
+                                    </th>
+                                    <th style="background-color:#51416f; color:white; padding:8px;">
+                                        Inicio
+                                    </th>
+                                    <th style="background-color:#51416f; color:white; padding:8px;">
+                                        Fin
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="page-break-inside:avoid;">
+                                    <td style="padding:8px; border-bottom:1px solid #dce1e8; vertical-align:top;">
+                                        <span t-field="doc.dFecha_firma"/>
+                                    </td>
+                                    <td style="padding:8px; border-bottom:1px solid #dce1e8; vertical-align:top;">
+                                        <span t-field="doc.dFecha_inicio"/>
+                                    </td>
+                                    <td style="padding:8px; border-bottom:1px solid #dce1e8; vertical-align:top;">
+                                        <span t-field="doc.dFecha_fin"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h2 style="font-size:18px; color:#51416f; margin-top:24px;">
+                            Seguimiento de prácticas
+                        </h2>
+
+                        <p>
+                            Seguimientos registrados:
+                            <strong t-esc="len(doc.seguimiento_ids)"/>
+                        </p>
+
+                        <t t-if="doc.seguimiento_ids">
+                            <table style="width:100%; border-collapse:collapse; margin:14px 0;">
+                                <thead style="display:table-header-group;">
+                                    <tr style="page-break-inside:avoid;">
+                                        <th style="background-color:#51416f; color:white; padding:8px;">
+                                            Nº
+                                        </th>
+                                        <th style="background-color:#51416f; color:white; padding:8px;">
+                                            Fecha
+                                        </th>
+                                        <th style="background-color:#51416f; color:white; padding:8px;">
+                                            Título
+                                        </th>
+                                        <th style="background-color:#51416f; color:white; padding:8px;">
+                                            Tutor externo
+                                        </th>
+                                        <th style="background-color:#51416f; color:white; padding:8px;">
+                                            Calificación / 10
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.seguimiento_ids" t-as="seguimiento">
+                                        <tr style="page-break-inside:avoid;">
+                                            <td style="padding:8px; border-bottom:1px solid #dce1e8; vertical-align:top;">
+                                                <span t-field="seguimiento.iNum_seguimiento_practica"/>
+                                            </td>
+                                            <td style="padding:8px; border-bottom:1px solid #dce1e8; vertical-align:top;">
+                                                <span t-field="seguimiento.dFecha_emision"/>
+                                            </td>
+                                            <td style="padding:8px; border-bottom:1px solid #dce1e8; vertical-align:top;">
+                                                <span t-field="seguimiento.name"/>
+                                            </td>
+                                            <td style="padding:8px; border-bottom:1px solid #dce1e8; vertical-align:top;">
+                                                <span t-field="seguimiento.tutor_externo_id"/>
+                                            </td>
+                                            <td style="padding:8px; border-bottom:1px solid #dce1e8; vertical-align:top;">
+                                                <span t-field="seguimiento.fCalificacion_parcial"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <h2 style="font-size:18px; color:#51416f; margin-top:24px;">
+                                Comentarios de los seguimientos
+                            </h2>
+
+                            <t t-foreach="doc.seguimiento_ids" t-as="seguimiento">
+                                <div>
+                                    <p>
+                                        <strong t-field="seguimiento.name"/>
+                                        ·
+                                        <span t-field="seguimiento.dFecha_emision"/>
+                                    </p>
+
+                                    <p t-if="seguimiento.sComentarios"
+                                       style="white-space:pre-wrap; overflow-wrap:break-word;">
+                                        <span t-field="seguimiento.sComentarios"/>
+                                    </p>
+                                    <p t-else="" style="color:#657187; font-size:11px;">
+                                        Sin comentarios registrados.
+                                    </p>
+                                </div>
+                            </t>
+                        </t>
+
+                        <p t-else="" style="color:#657187; font-size:11px;">
+                            Este acuerdo todavía no tiene seguimientos de prácticas.
+                        </p>
+
+                        <p style="color:#657187; font-size:11px;">
+                            Las calificaciones mostradas son parciales; este documento no calcula una nota final.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,11 @@
+id,sNumPrestamo,alumno_id:id,libro_id:id,dFechaPrestamo,dFechaDevolucion,observaciones
+prestamo_0001,PRE-0001,alumno_aitor_tilla,libro_quijote,2026-09-10,2026-09-20,
+prestamo_0002,PRE-0002,alumno_lola_mento,libro_calculo,2026-10-01,2026-10-14,Devuelto en buen estado
+prestamo_0003,PRE-0003,alumno_susana_torio,libro_bases_datos,2026-10-15,2026-10-30,
+prestamo_0004,PRE-0004,alumno_andres_trozado,libro_redes,2026-11-02,2026-11-25,Devuelto fuera de plazo
+prestamo_0005,PRE-0005,alumno_igor_dito,libro_diccionario,2026-11-10,,
+prestamo_0006,PRE-0006,alumno_ana_conda,libro_python,2026-11-15,,Avisado por correo del retraso
+prestamo_0007,PRE-0007,alumno_rosa_melcacho,libro_cien_anios,2026-11-28,,
+prestamo_0008,PRE-0008,alumno_elsa_capunta,libro_algoritmos,2026-12-01,,
+prestamo_0009,PRE-0009,alumno_elvis_teck,libro_quijote,2026-12-03,,
+prestamo_0010,PRE-0010,alumno_mario_neta,libro_atlas,2026-12-05,,

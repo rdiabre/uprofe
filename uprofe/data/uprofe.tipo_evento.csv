@@ -1,0 +1,7 @@
+id,sCodigoEvento,sTipoEvento
+tipo_evento_conferencia,CONF,Conferencia
+tipo_evento_taller,TALL,Taller
+tipo_evento_jornada,JORN,Jornada
+tipo_evento_seminario,SEM,Seminario
+tipo_evento_charla,CHAR,Charla
+tipo_evento_hackathon,HACK,Hackathon

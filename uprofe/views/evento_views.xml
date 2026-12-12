@@ -6,6 +6,9 @@
         <field name="model">uprofe.evento</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_confirmar_inscripciones" string="Confirmar inscripciones pendientes" type="object"/>
+                </header>
                 <sheet>
                     <div class="oe_title">
                         <h1>
@@ -30,7 +33,7 @@
                         <page string="Inscripciones">
                             <field name="inscripcion_ids">
                                 <list editable="bottom">
-                                    <!-- <field name="persona_id"/> -->
+                                    <field name="alumno_id"/>
                                     <field name="estado"/>
                                     <field name="asiste"/>
                                     <field name="fecha_inscripcion"/>
@@ -89,11 +92,57 @@
         </field>
     </record>
 
+    <record id="view_evento_search" model="ir.ui.view">
+        <field name="name">uprofe.evento.search</field>
+        <field name="model">uprofe.evento</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sTitulo"/>
+                <field name="sCodEvento"/>
+                <field name="tipo_evento_id"/>
+                <field name="dFecha"/>
+                <filter string="Próximos" name="proximos" domain="[('dFecha', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Celebrados" name="celebrados" domain="[('dFecha', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="Con inscripciones" name="con_inscripciones" domain="[('inscripcion_ids', '!=', False)]"/>
+                <filter string="Sin inscripciones" name="sin_inscripciones" domain="[('inscripcion_ids', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Tipo de evento" name="group_tipo" context="{'group_by': 'tipo_evento_id'}"/>
+                    <filter string="Mes" name="group_mes" context="{'group_by': 'dFecha:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_evento_calendar" model="ir.ui.view">
+        <field name="name">uprofe.evento.calendar</field>
+        <field name="model">uprofe.evento</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendario de Eventos" date_start="dFecha" color="tipo_evento_id" mode="month">
+                <field name="sCodEvento"/>
+                <field name="tipo_evento_id"/>
+                <field name="fHoraIni" widget="float_time"/>
+                <field name="iAforo"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_evento_graph" model="ir.ui.view">
+        <field name="name">uprofe.evento.graph</field>
+        <field name="model">uprofe.evento</field>
+        <field name="arch" type="xml">
+            <graph string="Aforo por mes">
+                <field name="dFecha" interval="month"/>
+                <field name="iAforo" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
     <!-- ACCIÓN -->
     <record id="action_uprofe_evento" model="ir.actions.act_window">
         <field name="name">Eventos</field>
         <field name="res_model">uprofe.evento</field>
-        <field name="view_mode">list,kanban,form</field>
+        <field name="view_mode">list,kanban,calendar,graph,form</field>
     </record>
 
     <!-- MENÚ -->
