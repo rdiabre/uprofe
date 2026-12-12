@@ -25,8 +25,9 @@ class Alumno(models.Model):
     persona_id = fields.Many2one('uprofe.persona', string="Persona", required=True, ondelete='cascade')
     sesion_ids = fields.Many2many('uprofe.sesion', string="Sesiones en las que se matricula")
     usuario_id = fields.Many2one('uprofe.usuario', string="Usuario", required=True, ondelete='restrict')
-
-    #a añadir: relaciones con expediente (y titulación a través de él)
+    prestamo_ids = fields.One2many('uprofe.prestamo', 'alumno_id', string="Préstamos de libros")
+    prestamo_equipo_ids = fields.One2many('uprofe.prestamo.equipo', 'alumno_id', string="Préstamos de equipos")
+    expediente_ids = fields.One2many('uprofe.expediente', 'alumno_id', string="Expedientes")
     iNum_sesiones = fields.Integer(string="Nº de sesiones", compute="_compute_num_sesiones")
     fHoras_matriculadas = fields.Float(string="Horas matriculadas", compute='_compute_horas_matriculadas')
 
@@ -89,6 +90,12 @@ class Alumno(models.Model):
 
     #regla 4: no se borra un alumno con trabajos finales (mensaje claro en vez del error de clave foránea)
     def unlink(self):
+        for record in self:
+            pendientes = record.prestamo_ids.filtered(lambda p: not p.dFechaDevolucion)
+            if pendientes:
+                raise models.ValidationError(f"No se puede borrar a {record.name}: tiene {len(pendientes)} préstamos sin devolver.")
+            if record.expediente_ids:
+                raise models.ValidationError(f"No se puede borrar a {record.name}: tiene {len(record.expediente_ids)} expediente(s).")
         trabajos = self.env['uprofe.trabajo_final'].search([('alumno_id', 'in', self.ids)])
         if trabajos:
             raise models.ValidationError(

@@ -4,14 +4,14 @@
         <field name="model">uprofe.alumno</field>
         <field name="arch" type="xml">
             <list>
-                <field name="sDni"/>
-                <field name="name" string="Nombre"/>
-                <field name="sApellidos"/>
-                <field name="email" string="Correo electrónico"/>
-                <field name="usuario_id"/>
-                <field name="dtFechaIngreso"/>
-                <field name="iCursoActual"/>
-                <field name="iNum_sesiones"/>
+                <field name="sDni" />
+                <field name="name" string="Nombre" />
+                <field name="sApellidos" />
+                <field name="email" string="Correo electrónico" />
+                <field name="usuario_id" />
+                <field name="dtFechaIngreso" />
+                <field name="iCursoActual" />
+                <field name="iNum_sesiones" />
             </list>
         </field>
     </record>
@@ -25,23 +25,50 @@
                     <group>
                         <!-- Herencia de Persona -->
                         <group string="Datos personales">
-                            <!-- Si la persona ya existe, se elige aquí y se rellenan sus datos. Si no, se deja vacío y se crea al guardar -->
-                            <field name="persona_id" string="Persona existente" required="0"/>
-                            <field name="sDni"/>
-                            <field name="name" string="Nombre"/>
-                            <field name="sApellidos"/>
-                            <field name="email" string="Correo electrónico" required="1"/>
-                            <field name="phone" string="Teléfono" required="1"/>
+                            <!-- Si la persona ya existe, se elige aquí y se rellenan sus datos. Si
+                            no, se deja vacío y se crea al guardar -->
+                            <field name="persona_id" string="Persona existente" required="0" />
+                            <field name="sDni" />
+                            <field name="name" string="Nombre" />
+                            <field name="sApellidos" />
+                            <field name="email" string="Correo electrónico" required="1" />
+                            <field name="phone" string="Teléfono" required="1" />
                         </group>
                         <group string="Datos del alumno">
-                            <field name="usuario_id"/>
-                            <field name="dtFechaIngreso"/>
-                            <field name="iCursoActual"/>
-                            <field name="sesion_ids" widget="many2many_tags"/>
-                            <field name="iNum_sesiones"/>
-                            <field name="fHoras_matriculadas"/>
+                            <field name="usuario_id" />
+                            <field name="dtFechaIngreso" />
+                            <field name="iCursoActual" />
+                            <field name="sesion_ids" widget="many2many_tags" />
+                            <field name="iNum_sesiones" />
+                            <field name="fHoras_matriculadas" />
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Expedientes" name="expedientes">
+                            <field name="expediente_ids" readonly="1">
+                                <list>
+                                    <field name="iNum_expediente" />
+                                    <field name="titulacion_id" />
+                                    <field name="dFecha_apertura" />
+                                    <field name="fCreditos_superados" />
+                                    <field name="fProgreso" widget="progressbar" />
+                                    <field name="fNota_media" />
+                                    <field name="selEstado" widget="badge" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Préstamos de libros" name="prestamos">
+                            <field name="prestamo_ids" readonly="1">
+                                <list>
+                                    <field name="sNumPrestamo" />
+                                    <field name="libro_id" />
+                                    <field name="dFechaPrestamo" />
+                                    <field name="dFechaLimite" />
+                                    <field name="estado" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
@@ -52,13 +79,14 @@
         <field name="model">uprofe.alumno</field>
         <field name="arch" type="xml">
             <search>
-                <field name="name" string="Nombre"/>
-                <field name="sApellidos"/>
-                <field name="sDni"/>
-                <field name="usuario_id"/>
-                <field name="iCursoActual"/>
+                <field name="name" string="Nombre" />
+                <field name="sApellidos" />
+                <field name="sDni" />
+                <field name="usuario_id" />
+                <field name="iCursoActual" />
                 <group string="Agrupar por">
-                    <filter name="group_curso_actual" string="Curso actual" context="{'group_by': 'iCursoActual'}"/>
+                    <filter name="group_curso_actual" string="Curso actual"
+                        context="{'group_by': 'iCursoActual'}" />
                 </group>
             </search>
         </field>
