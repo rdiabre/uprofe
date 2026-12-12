@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Datos de prueba del apartado académico (Paco): planes de estudio, espacios, tribunales, trabajos finales y
+         defensas. Sirven para ver el widget uprofe_insignia_nota (hay notas de cada tramo y también "sin calificar")
+         y el panel académico (KPIs, trabajos por titulación y próximas defensas sin calificar).
+         Reutilizan alumnos, profesores y titulaciones que ya crean datos_prueba_docencia.xml y uprofe.titulacion.csv,
+         y el edificio de datos_prueba_investigacion.xml: este archivo va DESPUÉS de esos en el __manifest__.
+         Las defensas "próximas" usan fechas relativas a hoy (eval) para que el panel siempre tenga defensas futuras y
+         una de ellas sea hoy. noupdate="1": se crean al instalar y después no se vuelven a escribir. -->
+    <data noupdate="1">
+
+        <!-- ============ Planes de estudio ============ -->
+        <!-- Curso 2025/2026 (histórico): los trabajos ya defendidos -->
+        <record id="acad_plan_giisi_2526" model="uprofe.plan_estudio">
+            <field name="titulacion_id" ref="titulacion_giisi"/>
+            <field name="sCurso_academico">2025/2026</field>
+        </record>
+        <record id="acad_plan_gade_2526" model="uprofe.plan_estudio">
+            <field name="titulacion_id" ref="titulacion_gade"/>
+            <field name="sCurso_academico">2025/2026</field>
+        </record>
+        <record id="acad_plan_gder_2526" model="uprofe.plan_estudio">
+            <field name="titulacion_id" ref="titulacion_gder"/>
+            <field name="sCurso_academico">2025/2026</field>
+        </record>
+        <!-- Curso 2026/2027 (actual): los trabajos con defensa próxima -->
+        <record id="acad_plan_giisi_2627" model="uprofe.plan_estudio">
+            <field name="titulacion_id" ref="titulacion_giisi"/>
+            <field name="sCurso_academico">2026/2027</field>
+        </record>
+        <record id="acad_plan_gade_2627" model="uprofe.plan_estudio">
+            <field name="titulacion_id" ref="titulacion_gade"/>
+            <field name="sCurso_academico">2026/2027</field>
+        </record>
+        <record id="acad_plan_gder_2627" model="uprofe.plan_estudio">
+            <field name="titulacion_id" ref="titulacion_gder"/>
+            <field name="sCurso_academico">2026/2027</field>
+        </record>
+        <record id="acad_plan_gbiot_2627" model="uprofe.plan_estudio">
+            <field name="titulacion_id" ref="titulacion_gbiot"/>
+            <field name="sCurso_academico">2026/2027</field>
+        </record>
+
+        <!-- ============ Espacios donde se defiende ============ -->
+        <record id="acad_espacio_01" model="uprofe.espacio">
+            <field name="sCod_espacio">SALA-DEF-01</field>
+            <field name="iCapacidad">40</field>
+            <field name="iPlanta">0</field>
+            <field name="edificio_id" ref="edificio_pru_01"/>
+        </record>
+        <record id="acad_espacio_02" model="uprofe.espacio">
+            <field name="sCod_espacio">SALA-DEF-02</field>
+            <field name="iCapacidad">30</field>
+            <field name="iPlanta">1</field>
+            <field name="edificio_id" ref="edificio_pru_01"/>
+        </record>
+        <record id="acad_espacio_03" model="uprofe.espacio">
+            <field name="sCod_espacio">SALA-DEF-03</field>
+            <field name="iCapacidad">25</field>
+            <field name="iPlanta">1</field>
+            <field name="edificio_id" ref="edificio_pru_01"/>
+        </record>
+
+        <!-- ============ Tribunales ============
+             Los tres tienen profesores distintos entre sí (así nunca coinciden dos defensas del mismo miembro) y ninguno
+             incluye al tutor de los trabajos que juzga: Dolores, Alan y Elena son los únicos tutores internos.
+             El 03 lo forman Dolores y Alan, por eso solo juzga trabajos tutorizados por Elena. -->
+        <record id="acad_tribunal_01" model="uprofe.tribunal_tf">
+            <field name="sNum_tribunal">TRIB-2026-01</field>
+            <field name="dFecha_constitucion">2026-06-01</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_armando_esteban'), ref('profesor_zoila_vaca'), ref('profesor_aquiles_bailo')])]"/>
+        </record>
+        <record id="acad_tribunal_02" model="uprofe.tribunal_tf">
+            <field name="sNum_tribunal">TRIB-2026-02</field>
+            <field name="dFecha_constitucion">2026-06-02</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_estela_gartija'), ref('profesor_benito_camelo'), ref('profesor_encarna_vales')])]"/>
+        </record>
+        <record id="acad_tribunal_03" model="uprofe.tribunal_tf">
+            <field name="sNum_tribunal">TRIB-2026-03</field>
+            <field name="dFecha_constitucion">2026-11-02</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_luz_cuesta'), ref('profesor_dolores_fuertes'), ref('profesor_alan_brito')])]"/>
+        </record>
+
+        <!-- ============ Trabajos finales: curso 2025/2026 (ya defendidos) ============
+             Se crean con nota 0 y se califican más abajo, cuando su defensa ya existe y está calificada
+             (la regla de trabajo_final no deja poner nota antes). -->
+        <record id="acad_tf_2526_001" model="uprofe.trabajo_final">
+            <field name="sNum_tf">TF-2526-001</field>
+            <field name="sTitulo">Sistema de recomendación de optativas con aprendizaje automático</field>
+            <field name="sResumen">Diseño e implementación de un recomendador que sugiere asignaturas optativas a partir del historial académico del alumnado.</field>
+            <field name="sCurso_academico">2025/2026</field>
+            <field name="plan_estudio_id" ref="acad_plan_giisi_2526"/>
+            <field name="alumno_id" ref="alumno_aitor_tilla"/>
+            <field name="profesor_id" ref="profesor_dolores_fuertes"/>
+        </record>
+        <record id="acad_tf_2526_002" model="uprofe.trabajo_final">
+            <field name="sNum_tf">TF-2526-002</field>
+            <field name="sTitulo">Plataforma web para la gestión de turnos de laboratorio</field>
+            <field name="sResumen">Aplicación web que permite reservar puestos y franjas horarias en los laboratorios de prácticas.</field>
+            <field name="sCurso_academico">2025/2026</field>
+            <field name="plan_estudio_id" ref="acad_plan_giisi_2526"/>
+            <field name="alumno_id" ref="alumno_lola_mento"/>
+            <field name="profesor_id" ref="profesor_alan_brito"/>
+        </record>
+        <record id="acad_tf_2526_003" model="uprofe.trabajo_final">
+            <field name="sNum_tf">TF-2526-003</field>
+            <field name="sTitulo">Análisis de rendimiento de bases de datos NoSQL en entornos distribuidos</field>
+            <field name="sResumen">Comparativa experimental de varios motores NoSQL con cargas de lectura y escritura.</field>
+            <field name="sCurso_academico">2025/2026</field>
+            <field name="plan_estudio_id" ref="acad_plan_giisi_2526"/>
+            <field name="alumno_id" ref="alumno_susana_torio"/>
+            <field name="profesor_id" ref="profesor_elena_nito"/>
+        </record>
+        <record id="acad_tf_2526_004" model="uprofe.trabajo_final">
+            <field name="sNum_tf">TF-2526-004</field>
+            <field name="sTitulo">Plan de marketing digital para una pyme agroalimentaria</field>
+            <field name="sResumen">Estudio de mercado y propuesta de estrategia de comunicación en redes sociales.</field>
+            <field name="sCurso_academico">2025/2026</field>
+            <field name="plan_estudio_id" ref="acad_plan_gade_2526"/>
+            <field name="alumno_id" ref="alumno_andres_trozado"/>
+            <field name="profesor_id" ref="profesor_dolores_fuertes"/>
+        </record>
+        <record id="acad_tf_2526_005" model="uprofe.trabajo_final">
+            <field name="sNum_tf">TF-2526-005</field>
+            <field name="sTitulo">Viabilidad financiera de una empresa de base tecnológica</field>
+            <field name="sResumen">Análisis de costes, ingresos y punto de equilibrio de una startup en fase inicial.</field>
+            <field name="sCurso_academico">2025/2026</field>
+            <field name="plan_estudio_id" ref="acad_plan_gade_2526"/>
+            <field name="alumno_id" ref="alumno_igor_dito"/>
+            <field name="profesor_id" ref="profesor_alan_brito"/>
+        </record>
+        <record id="acad_tf_2526_006" model="uprofe.trabajo_final">
+            <field name="sNum_tf">TF-2526-006</field>
+            <field name="sTitulo">La protección de datos personales en la administración electrónica</field>
+            <field name="sResumen">Estudio jurídico del tratamiento de datos en los servicios públicos digitales.</field>
+            <field name="sCurso_academico">2025/2026</field>
+            <field name="plan_estudio_id" ref="acad_plan_gder_2526"/>
+            <field name="alumno_id" ref="alumno_ana_conda"/>
+            <field name="profesor_id" ref="profesor_elena_nito"/>
+        </record>
+
+        <!-- ============ Trabajos finales: curso 2026/2027 (defensa próxima) ============ -->
+        <record id="acad_tf_2627_001" model="uprofe.trabajo_final">
+            <field name="sNum_tf">TF-2627-001</field>
+            <field name="sTitulo">Aplicación móvil para el seguimiento de la actividad física del alumnado</field>
+            <field name="sResumen">App multiplataforma que registra la actividad diaria y propone retos semanales.</field>
+            <field name="sCurso_academico">2026/2027</field>
+            <field name="plan_estudio_id" ref="acad_plan_giisi_2627"/>
+            <field name="alumno_id" ref="alumno_rosa_melcacho"/>
+            <field name="profesor_id" ref="profesor_dolores_fuertes"/>
+        </record>
+        <record id="acad_tf_2627_002" model="uprofe.trabajo_final">
+            <field name="sNum_tf">TF-2627-002</field>
+            <field name="sTitulo">Impacto de la economía circular en la gestión de pequeñas empresas</field>
+            <field name="sResumen">Casos prácticos de adopción de modelos circulares y su efecto en los costes.</field>
+            <field name="sCurso_academico">2026/2027</field>
+            <field name="plan_estudio_id" ref="acad_plan_gade_2627"/>
+            <field name="alumno_id" ref="alumno_elsa_capunta"/>
+            <field name="profesor_id" ref="profesor_alan_brito"/>
+        </record>
+        <record id="acad_tf_2627_003" model="uprofe.trabajo_final">
+            <field name="sTitulo">Responsabilidad civil derivada del uso de sistemas de inteligencia artificial</field>
+            <field name="sNum_tf">TF-2627-003</field>
+            <field name="sResumen">Análisis de la normativa europea y de la jurisprudencia reciente.</field>
+            <field name="sCurso_academico">2026/2027</field>
+            <field name="plan_estudio_id" ref="acad_plan_gder_2627"/>
+            <field name="alumno_id" ref="alumno_elvis_teck"/>
+            <field name="profesor_id" ref="profesor_elena_nito"/>
+        </record>
+        <record id="acad_tf_2627_004" model="uprofe.trabajo_final">
+            <field name="sNum_tf">TF-2627-004</field>
+            <field name="sTitulo">Optimización del cultivo de microalgas para la producción de biocombustibles</field>
+            <field name="sResumen">Ensayos de laboratorio sobre condiciones de luz y nutrientes.</field>
+            <field name="sCurso_academico">2026/2027</field>
+            <field name="plan_estudio_id" ref="acad_plan_gbiot_2627"/>
+            <field name="alumno_id" ref="alumno_mario_neta"/>
+            <field name="profesor_id" ref="profesor_dolores_fuertes"/>
+        </record>
+
+        <!-- ============ Defensas ya celebradas y calificadas (2025/2026) ============ -->
+        <record id="acad_defensa_2526_001" model="uprofe.defensa_tf">
+            <field name="sNum_defensa">DEF-2526-001</field>
+            <field name="dFecha">2026-06-17</field>
+            <field name="fHora">10.0</field>
+            <field name="fCalificacion">9.5</field>
+            <field name="trabajo_final_id" ref="acad_tf_2526_001"/>
+            <field name="tribunal_tf_id" ref="acad_tribunal_01"/>
+            <field name="espacio_id" ref="acad_espacio_01"/>
+        </record>
+        <record id="acad_defensa_2526_002" model="uprofe.defensa_tf">
+            <field name="sNum_defensa">DEF-2526-002</field>
+            <field name="dFecha">2026-06-17</field>
+            <field name="fHora">12.0</field>
+            <field name="fCalificacion">8.3</field>
+            <field name="trabajo_final_id" ref="acad_tf_2526_002"/>
+            <field name="tribunal_tf_id" ref="acad_tribunal_02"/>
+            <field name="espacio_id" ref="acad_espacio_02"/>
+        </record>
+        <record id="acad_defensa_2526_003" model="uprofe.defensa_tf">
+            <field name="sNum_defensa">DEF-2526-003</field>
+            <field name="dFecha">2026-06-18</field>
+            <field name="fHora">10.0</field>
+            <field name="fCalificacion">6.4</field>
+            <field name="trabajo_final_id" ref="acad_tf_2526_003"/>
+            <field name="tribunal_tf_id" ref="acad_tribunal_01"/>
+            <field name="espacio_id" ref="acad_espacio_01"/>
+        </record>
+        <record id="acad_defensa_2526_004" model="uprofe.defensa_tf">
+            <field name="sNum_defensa">DEF-2526-004</field>
+            <field name="dFecha">2026-06-18</field>
+            <field name="fHora">12.0</field>
+            <field name="fCalificacion">4.2</field>
+            <field name="trabajo_final_id" ref="acad_tf_2526_004"/>
+            <field name="tribunal_tf_id" ref="acad_tribunal_02"/>
+            <field name="espacio_id" ref="acad_espacio_02"/>
+        </record>
+        <record id="acad_defensa_2526_005" model="uprofe.defensa_tf">
+            <field name="sNum_defensa">DEF-2526-005</field>
+            <field name="dFecha">2026-07-08</field>
+            <field name="fHora">9.5</field>
+            <field name="fCalificacion">7.4</field>
+            <field name="trabajo_final_id" ref="acad_tf_2526_005"/>
+            <field name="tribunal_tf_id" ref="acad_tribunal_01"/>
+            <field name="espacio_id" ref="acad_espacio_01"/>
+        </record>
+        <record id="acad_defensa_2526_006" model="uprofe.defensa_tf">
+            <field name="sNum_defensa">DEF-2526-006</field>
+            <field name="dFecha">2026-07-09</field>
+            <field name="fHora">11.0</field>
+            <field name="fCalificacion">9.2</field>
+            <field name="trabajo_final_id" ref="acad_tf_2526_006"/>
+            <field name="tribunal_tf_id" ref="acad_tribunal_02"/>
+            <field name="espacio_id" ref="acad_espacio_03"/>
+        </record>
+
+        <!-- Ahora que sus defensas están calificadas, se califican los trabajos (un registro con el mismo id actualiza el anterior).
+             Hay un trabajo de cada tramo del widget: suspenso (<5), aprobado (<7), notable (<9) y sobresaliente (>=9) -->
+        <record id="acad_tf_2526_001" model="uprofe.trabajo_final">
+            <field name="fCalificacion">9.6</field>
+        </record>
+        <record id="acad_tf_2526_002" model="uprofe.trabajo_final">
+            <field name="fCalificacion">8.1</field>
+        </record>
+        <record id="acad_tf_2526_003" model="uprofe.trabajo_final">
+            <field name="fCalificacion">6.5</field>
+        </record>
+        <record id="acad_tf_2526_004" model="uprofe.trabajo_final">
+            <field name="fCalificacion">4.0</field>
+        </record>
+        <record id="acad_tf_2526_005" model="uprofe.trabajo_final">
+            <field name="fCalificacion">7.5</field>
+        </record>
+        <record id="acad_tf_2526_006" model="uprofe.trabajo_final">
+            <field name="fCalificacion">9.1</field>
+        </record>
+
+        <!-- ============ Defensas próximas, sin calificar (fechas relativas a hoy) ============
+             Aparecen en "Próximas defensas sin calificar" del panel; la primera es hoy y muestra la insignia "Hoy" -->
+        <record id="acad_defensa_2627_001" model="uprofe.defensa_tf">
+            <field name="sNum_defensa">DEF-2627-001</field>
+            <field name="dFecha" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="fHora">10.0</field>
+            <field name="trabajo_final_id" ref="acad_tf_2627_001"/>
+            <field name="tribunal_tf_id" ref="acad_tribunal_01"/>
+            <field name="espacio_id" ref="acad_espacio_01"/>
+        </record>
+        <record id="acad_defensa_2627_002" model="uprofe.defensa_tf">
+            <field name="sNum_defensa">DEF-2627-002</field>
+            <field name="dFecha" eval="(DateTime.today() + timedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="fHora">11.5</field>
+            <field name="trabajo_final_id" ref="acad_tf_2627_002"/>
+            <field name="tribunal_tf_id" ref="acad_tribunal_02"/>
+            <field name="espacio_id" ref="acad_espacio_02"/>
+        </record>
+        <record id="acad_defensa_2627_003" model="uprofe.defensa_tf">
+            <field name="sNum_defensa">DEF-2627-003</field>
+            <field name="dFecha" eval="(DateTime.today() + timedelta(days=6)).strftime('%Y-%m-%d')"/>
+            <field name="fHora">16.0</field>
+            <field name="trabajo_final_id" ref="acad_tf_2627_003"/>
+            <field name="tribunal_tf_id" ref="acad_tribunal_03"/>
+            <field name="espacio_id" ref="acad_espacio_03"/>
+        </record>
+        <record id="acad_defensa_2627_004" model="uprofe.defensa_tf">
+            <field name="sNum_defensa">DEF-2627-004</field>
+            <field name="dFecha" eval="(DateTime.today() + timedelta(days=10)).strftime('%Y-%m-%d')"/>
+            <field name="fHora">9.5</field>
+            <field name="trabajo_final_id" ref="acad_tf_2627_004"/>
+            <field name="tribunal_tf_id" ref="acad_tribunal_01"/>
+            <field name="espacio_id" ref="acad_espacio_01"/>
+        </record>
+
+    </data>
+</odoo>

@@ -78,6 +78,8 @@ Descripción del módulo
         'data/datos_prueba_tasas.xml',
         'data/datos_prueba_encuestas.xml',
         'data/uprofe.aula.csv',
+        #datos prueba paco: apartado trabajos finales
+        'data/datos_prueba_academico.xml',
         #Informes
         'reports/reports.xml',
         'reports/financiacion_report.xml',
