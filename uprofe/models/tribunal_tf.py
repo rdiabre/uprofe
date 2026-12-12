@@ -127,3 +127,20 @@ class TribunalTF(models.Model):
     def _onchange_num_tribunal(self):
         if self.sNum_tribunal:
             self.sNum_tribunal = self.sNum_tribunal.replace(' ', '').upper()
+
+      #regla: la fecha de constitución no puede ser posterior a la de ninguna de sus defensas
+    @api.constrains('dFecha_constitucion')
+    def _check_constitucion_vs_defensas(self):
+        for record in self:
+            for defensa in record.defensa_tf_ids:
+                if defensa.dFecha < record.dFecha_constitucion:
+                    raise models.ValidationError(
+                        f"El tribunal {record.sNum_tribunal} no puede constituirse después de la defensa {defensa.sNum_defensa}.")
+
+    #regla: no se borra un tribunal con defensas (mensaje claro en vez del error de clave foránea)
+    def unlink(self):
+        for record in self:
+            if record.defensa_tf_ids:
+                raise models.ValidationError(
+                    f"No se puede borrar el tribunal {record.sNum_tribunal}: tiene {len(record.defensa_tf_ids)} defensas.")
+        return super().unlink()

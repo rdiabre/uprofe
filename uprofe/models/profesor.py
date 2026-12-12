@@ -71,4 +71,13 @@ class Profesor(models.Model):
     def _onchange_despacho(self):
         if self.sDespacho:
             self.sDespacho = self.sDespacho.strip()
-            
+
+    #soy paco, meto esto aquí para mi modelo de tribunal_tf
+    def unlink(self):
+        #un profesor que está en un tribunal no se borra sin antes sustituirlo
+        tribunales = self.env['uprofe.tribunal_tf'].search([('profesor_ids', 'in', self.ids)])
+        if tribunales:
+            raise models.ValidationError(
+                f"No se puede borrar: pertenece a los tribunales {', '.join(tribunales.mapped('sNum_tribunal'))}. "
+                f"Sustitúyelo primero en cada uno de ellos.")
+        return super().unlink()
