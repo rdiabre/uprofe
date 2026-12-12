@@ -140,3 +140,40 @@ class DefensaTF(models.Model):
     def _onchange_num_defensa(self):
         if self.sNum_defensa:
             self.sNum_defensa = self.sNum_defensa.replace(' ', '').upper()
+
+    #regla: la defensa no puede ser anterior a la constitución de su tribunal
+    @api.constrains('dFecha', 'tribunal_tf_id')
+    def _check_fecha_vs_tribunal(self):
+        for record in self:
+            if record.dFecha and record.dFecha < record.tribunal_tf_id.dFecha_constitucion:
+                raise models.ValidationError(
+                    f"La defensa no puede ser antes de que se constituyera el tribunal ({record.tribunal_tf_id.dFecha_constitucion}).")
+
+    #regla: la defensa cae dentro del curso del trabajo: del 1 de septiembre de su inicio al 30 de septiembre de su fin
+    #(el mes de septiembre se deja para la convocatoria extraordinaria)
+    @api.constrains('dFecha', 'trabajo_final_id')
+    def _check_fecha_vs_curso(self):
+        for record in self:
+            curso = record.trabajo_final_id.sCurso_academico
+            if record.dFecha and curso:
+                inicio, fin = (int(a) for a in curso.split('/'))
+                if not date(inicio, 9, 1) <= record.dFecha <= date(fin, 9, 30):
+                    raise models.ValidationError(
+                        f"La defensa debe ser entre el 1/9/{inicio} y el 30/9/{fin}, que es el curso {curso} del trabajo.")
+
+    #regla: una defensa calificada es el acta: no se cambian ni el trabajo, ni el tribunal, ni el lugar, ni el día
+    def write(self, vals):
+        bloqueados = ('trabajo_final_id', 'tribunal_tf_id', 'espacio_id', 'dFecha', 'fHora')
+        if any(campo in vals for campo in bloqueados):
+            for record in self.filtered('fCalificacion'):
+                raise models.ValidationError(
+                    f"La defensa {record.sNum_defensa} ya está calificada y no se puede modificar.")
+        return super().write(vals)
+
+    #regla: tampoco se borra una defensa calificada
+    def unlink(self):
+        calificadas = self.filtered('fCalificacion')
+        if calificadas:
+            raise models.ValidationError(
+                f"No se pueden borrar las defensas calificadas: {', '.join(calificadas.mapped('sNum_defensa'))}.")
+        return super().unlink()
