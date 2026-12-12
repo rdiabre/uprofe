@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.FinFormulario" owl="1">
+        <div class="card mb-3 border-success">
+            <div class="card-header fw-bold" t-esc="titulo"/>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Código</label>
+                        <input type="text" class="form-control" t-ref="codigo" placeholder="Ej.: FIN-010"
+                               t-att-value="state.form.name"
+                               t-on-input="(ev) => this.cambiarTexto('name', ev)"/>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Importe (€)</label>
+                        <input type="number" min="0.01" step="0.01" class="form-control text-end"
+                               t-att-value="state.form.fImporte"
+                               t-on-input="(ev) => this.cambiarNumero('fImporte', ev)"/>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Fecha de concesión</label>
+                        <input type="date" class="form-control"
+                               t-att-value="state.form.dFecha_concesion"
+                               t-on-input="(ev) => this.cambiarTexto('dFecha_concesion', ev)"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Proyecto de investigación</label>
+                        <select class="form-select" t-on-change="(ev) => this.cambiarNumero('proyecto_investigacion_id', ev)">
+                            <option t-foreach="props.proyectos" t-as="p" t-key="p.id" t-att-value="p.id"
+                                    t-att-selected="p.id === state.form.proyecto_investigacion_id">
+                                <t t-esc="p.name"/> · <t t-esc="p.sTitulo"/>
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Empresa financiadora</label>
+                        <select class="form-select" t-on-change="(ev) => this.cambiarNumero('empresa_id', ev)">
+                            <option t-foreach="props.empresas" t-as="e" t-key="e.id" t-att-value="e.id"
+                                    t-att-selected="e.id === state.form.empresa_id">
+                                <t t-esc="e.name"/>
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer text-end">
+                <button class="btn btn-secondary me-2" t-on-click="() => this.props.onCancelar()">Cancelar</button>
+                <button class="btn btn-primary" t-on-click="guardar" t-att-disabled="!esValido or state.guardando">Guardar</button>
+            </div>
+        </div>
+    </t>
+</templates>

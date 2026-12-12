@@ -55,6 +55,7 @@
     <menuitem name="Grupos de investigación" id="grupo_inv_menu" parent="menu_investigacion" groups="group_uprofe_manager" action="grupo_inv_list_action"/>
     <menuitem name="Proyectos de investigación" id="proyecto_investigacion_menu" parent="menu_investigacion" groups="group_uprofe_manager" action="proyecto_investigacion_list_action"/>
     <menuitem name="Financiaciones" id="financiacion_menu" parent="menu_investigacion" groups="group_uprofe_manager" action="financiacion_list_action"/>
+    <menuitem name="Gestor de financiaciones" id="financiacion_owl_menu" parent="menu_investigacion" groups="group_uprofe_manager" action="action_owl_gestor_financiaciones"/>
     <menuitem name="Publicaciones" id="menu_publicaciones" parent="menu_investigacion" groups="group_uprofe_manager" sequence="5"/>
     <menuitem name="Artículos" id="articulo_menu" parent="menu_publicaciones" groups="group_uprofe_manager" action="articulo_list_action"/>
     <menuitem name="Aportaciones a congreso" id="congreso_menu" parent="menu_publicaciones" groups="group_uprofe_manager" action="congreso_list_action"/>
