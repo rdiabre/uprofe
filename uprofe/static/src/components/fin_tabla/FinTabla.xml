@@ -9,7 +9,7 @@
                         <th>Proyecto</th>
                         <th>Empresa financiadora</th>
                         <th>Concesión</th>
-                        <th class="col-importe">Importe (editable)</th>
+                        <th class="col-importe">Importe</th>
                         <th class="text-end">Acciones</th>
                     </tr>
                 </thead>
