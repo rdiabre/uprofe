@@ -1,0 +1,705 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <data noupdate="1">
+    <record id="empresa_practicas_demo_01" model="uprofe.empresa">
+      <field name="name">Nexo Digital </field>
+      <field name="sCif">B87000001</field>
+      <field name="sNombre_sector">Desarrollo de software</field>
+      <field name="sEmail">empresa.practicas1@example.com</field>
+      <field name="direccion_id" ref="direccion_prueba_01"/>
+    </record>
+    <record id="persona_tutor_practicas_demo_01" model="uprofe.persona">
+      <field name="name">Lucía</field>
+      <field name="sApellidos">Ramos Vega</field>
+      <field name="sDni">48020001A</field>
+      <field name="email">tutor.practicas1@example.com</field>
+      <field name="phone">690870001</field>
+      <field name="direccion_id" ref="direccion_prueba_01"/>
+    </record>
+    <record id="tutor_externo_demo_01" model="uprofe.tutor_externo">
+      <field name="persona_id" ref="persona_tutor_practicas_demo_01"/>
+    </record>
+    <record id="convenio_empresa_demo_01" model="uprofe.convenio_empresa">
+      <field name="name">CONV-DEMO-2026-01</field>
+      <field name="dFecha_firma">2026-09-01</field>
+      <field name="dFecha_expiracion">2027-08-31</field>
+      <field name="estado_convenio_id" ref="estado_convenio_vigente"/>
+    </record>
+    <record id="oferta_practicas_demo_01" model="uprofe.oferta_practica">
+      <field name="iNum_oferta">8701</field>
+      <field name="name">Desarrollo de aplicaciones web - 01</field>
+      <field name="sDescripcion">Oferta ficticia para probar la gestión de prácticas y sus filtros.</field>
+      <field name="iPlazas_disp">2</field>
+      <field name="fRemuneracion">425</field>
+      <field name="iHoras">300</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="sEstado">abierta</field>
+      <field name="empresa_id" ref="empresa_practicas_demo_01"/>
+      <field name="convenio_id" ref="convenio_empresa_demo_01"/>
+    </record>
+    <record id="solicitud_practicas_demo_01" model="uprofe.solicitud">
+      <field name="name">SOL-2026-871</field>
+      <field name="dFechaSolicitud">2026-10-01</field>
+      <field name="sObservaciones">Solicitud ficticia para un acuerdo de prácticas de demostración.</field>
+      <field name="tipo_solicitud_id" ref="tipo_sol_practicas"/>
+      <field name="estado_solicitud_id" ref="estado_sol_aceptada"/>
+    </record>
+    <record id="acuerdo_practicas_demo_01" model="uprofe.acuerdo">
+      <field name="name">ACU-DEMO-2026-01</field>
+      <field name="dFecha_firma">2026-10-15</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="alumno_id" ref="alumno_aitor_tilla"/>
+      <field name="tutor_interno_id" ref="profesor_dolores_fuertes"/>
+      <field name="solicitud_id" ref="solicitud_practicas_demo_01"/>
+      <field name="estado_acuerdo_id" ref="estado_acuerdo_firmado"/>
+    </record>
+    <record id="empresa_practicas_demo_02" model="uprofe.empresa">
+      <field name="name">Sur Analítica </field>
+      <field name="sCif">B87000002</field>
+      <field name="sNombre_sector">Análisis de datos</field>
+      <field name="sEmail">empresa.practicas2@example.com</field>
+      <field name="direccion_id" ref="direccion_prueba_02"/>
+    </record>
+    <record id="persona_tutor_practicas_demo_02" model="uprofe.persona">
+      <field name="name">Marcos</field>
+      <field name="sApellidos">Santos Gil</field>
+      <field name="sDni">48020002G</field>
+      <field name="email">tutor.practicas2@example.com</field>
+      <field name="phone">690870002</field>
+      <field name="direccion_id" ref="direccion_prueba_02"/>
+    </record>
+    <record id="tutor_externo_demo_02" model="uprofe.tutor_externo">
+      <field name="persona_id" ref="persona_tutor_practicas_demo_02"/>
+    </record>
+    <record id="convenio_empresa_demo_02" model="uprofe.convenio_empresa">
+      <field name="name">CONV-DEMO-2026-02</field>
+      <field name="dFecha_firma">2026-09-01</field>
+      <field name="dFecha_expiracion">2027-08-31</field>
+      <field name="estado_convenio_id" ref="estado_convenio_vigente"/>
+    </record>
+    <record id="oferta_practicas_demo_02" model="uprofe.oferta_practica">
+      <field name="iNum_oferta">8702</field>
+      <field name="name">Análisis de datos universitarios - 02</field>
+      <field name="sDescripcion">Oferta ficticia para probar la gestión de prácticas y sus filtros.</field>
+      <field name="iPlazas_disp">2</field>
+      <field name="fRemuneracion">450</field>
+      <field name="iHoras">300</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="sEstado">abierta</field>
+      <field name="empresa_id" ref="empresa_practicas_demo_02"/>
+      <field name="convenio_id" ref="convenio_empresa_demo_02"/>
+    </record>
+    <record id="solicitud_practicas_demo_02" model="uprofe.solicitud">
+      <field name="name">SOL-2026-872</field>
+      <field name="dFechaSolicitud">2026-10-01</field>
+      <field name="sObservaciones">Solicitud ficticia para un acuerdo de prácticas de demostración.</field>
+      <field name="tipo_solicitud_id" ref="tipo_sol_practicas"/>
+      <field name="estado_solicitud_id" ref="estado_sol_aceptada"/>
+    </record>
+    <record id="acuerdo_practicas_demo_02" model="uprofe.acuerdo">
+      <field name="name">ACU-DEMO-2026-02</field>
+      <field name="dFecha_firma">2026-10-15</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="alumno_id" ref="alumno_lola_mento"/>
+      <field name="tutor_interno_id" ref="profesor_alan_brito"/>
+      <field name="solicitud_id" ref="solicitud_practicas_demo_02"/>
+      <field name="estado_acuerdo_id" ref="estado_acuerdo_firmado"/>
+    </record>
+    <record id="empresa_practicas_demo_03" model="uprofe.empresa">
+      <field name="name">Horizonte Software </field>
+      <field name="sCif">B87000003</field>
+      <field name="sNombre_sector">Servicios tecnológicos</field>
+      <field name="sEmail">empresa.practicas3@example.com</field>
+      <field name="direccion_id" ref="direccion_prueba_03"/>
+    </record>
+    <record id="persona_tutor_practicas_demo_03" model="uprofe.persona">
+      <field name="name">Clara</field>
+      <field name="sApellidos">Romero Díaz</field>
+      <field name="sDni">48020003M</field>
+      <field name="email">tutor.practicas3@example.com</field>
+      <field name="phone">690870003</field>
+      <field name="direccion_id" ref="direccion_prueba_03"/>
+    </record>
+    <record id="tutor_externo_demo_03" model="uprofe.tutor_externo">
+      <field name="persona_id" ref="persona_tutor_practicas_demo_03"/>
+    </record>
+    <record id="convenio_empresa_demo_03" model="uprofe.convenio_empresa">
+      <field name="name">CONV-DEMO-2026-03</field>
+      <field name="dFecha_firma">2026-09-01</field>
+      <field name="dFecha_expiracion">2027-08-31</field>
+      <field name="estado_convenio_id" ref="estado_convenio_vigente"/>
+    </record>
+    <record id="oferta_practicas_demo_03" model="uprofe.oferta_practica">
+      <field name="iNum_oferta">8703</field>
+      <field name="name">Soporte de sistemas - 03</field>
+      <field name="sDescripcion">Oferta ficticia para probar la gestión de prácticas y sus filtros.</field>
+      <field name="iPlazas_disp">0</field>
+      <field name="fRemuneracion">475</field>
+      <field name="iHoras">300</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="sEstado">completa</field>
+      <field name="empresa_id" ref="empresa_practicas_demo_03"/>
+      <field name="convenio_id" ref="convenio_empresa_demo_03"/>
+    </record>
+    <record id="solicitud_practicas_demo_03" model="uprofe.solicitud">
+      <field name="name">SOL-2026-873</field>
+      <field name="dFechaSolicitud">2026-10-01</field>
+      <field name="sObservaciones">Solicitud ficticia para un acuerdo de prácticas de demostración.</field>
+      <field name="tipo_solicitud_id" ref="tipo_sol_practicas"/>
+      <field name="estado_solicitud_id" ref="estado_sol_aceptada"/>
+    </record>
+    <record id="acuerdo_practicas_demo_03" model="uprofe.acuerdo">
+      <field name="name">ACU-DEMO-2026-03</field>
+      <field name="dFecha_firma">2026-10-15</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="alumno_id" ref="alumno_susana_torio"/>
+      <field name="tutor_interno_id" ref="profesor_elena_nito"/>
+      <field name="solicitud_id" ref="solicitud_practicas_demo_03"/>
+      <field name="estado_acuerdo_id" ref="estado_acuerdo_firmado"/>
+    </record>
+    <record id="empresa_practicas_demo_04" model="uprofe.empresa">
+      <field name="name">Red Campus </field>
+      <field name="sCif">B87000004</field>
+      <field name="sNombre_sector">Desarrollo de software</field>
+      <field name="sEmail">empresa.practicas4@example.com</field>
+      <field name="direccion_id" ref="direccion_prueba_04"/>
+    </record>
+    <record id="persona_tutor_practicas_demo_04" model="uprofe.persona">
+      <field name="name">Pablo</field>
+      <field name="sApellidos">Molina Ruiz</field>
+      <field name="sDni">48020004Y</field>
+      <field name="email">tutor.practicas4@example.com</field>
+      <field name="phone">690870004</field>
+      <field name="direccion_id" ref="direccion_prueba_04"/>
+    </record>
+    <record id="tutor_externo_demo_04" model="uprofe.tutor_externo">
+      <field name="persona_id" ref="persona_tutor_practicas_demo_04"/>
+    </record>
+    <record id="convenio_empresa_demo_04" model="uprofe.convenio_empresa">
+      <field name="name">CONV-DEMO-2026-04</field>
+      <field name="dFecha_firma">2026-09-01</field>
+      <field name="dFecha_expiracion">2027-08-31</field>
+      <field name="estado_convenio_id" ref="estado_convenio_vigente"/>
+    </record>
+    <record id="oferta_practicas_demo_04" model="uprofe.oferta_practica">
+      <field name="iNum_oferta">8704</field>
+      <field name="name">Desarrollo de aplicaciones web - 04</field>
+      <field name="sDescripcion">Oferta ficticia para probar la gestión de prácticas y sus filtros.</field>
+      <field name="iPlazas_disp">2</field>
+      <field name="fRemuneracion">500</field>
+      <field name="iHoras">300</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="sEstado">cerrada</field>
+      <field name="empresa_id" ref="empresa_practicas_demo_04"/>
+      <field name="convenio_id" ref="convenio_empresa_demo_04"/>
+    </record>
+    <record id="solicitud_practicas_demo_04" model="uprofe.solicitud">
+      <field name="name">SOL-2026-874</field>
+      <field name="dFechaSolicitud">2026-10-01</field>
+      <field name="sObservaciones">Solicitud ficticia para un acuerdo de prácticas de demostración.</field>
+      <field name="tipo_solicitud_id" ref="tipo_sol_practicas"/>
+      <field name="estado_solicitud_id" ref="estado_sol_aceptada"/>
+    </record>
+    <record id="acuerdo_practicas_demo_04" model="uprofe.acuerdo">
+      <field name="name">ACU-DEMO-2026-04</field>
+      <field name="dFecha_firma">2026-10-15</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="alumno_id" ref="alumno_andres_trozado"/>
+      <field name="tutor_interno_id" ref="profesor_armando_esteban"/>
+      <field name="solicitud_id" ref="solicitud_practicas_demo_04"/>
+      <field name="estado_acuerdo_id" ref="estado_acuerdo_firmado"/>
+    </record>
+    <record id="empresa_practicas_demo_05" model="uprofe.empresa">
+      <field name="name">Datos Abiertos</field>
+      <field name="sCif">B87000005</field>
+      <field name="sNombre_sector">Análisis de datos</field>
+      <field name="sEmail">empresa.practicas5@example.com</field>
+      <field name="direccion_id" ref="direccion_prueba_05"/>
+    </record>
+    <record id="persona_tutor_practicas_demo_05" model="uprofe.persona">
+      <field name="name">Elena</field>
+      <field name="sApellidos">Castro León</field>
+      <field name="sDni">48020005F</field>
+      <field name="email">tutor.practicas5@example.com</field>
+      <field name="phone">690870005</field>
+      <field name="direccion_id" ref="direccion_prueba_05"/>
+    </record>
+    <record id="tutor_externo_demo_05" model="uprofe.tutor_externo">
+      <field name="persona_id" ref="persona_tutor_practicas_demo_05"/>
+    </record>
+    <record id="convenio_empresa_demo_05" model="uprofe.convenio_empresa">
+      <field name="name">CONV-DEMO-2026-05</field>
+      <field name="dFecha_firma">2026-09-01</field>
+      <field name="dFecha_expiracion">2027-08-31</field>
+      <field name="estado_convenio_id" ref="estado_convenio_vigente"/>
+    </record>
+    <record id="oferta_practicas_demo_05" model="uprofe.oferta_practica">
+      <field name="iNum_oferta">8705</field>
+      <field name="name">Análisis de datos universitarios - 05</field>
+      <field name="sDescripcion">Oferta ficticia para probar la gestión de prácticas y sus filtros.</field>
+      <field name="iPlazas_disp">2</field>
+      <field name="fRemuneracion">525</field>
+      <field name="iHoras">300</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="sEstado">abierta</field>
+      <field name="empresa_id" ref="empresa_practicas_demo_05"/>
+      <field name="convenio_id" ref="convenio_empresa_demo_05"/>
+    </record>
+    <record id="solicitud_practicas_demo_05" model="uprofe.solicitud">
+      <field name="name">SOL-2026-875</field>
+      <field name="dFechaSolicitud">2026-10-01</field>
+      <field name="sObservaciones">Solicitud ficticia para un acuerdo de prácticas de demostración.</field>
+      <field name="tipo_solicitud_id" ref="tipo_sol_practicas"/>
+      <field name="estado_solicitud_id" ref="estado_sol_aceptada"/>
+    </record>
+    <record id="acuerdo_practicas_demo_05" model="uprofe.acuerdo">
+      <field name="name">ACU-DEMO-2026-05</field>
+      <field name="dFecha_firma">2026-10-15</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="alumno_id" ref="alumno_igor_dito"/>
+      <field name="tutor_interno_id" ref="profesor_zoila_vaca"/>
+      <field name="solicitud_id" ref="solicitud_practicas_demo_05"/>
+      <field name="estado_acuerdo_id" ref="estado_acuerdo_firmado"/>
+    </record>
+    <record id="empresa_practicas_demo_06" model="uprofe.empresa">
+      <field name="name">Código Verde </field>
+      <field name="sCif">B87000006</field>
+      <field name="sNombre_sector">Servicios tecnológicos</field>
+      <field name="sEmail">empresa.practicas6@example.com</field>
+      <field name="direccion_id" ref="direccion_prueba_06"/>
+    </record>
+    <record id="persona_tutor_practicas_demo_06" model="uprofe.persona">
+      <field name="name">Javier</field>
+      <field name="sApellidos">Navarro Soto</field>
+      <field name="sDni">48020006P</field>
+      <field name="email">tutor.practicas6@example.com</field>
+      <field name="phone">690870006</field>
+      <field name="direccion_id" ref="direccion_prueba_06"/>
+    </record>
+    <record id="tutor_externo_demo_06" model="uprofe.tutor_externo">
+      <field name="persona_id" ref="persona_tutor_practicas_demo_06"/>
+    </record>
+    <record id="convenio_empresa_demo_06" model="uprofe.convenio_empresa">
+      <field name="name">CONV-DEMO-2026-06</field>
+      <field name="dFecha_firma">2026-09-01</field>
+      <field name="dFecha_expiracion">2027-08-31</field>
+      <field name="estado_convenio_id" ref="estado_convenio_vigente"/>
+    </record>
+    <record id="oferta_practicas_demo_06" model="uprofe.oferta_practica">
+      <field name="iNum_oferta">8706</field>
+      <field name="name">Soporte de sistemas - 06</field>
+      <field name="sDescripcion">Oferta ficticia para probar la gestión de prácticas y sus filtros.</field>
+      <field name="iPlazas_disp">2</field>
+      <field name="fRemuneracion">550</field>
+      <field name="iHoras">300</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="sEstado">abierta</field>
+      <field name="empresa_id" ref="empresa_practicas_demo_06"/>
+      <field name="convenio_id" ref="convenio_empresa_demo_06"/>
+    </record>
+    <record id="solicitud_practicas_demo_06" model="uprofe.solicitud">
+      <field name="name">SOL-2026-876</field>
+      <field name="dFechaSolicitud">2026-10-01</field>
+      <field name="sObservaciones">Solicitud ficticia para un acuerdo de prácticas de demostración.</field>
+      <field name="tipo_solicitud_id" ref="tipo_sol_practicas"/>
+      <field name="estado_solicitud_id" ref="estado_sol_aceptada"/>
+    </record>
+    <record id="acuerdo_practicas_demo_06" model="uprofe.acuerdo">
+      <field name="name">ACU-DEMO-2026-06</field>
+      <field name="dFecha_firma">2026-10-15</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="alumno_id" ref="alumno_ana_conda"/>
+      <field name="tutor_interno_id" ref="profesor_aquiles_bailo"/>
+      <field name="solicitud_id" ref="solicitud_practicas_demo_06"/>
+      <field name="estado_acuerdo_id" ref="estado_acuerdo_firmado"/>
+    </record>
+    <record id="empresa_practicas_demo_07" model="uprofe.empresa">
+      <field name="name">Soluciones Atlas </field>
+      <field name="sCif">B87000007</field>
+      <field name="sNombre_sector">Desarrollo de software</field>
+      <field name="sEmail">empresa.practicas7@example.com</field>
+      <field name="direccion_id" ref="direccion_prueba_07"/>
+    </record>
+    <record id="persona_tutor_practicas_demo_07" model="uprofe.persona">
+      <field name="name">Marta</field>
+      <field name="sApellidos">Ortiz Cano</field>
+      <field name="sDni">48020007D</field>
+      <field name="email">tutor.practicas7@example.com</field>
+      <field name="phone">690870007</field>
+      <field name="direccion_id" ref="direccion_prueba_07"/>
+    </record>
+    <record id="tutor_externo_demo_07" model="uprofe.tutor_externo">
+      <field name="persona_id" ref="persona_tutor_practicas_demo_07"/>
+    </record>
+    <record id="convenio_empresa_demo_07" model="uprofe.convenio_empresa">
+      <field name="name">CONV-DEMO-2026-07</field>
+      <field name="dFecha_firma">2026-09-01</field>
+      <field name="dFecha_expiracion">2027-08-31</field>
+      <field name="estado_convenio_id" ref="estado_convenio_vigente"/>
+    </record>
+    <record id="oferta_practicas_demo_07" model="uprofe.oferta_practica">
+      <field name="iNum_oferta">8707</field>
+      <field name="name">Desarrollo de aplicaciones web - 07</field>
+      <field name="sDescripcion">Oferta ficticia para probar la gestión de prácticas y sus filtros.</field>
+      <field name="iPlazas_disp">0</field>
+      <field name="fRemuneracion">575</field>
+      <field name="iHoras">300</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="sEstado">completa</field>
+      <field name="empresa_id" ref="empresa_practicas_demo_07"/>
+      <field name="convenio_id" ref="convenio_empresa_demo_07"/>
+    </record>
+    <record id="solicitud_practicas_demo_07" model="uprofe.solicitud">
+      <field name="name">SOL-2026-877</field>
+      <field name="dFechaSolicitud">2026-10-01</field>
+      <field name="sObservaciones">Solicitud ficticia para un acuerdo de prácticas de demostración.</field>
+      <field name="tipo_solicitud_id" ref="tipo_sol_practicas"/>
+      <field name="estado_solicitud_id" ref="estado_sol_aceptada"/>
+    </record>
+    <record id="acuerdo_practicas_demo_07" model="uprofe.acuerdo">
+      <field name="name">ACU-DEMO-2026-07</field>
+      <field name="dFecha_firma">2026-10-15</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="alumno_id" ref="alumno_rosa_melcacho"/>
+      <field name="tutor_interno_id" ref="profesor_estela_gartija"/>
+      <field name="solicitud_id" ref="solicitud_practicas_demo_07"/>
+      <field name="estado_acuerdo_id" ref="estado_acuerdo_firmado"/>
+    </record>
+    <record id="empresa_practicas_demo_08" model="uprofe.empresa">
+      <field name="name">Laboratorio Delta </field>
+      <field name="sCif">B87000008</field>
+      <field name="sNombre_sector">Análisis de datos</field>
+      <field name="sEmail">empresa.practicas8@example.com</field>
+      <field name="direccion_id" ref="direccion_prueba_08"/>
+    </record>
+    <record id="persona_tutor_practicas_demo_08" model="uprofe.persona">
+      <field name="name">Diego</field>
+      <field name="sApellidos">Vega Ríos</field>
+      <field name="sDni">48020008X</field>
+      <field name="email">tutor.practicas8@example.com</field>
+      <field name="phone">690870008</field>
+      <field name="direccion_id" ref="direccion_prueba_08"/>
+    </record>
+    <record id="tutor_externo_demo_08" model="uprofe.tutor_externo">
+      <field name="persona_id" ref="persona_tutor_practicas_demo_08"/>
+    </record>
+    <record id="convenio_empresa_demo_08" model="uprofe.convenio_empresa">
+      <field name="name">CONV-DEMO-2026-08</field>
+      <field name="dFecha_firma">2026-09-01</field>
+      <field name="dFecha_expiracion">2027-08-31</field>
+      <field name="estado_convenio_id" ref="estado_convenio_vigente"/>
+    </record>
+    <record id="oferta_practicas_demo_08" model="uprofe.oferta_practica">
+      <field name="iNum_oferta">8708</field>
+      <field name="name">Análisis de datos universitarios - 08</field>
+      <field name="sDescripcion">Oferta ficticia para probar la gestión de prácticas y sus filtros.</field>
+      <field name="iPlazas_disp">2</field>
+      <field name="fRemuneracion">600</field>
+      <field name="iHoras">300</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="sEstado">cerrada</field>
+      <field name="empresa_id" ref="empresa_practicas_demo_08"/>
+      <field name="convenio_id" ref="convenio_empresa_demo_08"/>
+    </record>
+    <record id="solicitud_practicas_demo_08" model="uprofe.solicitud">
+      <field name="name">SOL-2026-878</field>
+      <field name="dFechaSolicitud">2026-10-01</field>
+      <field name="sObservaciones">Solicitud ficticia para un acuerdo de prácticas de demostración.</field>
+      <field name="tipo_solicitud_id" ref="tipo_sol_practicas"/>
+      <field name="estado_solicitud_id" ref="estado_sol_aceptada"/>
+    </record>
+    <record id="acuerdo_practicas_demo_08" model="uprofe.acuerdo">
+      <field name="name">ACU-DEMO-2026-08</field>
+      <field name="dFecha_firma">2026-10-15</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="alumno_id" ref="alumno_elsa_capunta"/>
+      <field name="tutor_interno_id" ref="profesor_benito_camelo"/>
+      <field name="solicitud_id" ref="solicitud_practicas_demo_08"/>
+      <field name="estado_acuerdo_id" ref="estado_acuerdo_firmado"/>
+    </record>
+    <record id="empresa_practicas_demo_09" model="uprofe.empresa">
+      <field name="name">Tecnología Olivo </field>
+      <field name="sCif">B87000009</field>
+      <field name="sNombre_sector">Servicios tecnológicos</field>
+      <field name="sEmail">empresa.practicas9@example.com</field>
+      <field name="direccion_id" ref="direccion_prueba_09"/>
+    </record>
+    <record id="persona_tutor_practicas_demo_09" model="uprofe.persona">
+      <field name="name">Irene</field>
+      <field name="sApellidos">López Alba</field>
+      <field name="sDni">48020009B</field>
+      <field name="email">tutor.practicas9@example.com</field>
+      <field name="phone">690870009</field>
+      <field name="direccion_id" ref="direccion_prueba_09"/>
+    </record>
+    <record id="tutor_externo_demo_09" model="uprofe.tutor_externo">
+      <field name="persona_id" ref="persona_tutor_practicas_demo_09"/>
+    </record>
+    <record id="convenio_empresa_demo_09" model="uprofe.convenio_empresa">
+      <field name="name">CONV-DEMO-2026-09</field>
+      <field name="dFecha_firma">2026-09-01</field>
+      <field name="dFecha_expiracion">2027-08-31</field>
+      <field name="estado_convenio_id" ref="estado_convenio_vigente"/>
+    </record>
+    <record id="oferta_practicas_demo_09" model="uprofe.oferta_practica">
+      <field name="iNum_oferta">8709</field>
+      <field name="name">Soporte de sistemas - 09</field>
+      <field name="sDescripcion">Oferta ficticia para probar la gestión de prácticas y sus filtros.</field>
+      <field name="iPlazas_disp">2</field>
+      <field name="fRemuneracion">625</field>
+      <field name="iHoras">300</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="sEstado">abierta</field>
+      <field name="empresa_id" ref="empresa_practicas_demo_09"/>
+      <field name="convenio_id" ref="convenio_empresa_demo_09"/>
+    </record>
+    <record id="solicitud_practicas_demo_09" model="uprofe.solicitud">
+      <field name="name">SOL-2026-879</field>
+      <field name="dFechaSolicitud">2026-10-01</field>
+      <field name="sObservaciones">Solicitud ficticia para un acuerdo de prácticas de demostración.</field>
+      <field name="tipo_solicitud_id" ref="tipo_sol_practicas"/>
+      <field name="estado_solicitud_id" ref="estado_sol_aceptada"/>
+    </record>
+    <record id="acuerdo_practicas_demo_09" model="uprofe.acuerdo">
+      <field name="name">ACU-DEMO-2026-09</field>
+      <field name="dFecha_firma">2026-10-15</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="alumno_id" ref="alumno_elvis_teck"/>
+      <field name="tutor_interno_id" ref="profesor_encarna_vales"/>
+      <field name="solicitud_id" ref="solicitud_practicas_demo_09"/>
+      <field name="estado_acuerdo_id" ref="estado_acuerdo_cancelado"/>
+    </record>
+    <record id="empresa_practicas_demo_10" model="uprofe.empresa">
+      <field name="name">Sistemas Albor </field>
+      <field name="sCif">B87000010</field>
+      <field name="sNombre_sector">Desarrollo de software</field>
+      <field name="sEmail">empresa.practicas10@example.com</field>
+      <field name="direccion_id" ref="direccion_prueba_10"/>
+    </record>
+    <record id="persona_tutor_practicas_demo_10" model="uprofe.persona">
+      <field name="name">Sergio</field>
+      <field name="sApellidos">Torres Solís</field>
+      <field name="sDni">48020010N</field>
+      <field name="email">tutor.practicas10@example.com</field>
+      <field name="phone">690870010</field>
+      <field name="direccion_id" ref="direccion_prueba_10"/>
+    </record>
+    <record id="tutor_externo_demo_10" model="uprofe.tutor_externo">
+      <field name="persona_id" ref="persona_tutor_practicas_demo_10"/>
+    </record>
+    <record id="convenio_empresa_demo_10" model="uprofe.convenio_empresa">
+      <field name="name">CONV-DEMO-2026-10</field>
+      <field name="dFecha_firma">2026-09-01</field>
+      <field name="dFecha_expiracion">2027-08-31</field>
+      <field name="estado_convenio_id" ref="estado_convenio_vigente"/>
+    </record>
+    <record id="oferta_practicas_demo_10" model="uprofe.oferta_practica">
+      <field name="iNum_oferta">8710</field>
+      <field name="name">Desarrollo de aplicaciones web - 10</field>
+      <field name="sDescripcion">Oferta ficticia para probar la gestión de prácticas y sus filtros.</field>
+      <field name="iPlazas_disp">2</field>
+      <field name="fRemuneracion">650</field>
+      <field name="iHoras">300</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="sEstado">abierta</field>
+      <field name="empresa_id" ref="empresa_practicas_demo_10"/>
+      <field name="convenio_id" ref="convenio_empresa_demo_10"/>
+    </record>
+    <record id="solicitud_practicas_demo_10" model="uprofe.solicitud">
+      <field name="name">SOL-2026-880</field>
+      <field name="dFechaSolicitud">2026-10-01</field>
+      <field name="sObservaciones">Solicitud ficticia para un acuerdo de prácticas de demostración.</field>
+      <field name="tipo_solicitud_id" ref="tipo_sol_practicas"/>
+      <field name="estado_solicitud_id" ref="estado_sol_aceptada"/>
+    </record>
+    <record id="acuerdo_practicas_demo_10" model="uprofe.acuerdo">
+      <field name="name">ACU-DEMO-2026-10</field>
+      <field name="dFecha_firma">2026-10-15</field>
+      <field name="dFecha_inicio">2026-11-01</field>
+      <field name="dFecha_fin">2027-02-28</field>
+      <field name="alumno_id" ref="alumno_mario_neta"/>
+      <field name="tutor_interno_id" ref="profesor_luz_cuesta"/>
+      <field name="solicitud_id" ref="solicitud_practicas_demo_10"/>
+      <field name="estado_acuerdo_id" ref="estado_acuerdo_cancelado"/>
+    </record>
+    <record id="seguimiento_practicas_demo_01_1" model="uprofe.seguimiento_practica">
+      <field name="name">Adaptación al equipo - 01</field>
+      <field name="iNum_seguimiento_practica">1</field>
+      <field name="dFecha_emision">2026-11-15</field>
+      <field name="sComentarios">Ha completado la formación inicial y participa en las reuniones del equipo.</field>
+      <field name="fCalificacion_parcial">6.7</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_01"/>
+      <field name="tutor_externo_id" ref="tutor_externo_demo_01"/>
+    </record>
+    <record id="seguimiento_interno_demo_01_1" model="uprofe.seguimiento_alu_int">
+      <field name="iNum_seguimiento_alu">1</field>
+      <field name="dFecha">2026-11-15</field>
+      <field name="sObservaciones">Revisión académica de las actividades y del aprendizaje durante las prácticas.</field>
+      <field name="fCalificacion">6.7</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_01"/>
+    </record>
+    <record id="seguimiento_practicas_demo_01_2" model="uprofe.seguimiento_practica">
+      <field name="name">Revisión de tareas - 01</field>
+      <field name="iNum_seguimiento_practica">2</field>
+      <field name="dFecha_emision">2026-12-01</field>
+      <field name="sComentarios">Ha documentado las tareas y resuelto las incidencias asignadas. Debe mejorar la estimación de tiempos.</field>
+      <field name="fCalificacion_parcial">7.0</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_01"/>
+      <field name="tutor_externo_id" ref="tutor_externo_demo_01"/>
+    </record>
+    <record id="seguimiento_interno_demo_01_2" model="uprofe.seguimiento_alu_int">
+      <field name="iNum_seguimiento_alu">2</field>
+      <field name="dFecha">2026-12-01</field>
+      <field name="sObservaciones">Revisión académica de las actividades y del aprendizaje durante las prácticas.</field>
+      <field name="fCalificacion">7.0</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_01"/>
+    </record>
+    <record id="seguimiento_practicas_demo_02_1" model="uprofe.seguimiento_practica">
+      <field name="name">Adaptación al equipo - 02</field>
+      <field name="iNum_seguimiento_practica">1</field>
+      <field name="dFecha_emision">2026-11-15</field>
+      <field name="sComentarios">Ha completado la formación inicial y participa en las reuniones del equipo.</field>
+      <field name="fCalificacion_parcial">7.1</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_02"/>
+      <field name="tutor_externo_id" ref="tutor_externo_demo_02"/>
+    </record>
+    <record id="seguimiento_interno_demo_02_1" model="uprofe.seguimiento_alu_int">
+      <field name="iNum_seguimiento_alu">1</field>
+      <field name="dFecha">2026-11-15</field>
+      <field name="sObservaciones">Revisión académica de las actividades y del aprendizaje durante las prácticas.</field>
+      <field name="fCalificacion">7.1</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_02"/>
+    </record>
+    <record id="seguimiento_practicas_demo_02_2" model="uprofe.seguimiento_practica">
+      <field name="name">Revisión de tareas - 02</field>
+      <field name="iNum_seguimiento_practica">2</field>
+      <field name="dFecha_emision">2026-12-01</field>
+      <field name="sComentarios">Ha documentado las tareas y resuelto las incidencias asignadas. Debe mejorar la estimación de tiempos.</field>
+      <field name="fCalificacion_parcial">7.3999999999999995</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_02"/>
+      <field name="tutor_externo_id" ref="tutor_externo_demo_02"/>
+    </record>
+    <record id="seguimiento_interno_demo_02_2" model="uprofe.seguimiento_alu_int">
+      <field name="iNum_seguimiento_alu">2</field>
+      <field name="dFecha">2026-12-01</field>
+      <field name="sObservaciones">Revisión académica de las actividades y del aprendizaje durante las prácticas.</field>
+      <field name="fCalificacion">7.3999999999999995</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_02"/>
+    </record>
+    <record id="seguimiento_practicas_demo_03_1" model="uprofe.seguimiento_practica">
+      <field name="name">Adaptación al equipo - 03</field>
+      <field name="iNum_seguimiento_practica">1</field>
+      <field name="dFecha_emision">2026-11-15</field>
+      <field name="sComentarios">Ha completado la formación inicial y participa en las reuniones del equipo.</field>
+      <field name="fCalificacion_parcial">7.5</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_03"/>
+      <field name="tutor_externo_id" ref="tutor_externo_demo_03"/>
+    </record>
+    <record id="seguimiento_interno_demo_03_1" model="uprofe.seguimiento_alu_int">
+      <field name="iNum_seguimiento_alu">1</field>
+      <field name="dFecha">2026-11-15</field>
+      <field name="sObservaciones">Revisión académica de las actividades y del aprendizaje durante las prácticas.</field>
+      <field name="fCalificacion">7.5</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_03"/>
+    </record>
+    <record id="seguimiento_practicas_demo_03_2" model="uprofe.seguimiento_practica">
+      <field name="name">Revisión de tareas - 03</field>
+      <field name="iNum_seguimiento_practica">2</field>
+      <field name="dFecha_emision">2026-12-01</field>
+      <field name="sComentarios">Ha documentado las tareas y resuelto las incidencias asignadas. Debe mejorar la estimación de tiempos.</field>
+      <field name="fCalificacion_parcial">7.8</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_03"/>
+      <field name="tutor_externo_id" ref="tutor_externo_demo_03"/>
+    </record>
+    <record id="seguimiento_interno_demo_03_2" model="uprofe.seguimiento_alu_int">
+      <field name="iNum_seguimiento_alu">2</field>
+      <field name="dFecha">2026-12-01</field>
+      <field name="sObservaciones">Revisión académica de las actividades y del aprendizaje durante las prácticas.</field>
+      <field name="fCalificacion">7.8</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_03"/>
+    </record>
+    <record id="seguimiento_practicas_demo_04_1" model="uprofe.seguimiento_practica">
+      <field name="name">Adaptación al equipo - 04</field>
+      <field name="iNum_seguimiento_practica">1</field>
+      <field name="dFecha_emision">2026-11-15</field>
+      <field name="sComentarios">Ha completado la formación inicial y participa en las reuniones del equipo.</field>
+      <field name="fCalificacion_parcial">7.8999999999999995</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_04"/>
+      <field name="tutor_externo_id" ref="tutor_externo_demo_04"/>
+    </record>
+    <record id="seguimiento_interno_demo_04_1" model="uprofe.seguimiento_alu_int">
+      <field name="iNum_seguimiento_alu">1</field>
+      <field name="dFecha">2026-11-15</field>
+      <field name="sObservaciones">Revisión académica de las actividades y del aprendizaje durante las prácticas.</field>
+      <field name="fCalificacion">7.8999999999999995</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_04"/>
+    </record>
+    <record id="seguimiento_practicas_demo_04_2" model="uprofe.seguimiento_practica">
+      <field name="name">Revisión de tareas - 04</field>
+      <field name="iNum_seguimiento_practica">2</field>
+      <field name="dFecha_emision">2026-12-01</field>
+      <field name="sComentarios">Ha documentado las tareas y resuelto las incidencias asignadas. Debe mejorar la estimación de tiempos.</field>
+      <field name="fCalificacion_parcial">8.2</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_04"/>
+      <field name="tutor_externo_id" ref="tutor_externo_demo_04"/>
+    </record>
+    <record id="seguimiento_interno_demo_04_2" model="uprofe.seguimiento_alu_int">
+      <field name="iNum_seguimiento_alu">2</field>
+      <field name="dFecha">2026-12-01</field>
+      <field name="sObservaciones">Revisión académica de las actividades y del aprendizaje durante las prácticas.</field>
+      <field name="fCalificacion">8.2</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_04"/>
+    </record>
+    <record id="seguimiento_practicas_demo_05_1" model="uprofe.seguimiento_practica">
+      <field name="name">Adaptación al equipo - 05</field>
+      <field name="iNum_seguimiento_practica">1</field>
+      <field name="dFecha_emision">2026-11-15</field>
+      <field name="sComentarios">Ha completado la formación inicial y participa en las reuniones del equipo.</field>
+      <field name="fCalificacion_parcial">8.3</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_05"/>
+      <field name="tutor_externo_id" ref="tutor_externo_demo_05"/>
+    </record>
+    <record id="seguimiento_interno_demo_05_1" model="uprofe.seguimiento_alu_int">
+      <field name="iNum_seguimiento_alu">1</field>
+      <field name="dFecha">2026-11-15</field>
+      <field name="sObservaciones">Revisión académica de las actividades y del aprendizaje durante las prácticas.</field>
+      <field name="fCalificacion">8.3</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_05"/>
+    </record>
+    <record id="seguimiento_practicas_demo_05_2" model="uprofe.seguimiento_practica">
+      <field name="name">Revisión de tareas - 05</field>
+      <field name="iNum_seguimiento_practica">2</field>
+      <field name="dFecha_emision">2026-12-01</field>
+      <field name="sComentarios">Ha documentado las tareas y resuelto las incidencias asignadas. Debe mejorar la estimación de tiempos.</field>
+      <field name="fCalificacion_parcial">8.6</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_05"/>
+      <field name="tutor_externo_id" ref="tutor_externo_demo_05"/>
+    </record>
+    <record id="seguimiento_interno_demo_05_2" model="uprofe.seguimiento_alu_int">
+      <field name="iNum_seguimiento_alu">2</field>
+      <field name="dFecha">2026-12-01</field>
+      <field name="sObservaciones">Revisión académica de las actividades y del aprendizaje durante las prácticas.</field>
+      <field name="fCalificacion">8.6</field>
+      <field name="acuerdo_id" ref="acuerdo_practicas_demo_05"/>
+    </record>
+  </data>
+</odoo>

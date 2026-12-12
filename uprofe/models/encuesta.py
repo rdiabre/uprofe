@@ -20,6 +20,12 @@ class Encuesta(models.Model):
     profesor_id = fields.Many2one('uprofe.profesor', string='Profesor revisor', required=True)
     pregunta_ids = fields.One2many('uprofe.pregunta', 'encuesta_id', string='Preguntas')
 
+    def action_print_encuesta(self):
+        self.ensure_one()
+        return self.env.ref(
+            'uprofe.action_uprofe_encuesta_report'
+        ).report_action(self)
+
     @api.constrains('sCod_encuesta')
     def _check_codigo(self):
         for record in self:

@@ -1,0 +1,147 @@
+.uprofe-panel-practicas {
+    height: 100%;
+    overflow-y: auto;
+    padding: 24px;
+    background: #f5f4f8;
+    color: #263248;
+
+    .practicas-cabecera {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 26px;
+        border-radius: 12px;
+        background: #51416f;
+        color: #fff;
+        border-bottom: 4px solid #c1a8da;
+        h1 { margin: 8px 0; font-size: 28px; font-weight: 700; color: #fff; }
+        p { margin: 0; color: #eee8f5; }
+    }
+    .practicas-etiqueta { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+    .practicas-actualizar {
+        background: #fff;
+        color: #51416f;
+        border: 1px solid #fff;
+        &:hover { background: #eee8f5; }
+    }
+    .practicas-indicadores {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin: 22px 0;
+    }
+    .practicas-indicador {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 20px 16px;
+        text-align: left;
+        border: 1px solid #e2dce9;
+        border-radius: 10px;
+        background: #fff;
+        color: #51416f;
+        box-shadow: 0 2px 6px rgba(38, 50, 72, 0.04);
+        strong { display: block; font-size: 28px; line-height: 1.2; }
+        span span { display: block; font-size: 12px; color: #657187; margin-top: 6px; }
+        > .fa { margin-left: auto; }
+        &:hover { border-color: #78649c; background: #faf8fd; }
+    }
+    .practicas-icono {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #eee8f5;
+        font-size: 19px;
+    }
+    .practicas-atencion {
+        border-bottom: 3px solid #d59b49;
+        .practicas-icono { background: #fff1dc; color: #8a570f; }
+    }
+    .practicas-resumen {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 20px;
+        margin-bottom: 22px;
+    }
+    .practicas-bloque { padding: 22px; background: #fff; border: 1px solid #e2dce9; border-radius: 12px; }
+    h2 { font-size: 18px; font-weight: 700; color: #51416f; margin: 0; }
+    .practicas-titulo-seccion {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 12px;
+        > span { font-size: 12px; color: #657187; }
+    }
+    .practicas-ayuda { font-size: 12px; color: #657187; }
+    .practicas-barra-fila {
+        display: grid;
+        grid-template-columns: minmax(110px, 1fr) minmax(60px, 2fr) 32px;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 12px 0;
+        background: none;
+        border: 0;
+        text-align: left;
+        color: #263248;
+        > strong { text-align: right; }
+        &:hover { color: #78649c; background: #faf8fd; }
+    }
+    .practicas-barra-fondo { height: 12px; border-radius: 8px; background: #f0edf4; overflow: hidden; }
+    .practicas-barra { display: block; height: 100%; border-radius: 8px; background: #78649c; }
+    .practicas-cobertura {
+        background: #faf8fd;
+        .practicas-etiqueta { color: #78649c; }
+        h2 { margin-top: 8px; }
+    }
+    .practicas-porcentaje { display: block; font-size: 48px; color: #51416f; margin: 12px 0 4px; }
+    .practicas-cobertura-fondo {
+        height: 8px; background: #e7e0ef; border-radius: 5px; overflow: hidden;
+        > span { display: block; height: 100%; background: #78649c; }
+    }
+    .practicas-filtros {
+        display: flex;
+        align-items: end;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin: 20px 0 14px;
+        label { display: block; font-size: 12px; font-weight: 600; }
+        input, select { margin-top: 6px; font-size: 13px; }
+        .practicas-busqueda { flex: 1; min-width: 220px; }
+    }
+    .practicas-checkbox { display: flex; gap: 8px; align-items: center; margin-bottom: 18px; font-size: 13px; }
+    .table {
+        th { background: #f1eef7; color: #51416f; padding: 12px; white-space: nowrap; }
+        td { padding: 12px; border-color: #eeeaf2; }
+        small { margin-top: 4px; }
+    }
+    .practicas-estado, .practicas-con-seguimiento, .practicas-sin-seguimiento {
+        display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;
+    }
+    .practicas-estado { background: #eee8f5; color: #51416f; }
+    .practicas-con-seguimiento { background: #e7f3ef; color: #226b52; }
+    .practicas-sin-seguimiento { background: #fff1dc; color: #8a570f; }
+    .practicas-acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+    .practicas-vacio { text-align: center; padding: 26px; color: #657187; }
+    .btn-outline-primary {
+        color: #51416f; border-color: #78649c;
+        &:hover { background: #51416f; color: #fff; }
+    }
+    button:focus-visible { outline: 3px solid #bca3d8; outline-offset: 3px; }
+    @media (max-width: 1100px) { .practicas-indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 768px) {
+        padding: 12px;
+        .practicas-resumen { grid-template-columns: 1fr; }
+        .practicas-cabecera, .practicas-bloque { padding: 16px; }
+        .practicas-filtros label { width: 100%; }
+    }
+    @media (max-width: 480px) { .practicas-indicadores { grid-template-columns: 1fr; } }
+}

@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <data noupdate="1">
+    <record id="tipo_tasa_demo_matriculacion" model="uprofe.tipo_tasa">
+      <field name="name">matriculacion</field>
+    </record>
+    <record id="tipo_tasa_demo_expedicion" model="uprofe.tipo_tasa">
+      <field name="name">expedicion</field>
+    </record>
+    <record id="tipo_tasa_demo_servicios" model="uprofe.tipo_tasa">
+      <field name="name">servicios</field>
+    </record>
+    <record id="tipo_tasa_demo_pruebas" model="uprofe.tipo_tasa">
+      <field name="name">pruebas</field>
+    </record>
+    <record id="metodo_pago_demo_tarjeta" model="uprofe.metodo_pago">
+      <field name="name">Tarjeta </field>
+    </record>
+    <record id="metodo_pago_demo_transferencia" model="uprofe.metodo_pago">
+      <field name="name">Transferencia </field>
+    </record>
+    <record id="metodo_pago_demo_domiciliacion" model="uprofe.metodo_pago">
+      <field name="name">Domiciliación </field>
+    </record>
+    <record id="tasa_demo_01" model="uprofe.tasa">
+      <field name="name">LIQ-DEMO-2026-01</field>
+      <field name="fImporte">900</field>
+      <field name="sEstado">pagada</field>
+      <field name="iCantidad_plazos">2</field>
+      <field name="tipo_tasa_id" ref="tipo_tasa_demo_matriculacion"/>
+      <field name="alumno_id" ref="alumno_aitor_tilla"/>
+    </record>
+    <record id="recibo_demo_01_1" model="uprofe.recibo">
+      <field name="name">REC-DEMO-2026-01-1</field>
+      <field name="fImporte">450.0</field>
+      <field name="dFecha">2026-11-05</field>
+      <field name="dFecha_limite">2026-11-10</field>
+      <field name="iNumero_plazo">1</field>
+      <field name="tasa_id" ref="tasa_demo_01"/>
+      <field name="metodo_pago_id" ref="metodo_pago_demo_tarjeta"/>
+    </record>
+    <record id="recibo_demo_01_2" model="uprofe.recibo">
+      <field name="name">REC-DEMO-2026-01-2</field>
+      <field name="fImporte">450.0</field>
+      <field name="dFecha">2026-12-01</field>
+      <field name="dFecha_limite">2026-12-10</field>
+      <field name="iNumero_plazo">2</field>
+      <field name="tasa_id" ref="tasa_demo_01"/>
+      <field name="metodo_pago_id" ref="metodo_pago_demo_tarjeta"/>
+    </record>
+    <record id="tasa_demo_02" model="uprofe.tasa">
+      <field name="name">LIQ-DEMO-2026-02</field>
+      <field name="fImporte">60</field>
+      <field name="sEstado">pagada</field>
+      <field name="iCantidad_plazos">2</field>
+      <field name="tipo_tasa_id" ref="tipo_tasa_demo_expedicion"/>
+      <field name="alumno_id" ref="alumno_lola_mento"/>
+    </record>
+    <record id="recibo_demo_02_1" model="uprofe.recibo">
+      <field name="name">REC-DEMO-2026-02-1</field>
+      <field name="fImporte">30.0</field>
+      <field name="dFecha">2026-11-05</field>
+      <field name="dFecha_limite">2026-11-10</field>
+      <field name="iNumero_plazo">1</field>
+      <field name="tasa_id" ref="tasa_demo_02"/>
+      <field name="metodo_pago_id" ref="metodo_pago_demo_transferencia"/>
+    </record>
+    <record id="recibo_demo_02_2" model="uprofe.recibo">
+      <field name="name">REC-DEMO-2026-02-2</field>
+      <field name="fImporte">30.0</field>
+      <field name="dFecha">2026-12-01</field>
+      <field name="dFecha_limite">2026-12-10</field>
+      <field name="iNumero_plazo">2</field>
+      <field name="tasa_id" ref="tasa_demo_02"/>
+      <field name="metodo_pago_id" ref="metodo_pago_demo_transferencia"/>
+    </record>
+    <record id="tasa_demo_03" model="uprofe.tasa">
+      <field name="name">LIQ-DEMO-2026-03</field>
+      <field name="fImporte">30</field>
+      <field name="sEstado">pagada</field>
+      <field name="iCantidad_plazos">2</field>
+      <field name="tipo_tasa_id" ref="tipo_tasa_demo_servicios"/>
+      <field name="alumno_id" ref="alumno_susana_torio"/>
+    </record>
+    <record id="recibo_demo_03_1" model="uprofe.recibo">
+      <field name="name">REC-DEMO-2026-03-1</field>
+      <field name="fImporte">15.0</field>
+      <field name="dFecha">2026-11-05</field>
+      <field name="dFecha_limite">2026-11-10</field>
+      <field name="iNumero_plazo">1</field>
+      <field name="tasa_id" ref="tasa_demo_03"/>
+      <field name="metodo_pago_id" ref="metodo_pago_demo_domiciliacion"/>
+    </record>
+    <record id="recibo_demo_03_2" model="uprofe.recibo">
+      <field name="name">REC-DEMO-2026-03-2</field>
+      <field name="fImporte">15.0</field>
+      <field name="dFecha">2026-12-01</field>
+      <field name="dFecha_limite">2026-12-10</field>
+      <field name="iNumero_plazo">2</field>
+      <field name="tasa_id" ref="tasa_demo_03"/>
+      <field name="metodo_pago_id" ref="metodo_pago_demo_domiciliacion"/>
+    </record>
+    <record id="tasa_demo_04" model="uprofe.tasa">
+      <field name="name">LIQ-DEMO-2026-04</field>
+      <field name="fImporte">120</field>
+      <field name="sEstado">pagada</field>
+      <field name="iCantidad_plazos">2</field>
+      <field name="tipo_tasa_id" ref="tipo_tasa_demo_pruebas"/>
+      <field name="alumno_id" ref="alumno_andres_trozado"/>
+    </record>
+    <record id="recibo_demo_04_1" model="uprofe.recibo">
+      <field name="name">REC-DEMO-2026-04-1</field>
+      <field name="fImporte">60.0</field>
+      <field name="dFecha">2026-11-05</field>
+      <field name="dFecha_limite">2026-11-10</field>
+      <field name="iNumero_plazo">1</field>
+      <field name="tasa_id" ref="tasa_demo_04"/>
+      <field name="metodo_pago_id" ref="metodo_pago_demo_tarjeta"/>
+    </record>
+    <record id="recibo_demo_04_2" model="uprofe.recibo">
+      <field name="name">REC-DEMO-2026-04-2</field>
+      <field name="fImporte">60.0</field>
+      <field name="dFecha">2026-12-01</field>
+      <field name="dFecha_limite">2026-12-10</field>
+      <field name="iNumero_plazo">2</field>
+      <field name="tasa_id" ref="tasa_demo_04"/>
+      <field name="metodo_pago_id" ref="metodo_pago_demo_tarjeta"/>
+    </record>
+    <record id="tasa_demo_05" model="uprofe.tasa">
+      <field name="name">LIQ-DEMO-2026-05</field>
+      <field name="fImporte">900</field>
+      <field name="sEstado">pendiente</field>
+      <field name="iCantidad_plazos">2</field>
+      <field name="tipo_tasa_id" ref="tipo_tasa_demo_matriculacion"/>
+      <field name="alumno_id" ref="alumno_igor_dito"/>
+    </record>
+    <record id="recibo_demo_05_1" model="uprofe.recibo">
+      <field name="name">REC-DEMO-2026-05-1</field>
+      <field name="fImporte">450.0</field>
+      <field name="dFecha">2026-11-05</field>
+      <field name="dFecha_limite">2026-11-10</field>
+      <field name="iNumero_plazo">1</field>
+      <field name="tasa_id" ref="tasa_demo_05"/>
+      <field name="metodo_pago_id" ref="metodo_pago_demo_transferencia"/>
+    </record>
+    <record id="tasa_demo_06" model="uprofe.tasa">
+      <field name="name">LIQ-DEMO-2026-06</field>
+      <field name="fImporte">60</field>
+      <field name="sEstado">pendiente</field>
+      <field name="iCantidad_plazos">2</field>
+      <field name="tipo_tasa_id" ref="tipo_tasa_demo_expedicion"/>
+      <field name="alumno_id" ref="alumno_ana_conda"/>
+    </record>
+    <record id="recibo_demo_06_1" model="uprofe.recibo">
+      <field name="name">REC-DEMO-2026-06-1</field>
+      <field name="fImporte">30.0</field>
+      <field name="dFecha">2026-11-05</field>
+      <field name="dFecha_limite">2026-11-10</field>
+      <field name="iNumero_plazo">1</field>
+      <field name="tasa_id" ref="tasa_demo_06"/>
+      <field name="metodo_pago_id" ref="metodo_pago_demo_domiciliacion"/>
+    </record>
+    <record id="tasa_demo_07" model="uprofe.tasa">
+      <field name="name">LIQ-DEMO-2026-07</field>
+      <field name="fImporte">30</field>
+      <field name="sEstado">pendiente</field>
+      <field name="iCantidad_plazos">2</field>
+      <field name="tipo_tasa_id" ref="tipo_tasa_demo_servicios"/>
+      <field name="alumno_id" ref="alumno_rosa_melcacho"/>
+    </record>
+    <record id="recibo_demo_07_1" model="uprofe.recibo">
+      <field name="name">REC-DEMO-2026-07-1</field>
+      <field name="fImporte">15.0</field>
+      <field name="dFecha">2026-11-05</field>
+      <field name="dFecha_limite">2026-11-10</field>
+      <field name="iNumero_plazo">1</field>
+      <field name="tasa_id" ref="tasa_demo_07"/>
+      <field name="metodo_pago_id" ref="metodo_pago_demo_tarjeta"/>
+    </record>
+    <record id="tasa_demo_08" model="uprofe.tasa">
+      <field name="name">LIQ-DEMO-2026-08</field>
+      <field name="fImporte">120</field>
+      <field name="sEstado">pendiente</field>
+      <field name="iCantidad_plazos">1</field>
+      <field name="tipo_tasa_id" ref="tipo_tasa_demo_pruebas"/>
+      <field name="alumno_id" ref="alumno_elsa_capunta"/>
+    </record>
+    <record id="tasa_demo_09" model="uprofe.tasa">
+      <field name="name">LIQ-DEMO-2026-09</field>
+      <field name="fImporte">900</field>
+      <field name="sEstado">pendiente</field>
+      <field name="iCantidad_plazos">1</field>
+      <field name="tipo_tasa_id" ref="tipo_tasa_demo_matriculacion"/>
+      <field name="alumno_id" ref="alumno_elvis_teck"/>
+    </record>
+    <record id="tasa_demo_10" model="uprofe.tasa">
+      <field name="name">LIQ-DEMO-2026-10</field>
+      <field name="fImporte">60</field>
+      <field name="sEstado">pendiente</field>
+      <field name="iCantidad_plazos">1</field>
+      <field name="tipo_tasa_id" ref="tipo_tasa_demo_expedicion"/>
+      <field name="alumno_id" ref="alumno_mario_neta"/>
+    </record>
+  </data>
+</odoo>
