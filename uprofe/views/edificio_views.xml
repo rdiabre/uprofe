@@ -5,7 +5,7 @@
         <field name="model">uprofe.edificio</field>
         <field name="arch" type="xml">
             <list>
-                <field name="sNumero_edificio" />
+                <field name="name" />
                 <field name="sNombre" />
                 <field name="ubicacion_id" />
                 <field name="iNumero_de_espacios" />
@@ -22,7 +22,7 @@
                 <sheet>
                     <group>
                         <group>
-                            <field name="sNumero_edificio" />
+                            <field name="name" />
                             <field name="sNombre" />
                         </group>
                         <group>
@@ -35,7 +35,7 @@
                         <page string="Espacios">
                             <field name="espacio_ids">
                                 <list editable="bottom">
-                                    <field name="sCod_espacio" />
+                                    <field name="name" />
                                     <field name="iCapacidad" />
                                     <field name="iPlanta" />
                                 </list>
@@ -53,7 +53,7 @@
         <field name="model">uprofe.edificio</field>
         <field name="arch" type="xml">
             <search>
-                <field name="sNumero_edificio" />
+                <field name="name" />
                 <field name="sNombre" />
                 <field name="ubicacion_id" />
             </search>

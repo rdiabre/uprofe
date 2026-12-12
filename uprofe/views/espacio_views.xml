@@ -4,7 +4,7 @@
         <field name="model">uprofe.espacio</field>
         <field name="arch" type="xml">
             <list>
-                <field name="sCod_espacio" />
+                <field name="name" />
                 <field name="iCapacidad" />
                 <field name="iPlanta" />
                 <field name="edificio_id" />
@@ -22,7 +22,7 @@
                     <notebook>
                         <page string="Datos generales">
                             <group>
-                                <field name="sCod_espacio" />
+                                <field name="name" />
                                 <field name="iCapacidad" />
                                 <field name="iPlanta" />
                             </group>
@@ -39,7 +39,7 @@
                             </field>
                         </page>
                         <page string="Historial de inventarios">
-                            <field name="inventario_ids" widget="one2many"/>
+                            <field name="inventario_ids" widget="one2many" />
                         </page>
                     </notebook>
                 </sheet>
@@ -53,7 +53,7 @@
         <field name="model">uprofe.espacio</field>
         <field name="arch" type="xml">
             <search>
-                <field name="sCod_espacio" />
+                <field name="name" />
                 <field name="edificio_id" />
             </search>
         </field>

@@ -8,7 +8,7 @@ class Ubicacion(models.Model):
     _name = "uprofe.ubicacion"
     _description = "Ubicaciones geográficas UPO"
 
-    sCod_ubicacion = fields.Char(string="Código de ubicación", required=True)
+    name = fields.Char(string="Código de ubicación", required=True)
 
     fLatitud = fields.Float(string="Latitud", digits=(10, 7), required=True)
 
@@ -17,7 +17,7 @@ class Ubicacion(models.Model):
     _sql_constraints = [
         (
             "sCod_ubicacion_unique",
-            'UNIQUE("sCod_ubicacion")',
+            'UNIQUE(name)',
             "El código de ubicación ya existe.",
         )
     ]

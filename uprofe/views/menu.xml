@@ -48,6 +48,8 @@
     <menuitem name="Reservas" id="menu_reservas" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="5"/>
     <menuitem id="menu_uprofe_horarios" name="Horarios de disponibilidad" parent="menu_reservas" action="action_uprofe_horarios" groups="group_uprofe_manager" sequence="1"/>
     <menuitem id="menu_uprofe_reservas" name="Reservas" parent="menu_reservas" action="action_uprofe_reservas" groups="group_uprofe_manager" sequence="2"/>
+    <menuitem id="menu_uprofe_reservas_calendar" name="Calendario Reservas" parent="menu_reservas" action="action_reserva_horario_calendar" groups="group_uprofe_manager" sequence="2"/>
+
 
     <!-- Investigación -->
     <menuitem name="Investigación" id="menu_investigacion" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="6"/>
@@ -164,7 +166,4 @@
     <!-- Componente OWL -->
     <menuitem name="Panel docente" id="menu_uprofe_owl_root" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="10"/>
     <menuitem name="Calificar acta" id="owl_calificar_menu" parent="menu_uprofe_owl_root" groups="group_uprofe_manager" action="action_owl_calificar" sequence="1"/>
-    <menuitem name="Panel de prácticas" id="menu_owl_panel_practicas" parent="menu_uprofe_owl_root" action="action_owl_panel_practicas" groups="group_uprofe_manager" sequence="25"/>
-
-    <menuitem id="menu_owl_encuestas" name="Encuestas" parent="menu_uprofe_owl_root" action="action_owl_encuestas" groups="group_uprofe_manager" sequence="5"/>
 </odoo>

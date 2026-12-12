@@ -8,9 +8,8 @@ from odoo.exceptions import ValidationError
 class ReservaHorario(models.Model):
     _name = "uprofe.reserva.horario"
     _description = "Reservas de horario UPO"
-    _rec_name = "sNum_reserva"
 
-    sNum_reserva = fields.Char(string="Número de reserva", required=True)
+    name = fields.Char(string="Número de reserva", required=True)
 
     dFecha_uso = fields.Date(string="Fecha de uso", required=True)
 

@@ -8,7 +8,7 @@ class Edificio(models.Model):
     _name = 'uprofe.edificio'
     _description = 'Edificios UPO'
 
-    sNumero_edificio = fields.Char(string='Número de edificio', required=True)
+    name = fields.Char(string='Número de edificio', required=True)
 
     sNombre = fields.Char(string='Nombre', required=True)
 

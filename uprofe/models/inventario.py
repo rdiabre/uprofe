@@ -7,7 +7,7 @@ class Inventario(models.Model):
     _name = "uprofe.inventario"
     _description = "Inventarios UPO"
 
-    sNum_inventario = fields.Char(string="Número de inventario", required=True)
+    name = fields.Char(string="Número de inventario", required=True)
 
     sObservaciones = fields.Text(string="Observaciones")
 
@@ -30,7 +30,7 @@ class Inventario(models.Model):
     _sql_constraints = [
         (
             "num_inventario_unique",
-            'UNIQUE("sNum_inventario")',
+            'UNIQUE(name)',
             "El número de inventario ya existe.",
         )
     ]

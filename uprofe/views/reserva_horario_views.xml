@@ -21,7 +21,7 @@
                 <sheet>
                     <group>
                         <group>
-                            <field name="sNum_reserva" />
+                            <field name="name" />
                             <field name="dFecha_solicitud" />
                             <field name="dFecha_uso" />
                         </group>
@@ -50,7 +50,7 @@
         <field name="model">uprofe.reserva.horario</field>
         <field name="arch" type="xml">
             <list default_order="dFecha_uso asc">
-                <field name="sNum_reserva" />
+                <field name="name" />
                 <field name="persona_id" />
                 <field name="espacio_id" />
                 <field name="dFecha_uso" />
@@ -69,7 +69,7 @@
         <field name="model">uprofe.reserva.horario</field>
         <field name="arch" type="xml">
             <search>
-                <field name="sNum_reserva" />
+                <field name="name" />
                 <field name="persona_id" />
                 <field name="espacio_id" />
 
@@ -102,11 +102,8 @@
             <calendar string="Reservas"
                 date_start="dFecha_inicio"
                 date_stop="dFecha_fin"
-                color="state"
-                mode="week"
-                quick_create="false"
-                event_open_popup="true">
-                <field name="sNum_reserva" />
+                color="state">
+                <field name="name" />
                 <field name="persona_id" />
                 <field name="espacio_id" />
                 <field name="state" />
@@ -118,7 +115,14 @@
     <record id="action_uprofe_reservas" model="ir.actions.act_window">
         <field name="name">Reservas</field>
         <field name="res_model">uprofe.reserva.horario</field>
-        <field name="view_mode">list,form,calendar</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_reserva_horario_search" />
+    </record>
+
+    <record id="action_reserva_horario_calendar" model="ir.actions.act_window">
+        <field name="name">Calendario de reservas</field>
+        <field name="res_model">uprofe.reserva.horario</field>
+        <field name="view_mode">calendar,form</field>
+        <field name="domain">[('state', '=', 'confirmada')]</field>
     </record>
 </odoo>

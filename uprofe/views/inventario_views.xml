@@ -5,7 +5,7 @@
         <field name="model">uprofe.inventario</field>
         <field name="arch" type="xml">
             <list default_order="dFecha_inventariado desc">
-                <field name="sNum_inventario" />
+                <field name="name" />
                 <field name="dFecha_inventariado" />
                 <field name="espacio_id" />
             </list>
@@ -23,7 +23,7 @@
                         <page string="Datos del inventario">
                             <group>
                                 <group string="Identificación">
-                                    <field name="sNum_inventario" />
+                                    <field name="name" />
                                     <field name="dFecha_inventariado" />
                                     <field name="responsable_id" widget="many2one" />
                                 </group>
@@ -59,7 +59,7 @@
         <field name="model">uprofe.inventario</field>
         <field name="arch" type="xml">
             <search>
-                <field name="sNum_inventario" />
+                <field name="name" />
                 <field name="espacio_id" />
                 <field name="dFecha_inventariado" />
 

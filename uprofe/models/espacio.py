@@ -8,7 +8,7 @@ class Espacio(models.Model):
     _name = "uprofe.espacio"
     _description = "Espacios UPO"
 
-    sCod_espacio = fields.Char(string="Código de espacio", required=True)
+    name = fields.Char(string="Código de espacio", required=True)
 
     iCapacidad = fields.Integer(string="Capacidad", required=True)
 
@@ -41,7 +41,7 @@ class Espacio(models.Model):
     _sql_constraints = [
         (
             "cod_espacio_unique",
-            'UNIQUE("sCod_espacio", edificio_id)',
+            'UNIQUE(name, edificio_id)',
             "El código ya existe en el edificio.",
         )
     ]

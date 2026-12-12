@@ -4,7 +4,7 @@
         <field name="model">uprofe.ubicacion</field>
         <field name="arch" type="xml">
             <list>
-                <field name="sCod_ubicacion" />
+                <field name="name" />
                 <field name="fLatitud" />
                 <field name="fLongitud" />
             </list>
@@ -18,7 +18,7 @@
             <form>
                 <sheet>
                     <group>
-                        <field name="sCod_ubicacion" string="Código de ubicación" />
+                        <field name="name" string="Código de ubicación" />
                     </group>
                     <group>
                         <field name="fLatitud" string="Latitud" />

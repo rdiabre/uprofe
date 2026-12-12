@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
 
             <field name="name" position="after">
-                <field name="sNum_incidencia" required="1" />
+                <field name="name" required="1" />
                 <attribute name="string">Número incidencia</attribute>
             </field>
 
@@ -36,7 +36,7 @@
         <field name="arch" type="xml">
 
             <field name="name" position="before">
-                <field name="sNum_incidencia" />
+                <field name="name" />
             </field>
 
             <field name="name" position="after">
