@@ -175,7 +175,8 @@ Descripción del módulo
         'views/owl_views.xml',
         'views/panel_views.xml',
         'views/menu.xml',
-        'views/owl_panel_views.xml'
+        'views/owl_panel_views.xml',
+        'views/owl_panel_academico_views.xml'
     ],
     # only loaded in demonstration mode
     'demo': [
