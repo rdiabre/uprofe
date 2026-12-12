@@ -1,0 +1,29 @@
+.gestor-financiaciones {
+    .resumen .caja {
+        text-align: center;
+        padding: 10px;
+        background-color: #ffffff;
+        border: 1px solid #dee2e6;
+        border-top: 5px solid #6c757d;
+        border-radius: 6px;
+
+        .numero {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333333;
+        }
+
+        .etiqueta {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #777777;
+        }
+
+        &.verde { border-top-color: #28a745; }
+        &.azul { border-top-color: #007bff; }
+        &.naranja { border-top-color: #fd7e14; }
+    }
+
+    .col-importe { width: 170px; }
+    .col-importe input { text-align: right; }
+}
