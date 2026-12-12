@@ -60,6 +60,7 @@ Descripción del módulo
         'data/uprofe.direccion.csv',
         'data/uprofe.departamento.csv',
         'data/uprofe.titulacion.csv',
+        'data/uprofe.tipo_evento.csv',
         'data/datos_prueba_docencia.xml',
         'data/uprofe.evento.csv',
         'data/uprofe.evento_inscripcion.csv',
