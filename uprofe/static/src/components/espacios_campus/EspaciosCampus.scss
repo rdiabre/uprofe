@@ -1,0 +1,51 @@
+.uprofe-espacios {
+    background-color: #f5f7fb;
+    color: #263248;
+
+    .panel-cabecera {
+        border-left: 5px solid #00694b;
+        padding-left: 20px;
+        margin-bottom: 24px;
+
+        span {
+            font-size: 12px;
+            color: #00694b;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 8px 0;
+            color: #00694b;
+            font-weight: bold;
+        }
+
+        p {
+            color: #657187;
+            margin-bottom: 0;
+        }
+    }
+
+    .panel-tarjeta {
+        background-color: #ffffff;
+        border: 1px solid #dde2eb;
+        border-radius: 8px;
+        padding: 16px;
+        width: 220px;
+        cursor: pointer;
+
+        h5 {
+            color: #00694b;
+            font-weight: bold;
+        }
+
+        p {
+            color: #657187;
+            margin-bottom: 6px;
+        }
+    }
+
+    .panel-tarjeta:hover {
+        border-color: #00694b;
+    }
+}

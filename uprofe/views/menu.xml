@@ -111,6 +111,7 @@
     <menuitem name="Estados de convenio" id="estado_convenio_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="estado_convenio_list_action"/>
 
     <menuitem name="Laboratorios" id="menu_uprofe_laboratorio" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_laboratorio"/>
+    <menuitem name="Espacios del campus" id="menu_owl_espacios_campus" parent="uprofe_menu" groups="group_uprofe_manager" action="action_owl_espacios_campus"/>
 
     <menuitem name="Eventos" id="menu_uprofe_eventos_root" parent="uprofe_menu" groups="group_uprofe_manager"/>
     <menuitem name="Eventos" id="menu_uprofe_evento" parent="menu_uprofe_eventos_root" groups="group_uprofe_manager" action="action_uprofe_evento" sequence="1"/>
