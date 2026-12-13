@@ -87,6 +87,7 @@ Descripción del módulo
         'reports/defensa_tf_report.xml',
         'reports/tribunal_tf_report.xml',
         'reports/solicitud_report.xml',
+        'reports/libro_report.xml',
         'reports/acta_report.xml',
         'reports/acuerdo_report.xml',
         'reports/encuesta_report.xml',
