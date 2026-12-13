@@ -2,12 +2,13 @@
 <templates xml:space="preserve">
     <t t-name="owl.EncuestasComponente">
         <div class="uprofe-encuestas h-100 overflow-auto p-4">
-            <div class="panel-cabecera"><span>UPROFE · CONSULTAS</span><h1>Encuestas</h1><p>Consulta las encuestas y abre sus preguntas.</p></div>
+            <div class="panel-cabecera"><span>UPROFE · CONSULTAS</span><h1>Encuestas</h1><p>Busca por código o nombre y modifica la fecha de cierre de una encuesta.</p></div>
             <form class="d-flex flex-wrap gap-3 align-items-center mb-3" t-on-submit.prevent="buscar">
-                <input class="form-control panel-buscador" type="search" t-ref="busqueda" placeholder="Buscar por nombre o número…" aria-label="Buscar por nombre o número"/>
+                <input class="form-control panel-buscador" type="search" t-ref="busqueda" placeholder="Buscar por nombre o código…" aria-label="Buscar por nombre o código"/>
                 
-                <button class="btn btn-primary" type="submit" t-att-disabled="state.cargando">Buscar / actualizar</button>
+                <button class="btn btn-primary" type="submit" t-att-disabled="state.cargando || state.editando">Buscar / actualizar</button>
             </form>
+            <div t-if="state.mensaje" class="alert alert-success" role="status" t-esc="state.mensaje"/>
             <div t-if="state.error" class="alert alert-danger" role="alert"><t t-esc="state.error"/></div>
             <p t-elif="state.cargando">Cargando…</p>
             <div t-else="" class="table-responsive panel-tabla">
@@ -19,10 +20,27 @@
                             <td><t t-esc='fila.sCurso_academico || "—"'/></td>
                             <td><t t-esc='fila.profesor_id ? fila.profesor_id[1] : "—"'/></td>
                             <td><t t-esc='fila.dtFecha_inicio || "—"'/></td>
-                            <td><t t-esc='fila.dtFecha_fin || "—"'/></td>
+                            <td>
+                                <div t-if="state.editando === fila.id" class="editar-fecha">
+                                    <input type="date" class="form-control" t-model="state.fechaFin"
+                                           t-att-min="fila.dtFecha_inicio" t-att-disabled="state.guardando"
+                                           aria-label="Nueva fecha de fin"/>
+                                    <span t-if="state.aviso" class="text-danger" role="alert" t-esc="state.aviso"/>
+                                </div>
+                                <t t-else="" t-esc="fila.dtFecha_fin"/>
+                            </td>
                             <td class="text-nowrap">
-                                <button class="btn btn-outline-primary btn-sm" t-on-click="() => this.abrir(fila.id)">Abrir</button>
+                                <t t-if="state.editando === fila.id">
+                                    <button class="btn btn-primary btn-sm" t-att-disabled="state.guardando"
+                                            t-on-click="() => this.guardar(fila)">Guardar</button>
+                                    <button class="btn btn-secondary btn-sm ms-2" t-att-disabled="state.guardando"
+                                            t-on-click="cancelar">Cancelar</button>
+                                </t>
+                                <t t-elif="!state.editando">
+                                    <button class="btn btn-primary btn-sm me-2" t-on-click="() => this.editar(fila)">Editar fin</button>
+                                    <button class="btn btn-outline-primary btn-sm" t-on-click="() => this.abrir(fila.id)">Abrir</button>
                                 <button class="btn btn-outline-secondary btn-sm ms-2" t-on-click="() => this.verRelacion(fila.id)">Preguntas</button>
+                                </t>
                             </td>
                         </tr>
                         <tr t-if="!state.filas.length">

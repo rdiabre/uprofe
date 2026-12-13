@@ -1,0 +1,28 @@
+.up-ofertas-practicas {
+    background: #f5f6f9;
+    color: #29334a;
+    .cab, .filtros, .cifras { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 18px; }
+    .cab {
+        background: #51416f; color: white; border-radius: 12px; padding: 22px; justify-content: space-between;
+        small { font-weight: bold; letter-spacing: 1.5px; }
+        h1 { margin: 8px 0; color: white; font-size: 24px; }
+        p { margin: 0; }
+    }
+    .filtros {
+        align-items: flex-end; background: white; padding: 16px; border-radius: 10px;
+        label { min-width: 0; flex: 1 1 210px; font-weight: 600; }
+        input, select { margin-top: 5px; font-weight: 400; }
+        .marca { align-self: center; accent-color: #51416f; }
+    }
+    .tabla { border: 1px solid #e3e5ee; border-radius: 10px; background: white; }
+    th { background: #51416f; color: white; white-space: nowrap; padding: 12px; }
+    td { padding: 12px; vertical-align: middle; white-space: pre-line; overflow-wrap: break-word; }
+    td .btn { margin: 2px; white-space: nowrap; }
+    .contador { color: #505971; }
+
+    @media (max-width: 720px) {
+        padding: 12px !important;
+        .filtros label { flex-basis: 100%; }
+        table { min-width: 670px; }
+    }
+}

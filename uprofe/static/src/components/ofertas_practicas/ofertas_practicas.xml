@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<templates xml:space="preserve">
+    <t t-name="owl.OfertasPracticasComponente">
+        <div class="up-ofertas-practicas h-100 overflow-auto p-4">
+            <div class="cab">
+                <div>
+                    <small>UPROFE · PANEL DOCENTE</small>
+                    <h1>Ofertas de prácticas</h1>
+                    <p>Compara plazas, fechas, horas y remuneración. Puedes abrir la empresa desde cada oferta.</p>
+                </div>
+                <button class="btn btn-light" t-on-click="cargar" t-att-disabled="state.cargando">
+                    <i class="fa fa-refresh me-1"/> Actualizar</button>
+            </div>
+            <div t-if="state.error" role="alert" class="alert alert-danger" t-esc="state.error"/>
+            <p t-elif="state.cargando" role="status">Cargando…</p>
+            <div t-else="">
+                <div class="filtros">
+                    <label>Buscar<input type="search" class="form-control" t-model="state.texto" placeholder="Empresa, título o número"/>
+                    </label>
+                    <label>Estado<select class="form-select" t-model="state.estado">
+                            <option value="">Todos</option>
+                            <option value="abierta">Abierta</option>
+                            <option value="cerrada">Cerrada</option>
+                            <option value="completa">Completa</option>
+                        </select>
+                    </label>
+                    <label class="marca">
+                        <input type="checkbox" t-model="state.remunerada"/> Con remuneración</label>
+                    <button class="btn btn-outline-secondary" t-on-click="limpiar">Limpiar filtros</button>
+                    <a class="btn btn-outline-secondary" href="/uprofe/practicas/ofertas" target="_blank" rel="noopener">Vista web ↗</a>
+                </div>
+                <t t-set="lista" t-value="resultados"/>
+                <p class="contador" aria-live="polite">Resultados · <strong t-esc="lista.length"/>
+                </p>
+                <div class="table-responsive tabla">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Oferta</th>
+                                <th>Empresa</th>
+                                <th>Plazas</th>
+                                <th>Periodo</th>
+                                <th>Horas</th>
+                                <th>Remuneración</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="lista" t-as="fila" t-key="fila.id">
+                                <td>
+                                    <t t-esc="fila.name"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.nombre(fila.empresa_id)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.iPlazas_disp"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.fecha(fila.dFecha_inicio) + ' – ' + this.fecha(fila.dFecha_fin)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.iHoras"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.euros(fila.fRemuneracion)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.sEstado"/>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrir('oferta_practica', fila.id)">Abrir</button>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrir('empresa', fila.empresa_id[0])">Empresa</button>
+                                </td>
+                            </tr>
+                            <tr t-if="!lista.length">
+                                <td colspan="8" class="text-center p-4">No hay registros con estos filtros.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

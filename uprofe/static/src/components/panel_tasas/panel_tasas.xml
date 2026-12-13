@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<templates xml:space="preserve">
+    <t t-name="owl.PanelTasasComponente">
+        <div class="up-panel-tasas h-100 overflow-auto p-4">
+            <div class="cab">
+                <div>
+                    <small>UPROFE · PANEL DOCENTE</small>
+                    <h1>Panel de tasas</h1>
+                    <p>Compara el importe nominal por tipo y estado. Los pagos parciales se consultan en Recibos.</p>
+                </div>
+                <button class="btn btn-light" t-on-click="cargar" t-att-disabled="state.cargando">
+                    <i class="fa fa-refresh me-1"/> Actualizar</button>
+            </div>
+            <div t-if="state.error" role="alert" class="alert alert-danger" t-esc="state.error"/>
+            <p t-elif="state.cargando" role="status">Cargando…</p>
+            <div t-else="">
+                <div class="filtros">
+                    <label>Buscar<input type="search" class="form-control" t-model="state.texto" placeholder="Liquidación o alumno"/>
+                    </label>
+                    <label>Tipo de tasa<select class="form-select" t-model="state.tipo">
+                            <option value="">Todos</option>
+                            <option t-foreach="state.tipos" t-as="item" t-key="item.id" t-att-value="'' + item.id" t-esc="this.tipoTasa([item.id, item.name])"/>
+                        </select>
+                    </label>
+                    <label class="marca">
+                        <input type="checkbox" t-model="state.sin"/> Sin recibos</label>
+                    <button class="btn btn-outline-secondary" t-on-click="limpiar">Limpiar filtros</button>
+                    <a class="btn btn-outline-secondary" href="/uprofe/tasas" target="_blank" rel="noopener">Vista web ↗</a>
+                </div>
+                <t t-set="lista" t-value="resultados"/>
+                <div class="cifras">
+                    <div>Liquidaciones<strong t-esc="lista.length"/>
+                    </div>
+                    <div>Importe total<strong t-esc="this.euros(this.importe(lista))"/>
+                    </div>
+                    <div>Tasas pendientes<strong t-esc="this.euros(this.importe(lista, 'pendiente'))"/>
+                    </div>
+                    <div>Tasas pagadas<strong t-esc="this.euros(this.importe(lista, 'pagada'))"/>
+                    </div>
+                </div>
+                <div class="cifras">
+                    <div t-foreach="this.desglose(lista)" t-as="grupo" t-key="grupo.id">
+                        <span t-esc="grupo.nombre"/> · <t t-esc="grupo.cantidad"/>
+                        <strong t-esc="this.euros(grupo.importe)"/>
+                        <div class="barra">
+                            <span t-att-style="'width:' + grupo.porcentaje + '%'"/>
+                        </div>
+                        <button class="btn btn-link p-0" t-on-click="() =&gt; this.filtrarTipo(grupo.id)">Ver este tipo</button>
+                    </div>
+                </div>
+                <p class="contador" aria-live="polite">Resultados · <strong t-esc="lista.length"/>
+                </p>
+                <div class="table-responsive tabla">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Liquidación</th>
+                                <th>Alumno</th>
+                                <th>Tipo</th>
+                                <th>Importe</th>
+                                <th>Estado</th>
+                                <th>Recibos</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="lista" t-as="fila" t-key="fila.id">
+                                <td>
+                                    <t t-esc="fila.name"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.nombre(fila.alumno_id)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.tipoTasa(fila.tipo_tasa_id)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.euros(fila.fImporte)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.sEstado === 'pagada' ? 'Pagada' : 'Pendiente'"/>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.recibo_ids.length"/>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrir('tasa', fila.id)">Abrir</button>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.relacionados('recibo', 'tasa_id', fila.id)">Recibos</button>
+                                </td>
+                            </tr>
+                            <tr t-if="!lista.length">
+                                <td colspan="7" class="text-center p-4">No hay registros con estos filtros.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -54,3 +54,11 @@
         }
     }
 }
+
+.uprofe-encuestas .editar-fecha {
+    min-width: 155px;
+    max-width: 230px;
+    white-space: normal;
+    input { border-color: #00694b; }
+    span { display: block; margin-top: 4px; }
+}

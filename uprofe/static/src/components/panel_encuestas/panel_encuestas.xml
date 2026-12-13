@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<templates xml:space="preserve">
+    <t t-name="owl.PanelEncuestasComponente">
+        <div class="up-panel-encuestas h-100 overflow-auto p-4">
+            <div class="cab">
+                <div>
+                    <small>UPROFE · PANEL DOCENTE</small>
+                    <h1>Panel de encuestas</h1>
+                    <p>Compara la actividad de las encuestas. La barra indica qué porcentaje de preguntas tiene alguna respuesta.</p>
+                </div>
+                <button class="btn btn-light" t-on-click="cargar" t-att-disabled="state.cargando">
+                    <i class="fa fa-refresh me-1"/> Actualizar</button>
+            </div>
+            <div t-if="state.error" role="alert" class="alert alert-danger" t-esc="state.error"/>
+            <p t-elif="state.cargando" role="status">Cargando…</p>
+            <div t-else="">
+                <div class="filtros">
+                    <label>Buscar<input type="search" class="form-control" t-model="state.texto" placeholder="Encuesta, código o revisor"/>
+                    </label>
+                    <label>Curso académico<select class="form-select" t-model="state.curso">
+                            <option value="">Todos</option>
+                            <option t-foreach="cursos" t-as="curso" t-key="curso" t-att-value="curso" t-esc="curso"/>
+                        </select>
+                    </label>
+                    <label class="marca">
+                        <input type="checkbox" t-model="state.sin"/> Sin respuestas</label>
+                    <button class="btn btn-outline-secondary" t-on-click="limpiar">Limpiar filtros</button>
+                    <a class="btn btn-outline-secondary" href="/uprofe/encuestas" target="_blank" rel="noopener">Vista web ↗</a>
+                </div>
+                <t t-set="lista" t-value="resultados"/>
+                <div class="cifras">
+                    <div>Encuestas<strong t-esc="lista.length"/>
+                    </div>
+                    <div>Preguntas<strong t-esc="this.suma(lista, 'total')"/>
+                    </div>
+                    <div>Con alguna respuesta<strong t-esc="this.suma(lista, 'contestadas')"/>
+                    </div>
+                    <div>Respuestas registradas<strong t-esc="this.suma(lista, 'respuestas')"/>
+                    </div>
+                </div>
+                <p class="contador" aria-live="polite">Resultados · <strong t-esc="lista.length"/>
+                </p>
+                <div class="table-responsive tabla">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Encuesta</th>
+                                <th>Curso</th>
+                                <th>Revisor</th>
+                                <th>Periodo</th>
+                                <th>Preguntas con respuesta</th>
+                                <th>Respuestas</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="lista" t-as="fila" t-key="fila.id">
+                                <td>
+                                    <t t-esc="fila.name"/>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.sCurso_academico"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.nombre(fila.profesor_id)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.fecha(fila.dtFecha_inicio) + ' – ' + this.fecha(fila.dtFecha_fin)"/>
+                                </td>
+                                <td>
+                                    <span t-esc="fila.contestadas"/> de <span t-esc="fila.pregunta_ids.length"/>
+                                    <div class="barra">
+                                        <span t-att-style="'width:' + fila.porcentaje + '%'"/>
+                                    </div>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.respuestas"/>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrir('encuesta', fila.id)">Abrir</button>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.relacionados('pregunta', 'encuesta_id', fila.id)">Preguntas</button>
+                                </td>
+                            </tr>
+                            <tr t-if="!lista.length">
+                                <td colspan="7" class="text-center p-4">No hay registros con estos filtros.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

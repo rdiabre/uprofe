@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<templates xml:space="preserve">
+    <t t-name="owl.SeguimientosPracticasComponente">
+        <div class="up-seguimientos-practicas h-100 overflow-auto p-4">
+            <div class="cab">
+                <div>
+                    <small>UPROFE · PANEL DOCENTE</small>
+                    <h1>Seguimientos de prácticas</h1>
+                    <p>Revisa las valoraciones del tutor externo y accede al acuerdo correspondiente.</p>
+                </div>
+                <button class="btn btn-light" t-on-click="cargar" t-att-disabled="state.cargando">
+                    <i class="fa fa-refresh me-1"/> Actualizar</button>
+            </div>
+            <div t-if="state.error" role="alert" class="alert alert-danger" t-esc="state.error"/>
+            <p t-elif="state.cargando" role="status">Cargando…</p>
+            <div t-else="">
+                <div class="filtros">
+                    <label>Buscar<input type="search" class="form-control" t-model="state.texto" placeholder="Acuerdo, tutor, título o comentario"/>
+                    </label>
+                    <label>Acuerdo<select class="form-select" t-model="state.acuerdo">
+                            <option value="">Todos</option>
+                            <option t-foreach="state.acuerdos" t-as="item" t-key="item.id" t-att-value="'' + item.id" t-esc="item.name"/>
+                        </select>
+                    </label>
+                    <label class="marca">
+                        <input type="checkbox" t-model="state.sin"/> Sin comentarios</label>
+                    <button class="btn btn-outline-secondary" t-on-click="limpiar">Limpiar filtros</button>
+                </div>
+                <t t-set="lista" t-value="resultados"/>
+                <p class="contador" aria-live="polite">Resultados · <strong t-esc="lista.length"/>
+                </p>
+                <div class="table-responsive tabla">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Acuerdo</th>
+                                <th>Tutor externo</th>
+                                <th>Seguimiento</th>
+                                <th>Nota parcial</th>
+                                <th>Comentarios</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="lista" t-as="fila" t-key="fila.id">
+                                <td>
+                                    <t t-esc="this.fecha(fila.dFecha_emision)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.nombre(fila.acuerdo_id)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.nombre(fila.tutor_externo_id)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.name"/>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.fCalificacion_parcial"/>
+                                </td>
+                                <td>
+                                    <details t-if="fila.sComentarios">
+                                        <summary>Ver comentario</summary>
+                                        <span t-esc="fila.sComentarios"/>
+                                    </details>
+                                    <span t-else="">Sin comentarios</span>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrir('seguimiento_practica', fila.id)">Abrir</button>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrir('acuerdo', fila.acuerdo_id[0])">Acuerdo</button>
+                                </td>
+                            </tr>
+                            <tr t-if="!lista.length">
+                                <td colspan="7" class="text-center p-4">No hay registros con estos filtros.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
