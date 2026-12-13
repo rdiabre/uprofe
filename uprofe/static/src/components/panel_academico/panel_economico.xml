@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="uprofe.PanelAcademico">
+        <div class="o_action o_uprofe_panel h-100 overflow-auto">
+            <div class="o_uprofe_panel_cabecera">
+                <div>
+                    <h2>Panel académico</h2>
+                    <span class="o_uprofe_panel_sub">Titulaciones, alumnos, trabajos finales y defensas</span>
+                </div>
+                <button class="btn btn-primary" t-on-click="actualizar" t-att-disabled="state.cargando">
+                    <i t-attf-class="fa fa-refresh {{ state.cargando ? 'fa-spin' : '' }}"/> Actualizar
+                </button>
+            </div>
+
+            <div t-if="state.cargando and !state.datos" class="o_uprofe_panel_cargando">
+                <i class="fa fa-spinner fa-spin fa-2x"/> Cargando datos…
+            </div>
+            <div t-elif="!state.datos" class="o_uprofe_panel_cargando">No hay datos que mostrar.</div>
+            <t t-else="">
+                <div class="o_uprofe_panel_kpis">
+                    <t t-foreach="state.datos.kpis" t-as="kpi" t-key="kpi.clave">
+                        <TarjetaKpi titulo="kpi.titulo" valor="kpi.valor" icono="kpi.icono" color="kpi.color"
+                                    onClick="() => this.abrirKpi(kpi)"/>
+                    </t>
+                </div>
+
+                <div class="o_uprofe_panel_graficos">
+                    <GraficoBarras titulo="'Trabajos finales por titulación'" datos="state.datos.por_titulacion"
+                                   unidad="'trabajos'" onSeleccion="(barra) => this.abrirTitulacion(barra)"/>
+                </div>
+
+                <div class="o_uprofe_panel_tabla">
+                    <div class="o_uprofe_panel_tabla_cabecera">
+                        <h4>Próximas defensas sin calificar</h4>
+                        <div class="o_uprofe_panel_filtros">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text"><i class="fa fa-search"/></span>
+                                <input type="text" class="form-control" placeholder="Buscar nº, alumno, tribunal o espacio"
+                                       t-model="state.busqueda"/>
+                                <button t-if="state.busqueda" class="btn btn-outline-secondary" t-on-click="limpiarBusqueda">
+                                    <i class="fa fa-times"/>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-hover table-sm mb-0">
+                        <thead>
+                            <tr><th>Nº</th><th>Alumno</th><th>Tribunal</th><th>Espacio</th><th>Fecha</th><th>Hora</th><th></th></tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="defensas" t-as="def" t-key="def.id" class="o_uprofe_panel_fila"
+                                t-on-click="() => this.abrirDefensa(def)">
+                                <td class="fw-bold" t-esc="def.sNum_defensa"/>
+                                <td t-esc="def.alumno_id ? def.alumno_id[1] : '–'"/>
+                                <td t-esc="def.tribunal_tf_id ? def.tribunal_tf_id[1] : '–'"/>
+                                <td t-esc="def.espacio_id ? def.espacio_id[1] : '–'"/>
+                                <td t-esc="def.dFecha"/>
+                                <td t-esc="def.hora"/>
+                                <td><span t-if="esHoy(def)" class="badge text-bg-success">Hoy</span></td>
+                            </tr>
+                            <tr t-if="!defensas.length">
+                                <td colspan="7" class="text-center text-muted fst-italic">No hay defensas pendientes que coincidan.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

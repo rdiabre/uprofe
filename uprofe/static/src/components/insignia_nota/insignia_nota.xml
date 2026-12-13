@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="uprofe.InsigniaNotaField">
+        <span t-if="sinCalificar" class="o_uprofe_insignia o_uprofe_insignia_pendiente">
+            <i class="fa fa-hourglass-half"/> Sin calificar
+        </span>
+        <span t-else="" t-attf-class="o_uprofe_insignia o_uprofe_insignia_{{ tramo.clase }}"
+              t-att-title="tramo.etiqueta">
+            <i t-attf-class="fa {{ tramo.icono }}"/> <t t-esc="notaFormateada"/> · <t t-esc="tramo.etiqueta"/>
+        </span>
+    </t>
+</templates>

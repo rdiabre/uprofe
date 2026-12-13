@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_uprofe_panel_academico" model="ir.actions.client">
+        <field name="name">Panel académico</field>
+        <field name="tag">uprofe.panel_academico</field>
+    </record>
+    <menuitem id="menu_uprofe_panel_academico" name="Panel académico" parent="menu_uprofe_owl_root"
+              groups="group_uprofe_manager" action="action_uprofe_panel_academico" sequence="30"/>
+</odoo>
