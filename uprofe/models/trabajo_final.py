@@ -3,6 +3,13 @@ import re
 
 from odoo import models, fields, api
 
+def cambia(record, campo, nuevo):
+    #True si el valor que llega en write es distinto del que ya tiene el registro (vale también para Many2one)
+    actual = record[campo]
+    if hasattr(actual, 'id'):
+        return nuevo != actual.id
+    return nuevo != actual
+
 MAX_NUM_TF = 20
 MAX_TITULO = 200
 MAX_RESUMEN = 2000
@@ -189,3 +196,55 @@ class TrabajoFinal(models.Model):
                                f"Se ha puesto el curso {plan.sCurso_academico}.",
                 }
             }
+
+    #regla 1: el tutor tiene que poder tutorizar (bTutor_interno)
+    @api.constrains('profesor_id')
+    def _check_tutor_interno(self):
+        for record in self:
+            if not record.profesor_id.bTutor_interno:
+                raise models.ValidationError(
+                    f"{record.profesor_id.name} {record.profesor_id.sApellidos} no está marcado como tutor interno.")
+
+    #regla 2: un alumno no puede tener a la vez dos trabajos sin calificar de la misma titulación
+    @api.constrains('alumno_id', 'plan_estudio_id', 'fCalificacion')
+    def _check_un_trabajo_abierto(self):
+        for record in self:
+            if not record.fCalificacion and self.search_count([
+                    ('id', '!=', record.id),
+                    ('alumno_id', '=', record.alumno_id.id),
+                    ('titulacion_id', '=', record.plan_estudio_id.titulacion_id.id),
+                    ('fCalificacion', '=', 0)]):
+                raise models.ValidationError(
+                    f"{record.alumno_id.name} ya tiene otro trabajo final sin calificar en {record.plan_estudio_id.titulacion_id.name}.")
+
+    #regla 3: el trabajo solo se califica (nota entre 0 y 10) cuando su defensa ya está calificada
+    @api.constrains('fCalificacion')
+    def _check_calificacion_vs_defensa(self):
+        for record in self:
+            if not 0 <= record.fCalificacion <= 10:
+                raise models.ValidationError("La calificación debe estar entre 0 y 10.")
+            if record.fCalificacion:
+                defensa = self.env['uprofe.defensa_tf'].search([('trabajo_final_id', '=', record.id)], limit=1)
+                if not defensa or not defensa.fCalificacion:
+                    raise models.ValidationError(
+                        f"El trabajo {record.sNum_tf} solo se puede calificar cuando su defensa esté calificada.")
+
+    def write(self, vals):
+        #regla 4: con una defensa asignada no se cambian ni alumno, ni plan, ni tutor, ni curso
+        protegidos = ('alumno_id', 'plan_estudio_id', 'profesor_id', 'sCurso_academico')
+        if any(campo in vals for campo in protegidos):
+            for record in self:
+                if self.env['uprofe.defensa_tf'].search_count([('trabajo_final_id', '=', record.id)]):
+                    for campo in protegidos:
+                        if campo in vals and cambia(record, campo, vals[campo]):
+                            raise models.ValidationError(
+                                f"El trabajo {record.sNum_tf} ya tiene defensa: no se puede cambiar {self._fields[campo].string.lower()}.")
+        return super().write(vals)
+
+    #regla 5: no se borra un trabajo con defensa
+    def unlink(self):
+        defensas = self.env['uprofe.defensa_tf'].search([('trabajo_final_id', 'in', self.ids)])
+        if defensas:
+            raise models.ValidationError(
+                f"No se puede borrar: tiene las defensas {', '.join(defensas.mapped('sNum_defensa'))}. Bórralas antes.")
+        return super().unlink()

@@ -3,6 +3,13 @@ import re
 
 from odoo import models, fields, api
 
+def cambia(record, campo, nuevo):
+    #True si el valor que llega en write es distinto del que ya tiene el registro (vale también para Many2one)
+    actual = record[campo]
+    if hasattr(actual, 'id'):
+        return nuevo != actual.id
+    return nuevo != actual
+
 MAX_AREA = 100
 #ORCID: Estaba en el diagrama y se lo he pedido a la IA --> 4 bloques de 4 cifras separados por guiones; la última puede ser una X. Ej: 0000-0002-1825-0097
 REGEX_ORCID = r'^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$' 
@@ -112,3 +119,34 @@ class Investigador(models.Model):
         if self.sArea_investigacion:
             area = self.sArea_investigacion.strip()
             self.sArea_investigacion = area[:1].upper() + area[1:]
+
+    def write(self, vals):
+        for record in self:
+            #regla 1: la persona del investigador no se cambia una vez creado
+            if 'persona_id' in vals and cambia(record, 'persona_id', vals['persona_id']):
+                raise models.ValidationError("La persona de un investigador no se puede cambiar una vez creado.")
+            #regla 2: el ORCID es un identificador permanente: se puede rellenar, pero no cambiar una vez puesto
+            if 'sOrcid' in vals and record.sOrcid and cambia(record, 'sOrcid', vals['sOrcid']):
+                raise models.ValidationError(f"El ORCID de {record.name} ya está asignado y no se puede cambiar.")
+        resultado = super().write(vals)
+        #regla 3: un investigador trabaja sobre al menos una línea (1,N): no se le pueden quitar todas al editarlo
+        if 'linea_investigacion_ids' in vals:
+            for record in self:
+                if not record.linea_investigacion_ids:
+                    raise models.ValidationError(f"{record.name} no puede quedarse sin líneas de investigación.")
+        return resultado
+
+    def unlink(self):
+        for record in self:
+            #regla 4: no se borra un investigador con publicaciones (se perdería la autoría)
+            if record.publicacion_ids:
+                raise models.ValidationError(
+                    f"No se puede borrar a {record.name}: tiene {len(record.publicacion_ids)} publicaciones.")
+        #regla 5: ni si forma parte de un tribunal (hay que sustituirlo antes)
+        if 'uprofe.tribunal_tf' in self.env:
+            tribunales = self.env['uprofe.tribunal_tf'].search([('investigador_ids', 'in', self.ids)])
+            if tribunales:
+                raise models.ValidationError(
+                    f"No se puede borrar: pertenece a los tribunales {', '.join(tribunales.mapped('sNum_tribunal'))}. "
+                    f"Sustitúyelo primero en cada uno de ellos.")
+        return super().unlink()

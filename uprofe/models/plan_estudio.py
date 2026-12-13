@@ -4,6 +4,13 @@ import re
 
 from odoo import models, fields, api
 
+def cambia(record, campo, nuevo):
+    #True si el valor que llega en write es distinto del que ya tiene el registro (vale también para Many2one)
+    actual = record[campo]
+    if hasattr(actual, 'id'):
+        return nuevo != actual.id
+    return nuevo != actual
+
 REGEX_CURSO = r'^(\d{4})/(\d{4})$'
 PRIMER_ANIO = 2000
 MAX_MB = 10  #tamaño máximo del PDF en megas
@@ -134,3 +141,38 @@ class PlanEstudio(models.Model):
                                f"Se propone el curso {self.sCurso_academico}.",
                 }
             }
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('binFichero') and not vals.get('sNombre_fichero'):
+                titulacion = self.env['uprofe.titulacion'].browse(vals.get('titulacion_id'))
+                curso = (vals.get('sCurso_academico') or '').replace('/', '-')
+                vals['sNombre_fichero'] = f"plan_{titulacion.sCod_titulacion or 'titulacion'}_{curso}.pdf"
+        return super().create(vals_list)
+
+    def write(self, vals):
+        for record in self:
+            #regla 2: titulación y curso no se cambian si el plan ya tiene trabajos finales
+            for campo in ('titulacion_id', 'sCurso_academico'):
+                if campo in vals and cambia(record, campo, vals[campo]) and record.trabajo_final_ids:
+                    raise models.ValidationError(
+                        f"No se puede cambiar la titulación ni el curso del plan {record.display_name}: tiene trabajos finales.")
+            #regla 3: un plan de un curso pasado es histórico: no se cambia su curso ni se reemplaza su fichero
+            if record.sCurso_academico < record._curso_actual():
+                if 'sCurso_academico' in vals and cambia(record, 'sCurso_academico', vals['sCurso_academico']):
+                    raise models.ValidationError(f"El plan {record.display_name} es de un curso pasado y no se puede modificar.")
+                if record.sNombre_fichero and ('binFichero' in vals or 'sNombre_fichero' in vals):
+                    raise models.ValidationError(f"El plan {record.display_name} es de un curso pasado: su fichero ya no se puede reemplazar.")
+        return super().write(vals)
+
+    def unlink(self):
+        for record in self:
+            #regla 4: no se borra un plan con trabajos finales
+            if record.trabajo_final_ids:
+                raise models.ValidationError(
+                    f"No se puede borrar el plan {record.display_name}: tiene {len(record.trabajo_final_ids)} trabajos finales.")
+            #regla 5: los planes de cursos pasados se conservan como histórico
+            if record.sCurso_academico < record._curso_actual():
+                raise models.ValidationError(f"El plan {record.display_name} es de un curso pasado y se conserva como histórico.")
+        return super().unlink()

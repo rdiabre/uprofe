@@ -15,14 +15,13 @@ class PrestamoEquipo(models.Model):
     )
 
     #Depndencia con alumno
-    """
     alumno_id = fields.Many2one(
         "uprofe.alumno",
         string="Alumno",
         required=True,
         ondelete="restrict"
     )
-    """
+
     dFecha_prestamo = fields.Date(
         string="Fecha de préstamo", required=True, default=fields.Date.context_today
     )

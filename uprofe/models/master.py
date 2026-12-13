@@ -1,6 +1,13 @@
 # -*- coding: utf-8 -*-
 from odoo import models, fields, api
 
+def cambia(record, campo, nuevo):
+    #True si el valor que llega en write es distinto del que ya tiene el registro (vale también para Many2one)
+    actual = record[campo]
+    if hasattr(actual, 'id'):
+        return nuevo != actual.id
+    return nuevo != actual
+
 #Un máster dura entre 1 y 2 cursos y tiene entre 60 y 120 créditos
 MIN_CURSOS_MASTER = 1
 MAX_CURSOS_MASTER = 2
@@ -58,3 +65,43 @@ class Master(models.Model):
         if self.name:
             nombre = self.name.strip()
             self.name = nombre[:1].upper() + nombre[1:]
+
+
+    #regla 1: los créditos por curso tienen que ser coherentes con los créditos totales y la duración
+    @api.constrains('iCreditos_totales', 'iDuracion_cursos', 'titulacion_id')
+    def _check_creditos_por_curso(self):
+        minimo, maximo = MAX_CREDITOS_MASTER
+        for record in self:
+            if record.iDuracion_cursos and not minimo <= record.iCreditos_totales / record.iDuracion_cursos <= maximo:
+                raise models.ValidationError(
+                    f"Un master debe tener entre {minimo} y {maximo} créditos por curso "
+                    f"(ahora tiene {record.iCreditos_totales / record.iDuracion_cursos:.1f}).")
+
+    #regla 2: no puede haber dos másteres con el mismo nombre (sin distinguir mayúsculas)
+    @api.constrains('name', 'titulacion_id')
+    def _check_nombre_unico(self):
+        for record in self:
+            if record.name and self.search_count([('id', '!=', record.id), ('name', '=ilike', record.name.strip())]):
+                raise models.ValidationError(f"Ya existe un master con el nombre {record.name}.")
+
+    def write(self, vals):
+        for record in self:
+            #regla 3: la titulación de un master es la suya desde que se crea, no se cambia
+            if 'titulacion_id' in vals and cambia(record, 'titulacion_id', vals['titulacion_id']):
+                raise models.ValidationError("La titulación de un master no se puede cambiar una vez creado.")
+            #regla 4: la orientación no se cambia si la titulación ya tiene planes de estudio
+            if 'selOrientacion' in vals and cambia(record, 'selOrientacion', vals['selOrientacion']) and record.titulacion_id.plan_estudio_ids:
+                raise models.ValidationError(
+                    f"No se puede cambiar la orientación de {record.name}: ya tiene planes de estudio.")
+        return super().write(vals)
+
+    #regla 5: al borrar un master se borra también su titulación (si no, quedaría suelta), salvo que tenga planes
+    def unlink(self):
+        for record in self:
+            if record.titulacion_id.plan_estudio_ids:
+                raise models.ValidationError(
+                    f"No se puede borrar {record.name}: tiene {len(record.titulacion_id.plan_estudio_ids)} planes de estudio.")
+        titulaciones = self.mapped('titulacion_id')
+        resultado = super().unlink()
+        titulaciones.unlink()
+        return resultado
