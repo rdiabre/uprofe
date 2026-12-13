@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ========================================================= -->
+        <!-- 1. UBICACIONES Y EDIFICIOS                                -->
+        <!-- ========================================================= -->
+        <record id="ubicacion_demo_01" model="uprofe.ubicacion">
+            <field name="name">UBI-DEMO-01</field>
+            <field name="fLatitud">37.3542000</field>
+            <field name="fLongitud">-5.9391000</field>
+        </record>
+
+        <record id="ubicacion_demo_02" model="uprofe.ubicacion">
+            <field name="name">UBI-DEMO-02</field>
+            <field name="fLatitud">37.3538000</field>
+            <field name="fLongitud">-5.9378000</field>
+        </record>
+
+        <record id="edificio_demo_01" model="uprofe.edificio">
+            <field name="name">E-DEMO-01</field>
+            <field name="sNombre">Edificio de Ciencias y Tecnología</field>
+            <field name="ubicacion_id" ref="ubicacion_demo_01"/>
+        </record>
+
+        <record id="edificio_demo_02" model="uprofe.edificio">
+            <field name="name">E-DEMO-02</field>
+            <field name="sNombre">Edificio de Recursos Universitarios</field>
+            <field name="ubicacion_id" ref="ubicacion_demo_02"/>
+        </record>
+
+        <!-- ========================================================= -->
+        <!-- 2. ESPACIOS Y SALA DE ESTUDIO                             -->
+        <!-- ========================================================= -->
+        <record id="espacio_sala_estudio_demo" model="uprofe.espacio">
+            <field name="name">SALA-EST-01</field>
+            <field name="iCapacidad">40</field>
+            <field name="iPlanta">0</field>
+            <field name="edificio_id" ref="edificio_demo_01"/>
+        </record>
+
+        <record id="espacio_aula_polivalente_demo" model="uprofe.espacio">
+            <field name="name">ESP-POL-01</field>
+            <field name="iCapacidad">35</field>
+            <field name="iPlanta">1</field>
+            <field name="edificio_id" ref="edificio_demo_01"/>
+        </record>
+
+        <record id="espacio_estudio_grupal_demo" model="uprofe.espacio">
+            <field name="name">ESP-GRU-01</field>
+            <field name="iCapacidad">25</field>
+            <field name="iPlanta">0</field>
+            <field name="edificio_id" ref="edificio_demo_02"/>
+        </record>
+
+        <record id="espacio_multimedia_demo" model="uprofe.espacio">
+            <field name="name">ESP-MUL-01</field>
+            <field name="iCapacidad">18</field>
+            <field name="iPlanta">2</field>
+            <field name="edificio_id" ref="edificio_demo_02"/>
+        </record>
+
+        <record id="sala_estudio_demo_01" model="uprofe.sala_estudio">
+            <field name="espacio_id" ref="espacio_sala_estudio_demo"/>
+            <field name="sTipo">Sala de estudio silenciosa</field>
+            <field name="sRequisitos">Mantener silencio. No se permite consumir alimentos junto a los puestos de trabajo.</field>
+        </record>
+
+        <!-- ========================================================= -->
+        <!-- 3. CATEGORÍAS, EQUIPO DE MANTENIMIENTO Y OBJETOS          -->
+        <!-- ========================================================= -->
+        <record id="categoria_equipos_demo" model="maintenance.equipment.category">
+            <field name="name">UPROFE - Equipos tecnológicos</field>
+        </record>
+
+        <record id="categoria_mobiliario_demo" model="maintenance.equipment.category">
+            <field name="name">UPROFE - Mobiliario</field>
+        </record>
+
+        <record id="equipo_mantenimiento_demo" model="maintenance.team">
+            <field name="name">Equipo de mantenimiento UPROFE</field>
+        </record>
+
+        <record id="equipo_portatil_demo" model="maintenance.equipment">
+            <field name="name">Portátil UPO-001</field>
+            <field name="model">HP ProBook 450</field>
+            <field name="serial_no">UPO-LAP-001</field>
+            <field name="location">Edificio E-DEMO-01 - Sala de estudio</field>
+            <field name="category_id" ref="categoria_equipos_demo"/>
+            <field name="maintenance_team_id" ref="equipo_mantenimiento_demo"/>
+            <field name="sTipo_objeto">equipo</field>
+            <field name="state">seminuevo</field>
+        </record>
+
+        <record id="equipo_tablet_demo" model="maintenance.equipment">
+            <field name="name">Tableta UPO-002</field>
+            <field name="model">Lenovo Tab P11</field>
+            <field name="serial_no">UPO-TAB-002</field>
+            <field name="location">Edificio E-DEMO-01 - Sala de estudio</field>
+            <field name="category_id" ref="categoria_equipos_demo"/>
+            <field name="maintenance_team_id" ref="equipo_mantenimiento_demo"/>
+            <field name="sTipo_objeto">equipo</field>
+            <field name="state">seminuevo</field>
+        </record>
+
+        <record id="equipo_proyector_demo" model="maintenance.equipment">
+            <field name="name">Proyector UPO-003</field>
+            <field name="model">Epson EB-X49</field>
+            <field name="serial_no">UPO-PRO-003</field>
+            <field name="location">Edificio E-DEMO-02 - Espacio multimedia</field>
+            <field name="category_id" ref="categoria_equipos_demo"/>
+            <field name="maintenance_team_id" ref="equipo_mantenimiento_demo"/>
+            <field name="sTipo_objeto">equipo</field>
+            <field name="state">averiado</field>
+        </record>
+
+        <record id="equipo_camara_demo" model="maintenance.equipment">
+            <field name="name">Cámara UPO-004</field>
+            <field name="model">Canon EOS 250D</field>
+            <field name="serial_no">UPO-CAM-004</field>
+            <field name="location">Edificio E-DEMO-02 - Espacio grupal</field>
+            <field name="category_id" ref="categoria_equipos_demo"/>
+            <field name="maintenance_team_id" ref="equipo_mantenimiento_demo"/>
+            <field name="sTipo_objeto">equipo</field>
+            <field name="state">nuevo</field>
+        </record>
+
+        <record id="mobiliario_silla_demo" model="maintenance.equipment">
+            <field name="name">Silla ergonómica UPO-005</field>
+            <field name="model">Silla de estudio</field>
+            <field name="serial_no">UPO-MOB-005</field>
+            <field name="location">Edificio E-DEMO-01 - Sala de estudio</field>
+            <field name="category_id" ref="categoria_mobiliario_demo"/>
+            <field name="maintenance_team_id" ref="equipo_mantenimiento_demo"/>
+            <field name="sTipo_objeto">mobiliario</field>
+            <field name="state">desgastado</field>
+        </record>
+
+        <!-- ========================================================= -->
+        <!-- 4. INVENTARIOS Y LÍNEAS                                  -->
+        <!-- ========================================================= -->
+        <record id="inventario_demo_01" model="uprofe.inventario">
+            <field name="name">INV-DEMO-001</field>
+            <field name="dFecha_inventariado">2026-12-10</field>
+            <field name="espacio_id" ref="espacio_sala_estudio_demo"/>
+            <field name="responsable_id" ref="persona_dolores_fuertes"/>
+            <field name="sObservaciones">Revisión de los recursos tecnológicos y mobiliario de la sala de estudio.</field>
+        </record>
+
+        <record id="inventario_demo_02" model="uprofe.inventario">
+            <field name="name">INV-DEMO-002</field>
+            <field name="dFecha_inventariado">2026-12-11</field>
+            <field name="espacio_id" ref="espacio_multimedia_demo"/>
+            <field name="responsable_id" ref="persona_alan_brito"/>
+            <field name="sObservaciones">Comprobación de los equipos audiovisuales del espacio multimedia.</field>
+        </record>
+
+        <record id="inventario_linea_demo_01" model="uprofe.inventario.linea">
+            <field name="inventario_id" ref="inventario_demo_01"/>
+            <field name="objeto_id" ref="equipo_portatil_demo"/>
+            <field name="bEncontrado" eval="True"/>
+            <field name="sObservaciones">Equipo localizado y en condiciones normales de uso.</field>
+        </record>
+
+        <record id="inventario_linea_demo_02" model="uprofe.inventario.linea">
+            <field name="inventario_id" ref="inventario_demo_01"/>
+            <field name="objeto_id" ref="equipo_tablet_demo"/>
+            <field name="bEncontrado" eval="True"/>
+            <field name="sObservaciones">Tableta localizada. Se recomienda revisar periódicamente el conector de carga.</field>
+        </record>
+
+        <record id="inventario_linea_demo_03" model="uprofe.inventario.linea">
+            <field name="inventario_id" ref="inventario_demo_01"/>
+            <field name="objeto_id" ref="mobiliario_silla_demo"/>
+            <field name="bEncontrado" eval="False"/>
+            <field name="sObservaciones">No localizada durante la revisión. Pendiente de comprobación de su ubicación.</field>
+        </record>
+
+        <record id="inventario_linea_demo_04" model="uprofe.inventario.linea">
+            <field name="inventario_id" ref="inventario_demo_02"/>
+            <field name="objeto_id" ref="equipo_proyector_demo"/>
+            <field name="bEncontrado" eval="True"/>
+            <field name="sObservaciones">Equipo localizado, pero presenta una avería que impide su utilización.</field>
+        </record>
+
+        <record id="inventario_linea_demo_05" model="uprofe.inventario.linea">
+            <field name="inventario_id" ref="inventario_demo_02"/>
+            <field name="objeto_id" ref="equipo_camara_demo"/>
+            <field name="bEncontrado" eval="True"/>
+            <field name="sObservaciones">Equipo localizado y operativo.</field>
+        </record>
+
+        <!-- ========================================================= -->
+        <!-- 5. HORARIOS DE DISPONIBILIDAD Y FRANJAS                  -->
+        <!-- ========================================================= -->
+        <!-- company_id=False evita copiar automáticamente las franjas  -->
+        <!-- del calendario de la compañía al crear estos calendarios.   -->
+        <record id="horario_sala_estudio_demo" model="resource.calendar">
+            <field name="name">Disponibilidad - Sala de estudio UPROFE</field>
+            <field name="tz">Europe/Madrid</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="horario_espacio_grupal_demo" model="resource.calendar">
+            <field name="name">Disponibilidad - Espacio grupal UPROFE</field>
+            <field name="tz">Europe/Madrid</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="franja_sala_lun_09_demo" model="resource.calendar.attendance">
+            <field name="name">Lunes 09:00 - 10:00</field>
+            <field name="calendar_id" ref="horario_sala_estudio_demo"/>
+            <field name="dayofweek">0</field>
+            <field name="hour_from">9.0</field>
+            <field name="hour_to">10.0</field>
+            <field name="day_period">morning</field>
+        </record>
+
+        <record id="franja_sala_lun_10_demo" model="resource.calendar.attendance">
+            <field name="name">Lunes 10:00 - 11:00</field>
+            <field name="calendar_id" ref="horario_sala_estudio_demo"/>
+            <field name="dayofweek">0</field>
+            <field name="hour_from">10.0</field>
+            <field name="hour_to">11.0</field>
+            <field name="day_period">morning</field>
+        </record>
+
+        <record id="franja_sala_lun_11_demo" model="resource.calendar.attendance">
+            <field name="name">Lunes 11:00 - 12:00</field>
+            <field name="calendar_id" ref="horario_sala_estudio_demo"/>
+            <field name="dayofweek">0</field>
+            <field name="hour_from">11.0</field>
+            <field name="hour_to">12.0</field>
+            <field name="day_period">morning</field>
+        </record>
+
+        <record id="franja_grupal_mar_09_demo" model="resource.calendar.attendance">
+            <field name="name">Martes 09:00 - 10:00</field>
+            <field name="calendar_id" ref="horario_espacio_grupal_demo"/>
+            <field name="dayofweek">1</field>
+            <field name="hour_from">9.0</field>
+            <field name="hour_to">10.0</field>
+            <field name="day_period">morning</field>
+        </record>
+
+        <record id="franja_grupal_mar_10_demo" model="resource.calendar.attendance">
+            <field name="name">Martes 10:00 - 11:00</field>
+            <field name="calendar_id" ref="horario_espacio_grupal_demo"/>
+            <field name="dayofweek">1</field>
+            <field name="hour_from">10.0</field>
+            <field name="hour_to">11.0</field>
+            <field name="day_period">morning</field>
+        </record>
+
+        <!-- Asociamos los calendarios a sus espacios después de crearlos. -->
+        <record id="espacio_sala_estudio_demo" model="uprofe.espacio">
+            <field name="horario_disponibilidad_ids" eval="[(4, ref('horario_sala_estudio_demo'))]"/>
+        </record>
+
+        <record id="espacio_estudio_grupal_demo" model="uprofe.espacio">
+            <field name="horario_disponibilidad_ids" eval="[(4, ref('horario_espacio_grupal_demo'))]"/>
+        </record>
+
+        <!-- ========================================================= -->
+        <!-- 6. PRÉSTAMOS DE EQUIPOS                                  -->
+        <!-- ========================================================= -->
+        <record id="prestamo_equipo_demo_01" model="uprofe.prestamo.equipo">
+            <field name="name">PRE-EQ-DEMO-001</field>
+            <field name="equipo_id" ref="equipo_portatil_demo"/>
+            <field name="alumno_id" ref="alumno_aitor_tilla"/>
+            <field name="dFecha_prestamo">2026-12-10</field>
+        </record>
+
+        <record id="prestamo_equipo_demo_02" model="uprofe.prestamo.equipo">
+            <field name="name">PRE-EQ-DEMO-002</field>
+            <field name="equipo_id" ref="equipo_tablet_demo"/>
+            <field name="alumno_id" ref="alumno_lola_mento"/>
+            <field name="dFecha_prestamo">2026-12-09</field>
+            <field name="dFecha_devolucion">2026-12-11</field>
+        </record>
+
+        <!-- ========================================================= -->
+        <!-- 7. INCIDENCIAS                                           -->
+        <!-- ========================================================= -->
+        <record id="incidencia_demo_01" model="maintenance.request">
+            <field name="codigo_incidencia">INC-DEMO-001</field>
+            <field name="name">El proyector no enciende</field>
+            <field name="equipment_id" ref="equipo_proyector_demo"/>
+            <field name="maintenance_team_id" ref="equipo_mantenimiento_demo"/>
+            <field name="priority">3</field>
+            <field name="request_date">2026-12-12</field>
+            <field name="fCoste_relacionado">125.50</field>
+            <field name="description" type="html">
+                <p>El proyector no se enciende al conectarlo a la corriente. Se solicita una revisión del sistema de alimentación.</p>
+            </field>
+        </record>
+
+        <record id="incidencia_demo_02" model="maintenance.request">
+            <field name="codigo_incidencia">INC-DEMO-002</field>
+            <field name="name">Problema en el conector de carga de la tableta</field>
+            <field name="equipment_id" ref="equipo_tablet_demo"/>
+            <field name="maintenance_team_id" ref="equipo_mantenimiento_demo"/>
+            <field name="priority">2</field>
+            <field name="request_date">2026-12-12</field>
+            <field name="fCoste_relacionado">35.00</field>
+            <field name="description" type="html">
+                <p>El conector de carga presenta holgura. Se recomienda revisar el puerto antes de que la avería empeore.</p>
+            </field>
+        </record>
+
+        <!-- ========================================================= -->
+        <!-- 8. RESERVAS DE ESPACIOS                                  -->
+        <!-- ========================================================= -->
+        <record id="reserva_demo_01" model="uprofe.reserva.horario">
+            <field name="name">RES-DEMO-001</field>
+            <field name="dFecha_solicitud">2026-12-11</field>
+            <field name="dFecha_uso">2027-01-11</field>
+            <field name="state">confirmada</field>
+            <field name="persona_id" ref="persona_lola_mento"/>
+            <field name="espacio_id" ref="espacio_sala_estudio_demo"/>
+            <field name="franja_ids" eval="[(6, 0, [ref('franja_sala_lun_09_demo'), ref('franja_sala_lun_10_demo')])]"/>
+        </record>
+
+        <record id="reserva_demo_02" model="uprofe.reserva.horario">
+            <field name="name">RES-DEMO-002</field>
+            <field name="dFecha_solicitud">2026-12-11</field>
+            <field name="dFecha_uso">2027-01-11</field>
+            <field name="state">pendiente</field>
+            <field name="persona_id" ref="persona_aitor_tilla"/>
+            <field name="espacio_id" ref="espacio_sala_estudio_demo"/>
+            <field name="franja_ids" eval="[(6, 0, [ref('franja_sala_lun_11_demo')])]"/>
+        </record>
+
+        <record id="reserva_demo_03" model="uprofe.reserva.horario">
+            <field name="name">RES-DEMO-003</field>
+            <field name="dFecha_solicitud">2026-12-11</field>
+            <field name="dFecha_uso">2027-01-12</field>
+            <field name="state">rechazada</field>
+            <field name="persona_id" ref="persona_susana_torio"/>
+            <field name="espacio_id" ref="espacio_estudio_grupal_demo"/>
+            <field name="franja_ids" eval="[(6, 0, [ref('franja_grupal_mar_09_demo'), ref('franja_grupal_mar_10_demo')])]"/>
+        </record>
+
+    </data>
+</odoo>

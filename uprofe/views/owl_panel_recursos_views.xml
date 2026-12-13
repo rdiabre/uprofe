@@ -1,0 +1,17 @@
+<odoo>
+
+    <record id="action_owl_panel_recursos" model="ir.actions.client">
+        <field name="name">Panel de recursos</field>
+        <field name="tag">uprofe.action_panel_recursos</field>
+    </record>
+
+    <menuitem
+        id="menu_owl_panel_recursos"
+        name="Panel de recursos"
+        parent="menu_recursos"
+        action="action_owl_panel_recursos"
+        groups="group_uprofe_manager"
+        sequence="5"
+    />
+
+</odoo>

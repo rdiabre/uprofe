@@ -1,4 +1,5 @@
-from odoo import models, fields
+from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 
 class InventarioLinea(models.Model):
@@ -28,3 +29,11 @@ class InventarioLinea(models.Model):
             "Este objeto ya está incluido en el inventario.",
         )
     ]
+
+    @api.constrains("objeto_id")
+    def _check_tipo_objeto(self):
+        for record in self:
+            if record.objeto_id.sTipo_objeto not in ("mobiliario", "equipo"):
+                raise ValidationError(
+                    "Solo se pueden inventariar objetos de tipo " "mobiliario o equipo."
+                )

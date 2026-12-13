@@ -13,7 +13,7 @@
             <div t-else="" class="d-flex flex-wrap gap-3">
                 <t t-if="state.filtro != 'laboratorios'">
                     <div t-foreach="state.aulas" t-as="aula" t-key="'a' + aula.id" class="panel-tarjeta" t-on-click="() => this.abrir('uprofe.aula', aula.id)">
-                        <h5><t t-esc="aula.sCod_espacio"/></h5>
+                        <h5><t t-esc="aula.name"/></h5>
                         <p><t t-esc='aula.edificio_id ? aula.edificio_id[1] : "—"'/></p>
                         <p>Planta <t t-esc="aula.iPlanta"/> · <t t-esc="aula.iCapacidad"/> plazas</p>
                         <span class="badge text-bg-primary"><t t-esc="tipos[aula.tipo_aula]"/></span>
@@ -21,7 +21,7 @@
                 </t>
                 <t t-if="state.filtro != 'aulas'">
                     <div t-foreach="state.laboratorios" t-as="lab" t-key="'l' + lab.id" class="panel-tarjeta" t-on-click="() => this.abrir('uprofe.laboratorio', lab.id)">
-                        <h5><t t-esc="lab.sCod_espacio"/></h5>
+                        <h5><t t-esc="lab.name"/></h5>
                         <p><t t-esc='lab.edificio_id ? lab.edificio_id[1] : "—"'/></p>
                         <p>Planta <t t-esc="lab.iPlanta"/> · <t t-esc="lab.iCapacidad"/> plazas</p>
                         <span class="badge text-bg-success"><t t-esc="lab.especialidad"/></span>

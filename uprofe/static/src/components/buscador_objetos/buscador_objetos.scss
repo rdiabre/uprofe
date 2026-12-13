@@ -1,0 +1,24 @@
+
+.uprofe-buscador-objetos {
+    background-color: #f8f9fa;
+    min-height: 100%;
+
+    .card {
+        border-radius: 8px;
+        border-color: #e5e9ef;
+    }
+
+    .card-header {
+        border-bottom-color: #e5e9ef;
+    }
+
+    .table th {
+        white-space: nowrap;
+    }
+
+    .badge {
+        font-size: 0.8rem;
+        padding: 6px 9px;
+        font-weight: 500;
+    }
+}

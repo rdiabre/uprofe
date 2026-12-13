@@ -20,8 +20,8 @@ export class EspaciosCampus extends Component {
         this.state.cargando = true;
         this.state.error = "";
         try {
-            this.state.aulas = await this.orm.searchRead("uprofe.aula", [], ["sCod_espacio", "edificio_id", "iPlanta", "iCapacidad", "tipo_aula"], {order: "sCod_espacio asc"});
-            this.state.laboratorios = await this.orm.searchRead("uprofe.laboratorio", [], ["sCod_espacio", "edificio_id", "iPlanta", "iCapacidad", "especialidad"], {order: "sCod_espacio asc"});
+            this.state.aulas = await this.orm.searchRead("uprofe.aula", [], ["name", "edificio_id", "iPlanta", "iCapacidad", "tipo_aula"], {order: "name asc"});
+            this.state.laboratorios = await this.orm.searchRead("uprofe.laboratorio", [], ["name", "edificio_id", "iPlanta", "iCapacidad", "especialidad"], {order: "name asc"});
         } catch (error) {
             this.state.aulas = [];
             this.state.laboratorios = [];

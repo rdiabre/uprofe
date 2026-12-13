@@ -1,4 +1,4 @@
-id,sCod_espacio,edificio_id:id,iPlanta,iCapacidad,tipo_aula,calendario_academico
+id,name,edificio_id:id,iPlanta,iCapacidad,tipo_aula,calendario_academico
 aula_01,AULA-0.01,edificio_pru_01,0,120,docente,2026-2027
 aula_02,AULA-0.02,edificio_pru_01,0,90,docente,2026-2027
 aula_03,AULA-1.01,edificio_pru_01,1,40,informatica,2026-2027

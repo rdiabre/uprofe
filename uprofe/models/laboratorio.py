@@ -65,20 +65,20 @@ class Laboratorio(models.Model):
             if record.normas_seguridad and len(record.normas_seguridad.strip()) < 10:
                 raise ValidationError('Las normas de seguridad deben tener al menos 10 caracteres.')
 
-    @api.depends('sCod_espacio', 'edificio_id')
+    @api.depends('name', 'edificio_id')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = f"{record.sCod_espacio or ''} ({record.edificio_id.sNombre or ''})"
+            record.display_name = f"{record.name or ''} ({record.edificio_id.sNombre or ''})"
 
-    @api.onchange('sCod_espacio')
+    @api.onchange('name')
     def _onchange_cod_espacio(self):
-        if self.sCod_espacio:
-            self.sCod_espacio = self.sCod_espacio.strip().upper()
+        if self.name:
+            self.name = self.name.strip().upper()
 
     def _sincronizar_datos_espacio(self, vals):
-        if vals.get('sCod_espacio'):
-            vals['sCod_espacio'] = vals['sCod_espacio'].strip().upper()
-            vals['cod_espacio'] = vals['sCod_espacio']
+        if vals.get('name'):
+            vals['name'] = vals['name'].strip().upper()
+            vals['cod_espacio'] = vals['name']
         if 'iCapacidad' in vals:
             vals['capacidad'] = vals['iCapacidad']
         if 'iPlanta' in vals:

@@ -1,0 +1,34 @@
+
+.uprofe-panel-recursos {
+    background-color: #f8f9fa;
+    min-height: 100%;
+
+    .card {
+        border-radius: 8px;
+        border-color: #e5e9ef;
+    }
+
+    .card-header {
+        border-bottom-color: #e5e9ef;
+    }
+
+    .progress {
+        border-radius: 10px;
+        background-color: #e9ecef;
+    }
+
+    .progress-bar {
+        border-radius: 10px;
+        transition: width 0.3s ease;
+    }
+
+    .table th {
+        white-space: nowrap;
+    }
+
+    .badge {
+        font-size: 0.8rem;
+        padding: 6px 9px;
+        font-weight: 500;
+    }
+}

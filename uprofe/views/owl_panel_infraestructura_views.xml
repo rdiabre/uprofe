@@ -1,0 +1,13 @@
+<odoo>
+    <record id="action_owl_panel_infraestructura" model="ir.actions.client">
+        <field name="name">Panel de infraestructura</field>
+        <field name="tag">uprofe.action_panel_infraestructura</field>
+    </record>
+
+    <menuitem
+        id="menu_owl_panel_infraestructura"
+        name="Panel de infraestructura"
+        parent="menu_infraestructura"
+        action="action_owl_panel_infraestructura"
+        sequence="50"/>
+</odoo>

@@ -109,7 +109,7 @@ class DefensaTF(models.Model):
                         f"{round(SEPARACION_DEFENSAS * 60)} minutos.")
                 if otra.espacio_id == record.espacio_id:
                     raise models.ValidationError(
-                        f"El espacio {record.espacio_id.sCod_espacio} ya está ocupado por la defensa {otra.sNum_defensa} a las "
+                        f"El espacio {record.espacio_id.name} ya está ocupado por la defensa {otra.sNum_defensa} a las "
                         f"{formatear_hora(otra.fHora)}. Entre dos defensas en el mismo espacio tienen que pasar al menos "
                         f"{round(SEPARACION_DEFENSAS * 60)} minutos.")
 

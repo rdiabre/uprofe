@@ -1,0 +1,17 @@
+<odoo>
+
+    <record id="action_owl_buscador_objetos" model="ir.actions.client">
+        <field name="name">Buscador de objetos</field>
+        <field name="tag">uprofe.action_buscador_objetos</field>
+    </record>
+
+    <menuitem
+        id="menu_owl_buscador_objetos"
+        name="Buscador de objetos"
+        parent="menu_recursos"
+        action="action_owl_buscador_objetos"
+        groups="group_uprofe_manager"
+        sequence="4"
+    />
+
+</odoo>

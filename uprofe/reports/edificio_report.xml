@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="uprofe_edificio_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; color: #333333;">
+
+                        <!-- Cabecera -->
+                        <div
+                            style="background-color: #1f3a5f; color: white; padding: 20px; margin-bottom: 20px;">
+                            <h2 style="margin: 0; color: white; font-size: 25px;">
+                                INFORME DE INFRAESTRUCTURA
+                            </h2>
+                            <p style="margin: 5px 0 0 0; color: #dce6f1; font-size: 13px;">
+                                Gestión de edificios y espacios universitarios - UPO
+                            </p>
+                        </div>
+
+                        <!-- Datos del edificio -->
+                        <div
+                            style="border-left: 4px solid #2e86ab; background-color: #f4f8fb; padding: 12px; margin-bottom: 20px;">
+                            <h3 style="color: #1f3a5f; margin: 0 0 10px 0; font-size: 17px;">
+                                Identificación del edificio
+                            </h3>
+
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 50%; padding: 6px;">
+                                        <strong>Número de edificio:</strong>
+                                        <span t-field="doc.name" />
+                                    </td>
+                                    <td style="width: 50%; padding: 6px;">
+                                        <strong>Nombre:</strong>
+                                        <span t-field="doc.sNombre" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="padding: 6px;">
+                                        <strong>Código de ubicación:</strong>
+                                        <span t-field="doc.ubicacion_id.name" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 6px;">
+                                        <strong>Latitud:</strong>
+                                        <span t-field="doc.ubicacion_id.fLatitud" />
+                                    </td>
+                                    <td style="padding: 6px;">
+                                        <strong>Longitud:</strong>
+                                        <span t-field="doc.ubicacion_id.fLongitud" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Indicadores -->
+                        <div style="background-color: #e3eef6; padding: 15px; margin-bottom: 25px;">
+                            <table
+                                style="width: 100%; text-align: center; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 50%; padding: 8px;">
+                                        <div
+                                            style="color: #1f3a5f; font-size: 13px; font-weight: bold;">
+                                            ESPACIOS REGISTRADOS
+                                        </div>
+                                        <div
+                                            style="color: #2e86ab; font-size: 25px; font-weight: bold;">
+                                            <span t-field="doc.iNumero_de_espacios" />
+                                        </div>
+                                    </td>
+                                    <td
+                                        style="width: 50%; padding: 8px; border-left: 1px solid #b8cbdc;">
+                                        <div
+                                            style="color: #1f3a5f; font-size: 13px; font-weight: bold;">
+                                            CAPACIDAD TOTAL
+                                        </div>
+                                        <div
+                                            style="color: #2e86ab; font-size: 25px; font-weight: bold;">
+                                            <span t-field="doc.iCapacidad_total" /> personas </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Relación de espacios -->
+                        <h3
+                            style="color: #1f3a5f; font-size: 18px; border-bottom: 2px solid #2e86ab; padding-bottom: 8px; margin-bottom: 12px;">
+                            Relación de espacios del edificio
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
+                            <thead>
+                                <tr style="background-color: #1f3a5f; color: white;">
+                                    <th style="padding: 9px; text-align: left; color: white;">Código</th>
+                                    <th style="padding: 9px; text-align: center; color: white;">Planta</th>
+                                    <th style="padding: 9px; text-align: center; color: white;">Capacidad</th>
+                                    <th style="padding: 9px; text-align: center; color: white;">Tipo
+                                        de espacio</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <t t-foreach="doc.espacio_ids" t-as="espacio">
+                                    <tr style="border-bottom: 1px solid #d9e2ea;">
+                                        <td style="padding: 9px;">
+                                            <span t-field="espacio.name" />
+                                        </td>
+                                        <td style="padding: 9px; text-align: center;">
+                                            <span t-field="espacio.iPlanta" />
+                                        </td>
+                                        <td style="padding: 9px; text-align: center;">
+                                            <span t-field="espacio.iCapacidad" />
+                                        </td>
+                                        <td style="padding: 9px; text-align: center;">
+                                            <t t-if="espacio.aula_ids">
+                                                Aula
+                                            </t>
+                                            <t t-if="espacio.laboratorio_ids">
+                                                Laboratorio
+                                            </t>
+                                            <t t-if="espacio.sala_estudio_ids">
+                                                Sala de estudio
+                                            </t>
+                                            <t
+                                                t-if="not espacio.aula_ids and not espacio.laboratorio_ids and not espacio.sala_estudio_ids">
+                                                General
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </t>
+
+                                <tr t-if="not doc.espacio_ids">
+                                    <td colspan="4"
+                                        style="padding: 15px; text-align: center; color: #777777;">
+                                        No hay espacios registrados en este edificio.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Resumen -->
+                        <div
+                            style="margin-top: 25px; background-color: #f4f8fb; border: 1px solid #d9e2ea; padding: 15px; page-break-inside: avoid;">
+                            <h3 style="color: #1f3a5f; font-size: 16px; margin: 0 0 10px 0;">
+                                Resumen de infraestructura
+                            </h3>
+
+                            <p style="margin: 5px 0;"> El edificio <strong>
+                                    <span t-field="doc.sNombre" />
+                                </strong>
+                                dispone de <strong>
+                                    <span t-field="doc.iNumero_de_espacios" />
+                                </strong>
+                                espacios registrados, con una capacidad total de <strong><span
+                                        t-field="doc.iCapacidad_total" /> personas</strong>. </p>
+
+                            <p style="margin: 5px 0;"> Su ubicación geográfica está identificada
+                                mediante el código <strong>
+                                    <span t-field="doc.ubicacion_id.name" />
+                                </strong>
+                                .
+                            </p>
+                        </div>
+
+                        <!-- Pie -->
+                        <div
+                            style="margin-top: 30px; border-top: 1px solid #d9e2ea; padding-top: 8px; text-align: right; color: #777777; font-size: 10px;">
+                            Documento generado por el sistema UPROFE.
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

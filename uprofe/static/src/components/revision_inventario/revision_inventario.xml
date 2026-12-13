@@ -1,0 +1,281 @@
+
+<templates xml:space="preserve">
+
+    <t t-name="uprofe.RevisionInventario" owl="1">
+
+        <div class="o_action h-100 overflow-auto uprofe-revision-inventario">
+            <div class="container-fluid p-3">
+
+                <!-- Cabecera -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="mb-1">Revisión de inventario</h2>
+                        <p class="text-muted mb-0">
+                            Control y verificación de objetos inventariados.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-outline-primary"
+                            t-on-click="actualizar"
+                            t-att-disabled="state.cargandoLineas">
+                        <i class="fa fa-refresh me-1"/>
+                        Actualizar
+                    </button>
+                </div>
+
+                <!-- Cargando -->
+                <t t-if="state.cargando">
+                    <div class="text-center p-5">
+                        <i class="fa fa-spinner fa-spin fa-2x"/>
+                        <p class="mt-2 text-muted">Cargando inventarios...</p>
+                    </div>
+                </t>
+
+                <!-- Sin inventarios -->
+                <t t-elif="!state.inventarios.length">
+                    <div class="alert alert-info">
+                        No existen inventarios registrados.
+                    </div>
+                </t>
+
+                <t t-else="">
+
+                    <!-- Selector -->
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body">
+                            <label class="form-label fw-bold">
+                                Seleccionar inventario
+                            </label>
+
+                            <select class="form-select"
+                                    t-on-change="onInventarioChange">
+                                <t t-foreach="state.inventarios"
+                                   t-as="inventario"
+                                   t-key="inventario.id">
+                                    <option t-att-value="inventario.id"
+                                            t-att-selected="inventario.id === state.inventarioId">
+                                        <t t-esc="inventario.name"/>
+                                        - <t t-esc="formatearFecha(inventario.dFecha_inventariado)"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Datos generales -->
+                    <t t-if="inventarioSeleccionado">
+                        <div class="card shadow-sm mb-3">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-2">
+                                        <span class="text-muted d-block">Inventario</span>
+                                        <strong t-esc="inventarioSeleccionado.name"/>
+                                    </div>
+
+                                    <div class="col-md-4 mb-2">
+                                        <span class="text-muted d-block">Fecha</span>
+                                        <strong t-esc="formatearFecha(inventarioSeleccionado.dFecha_inventariado)"/>
+                                    </div>
+
+                                    <div class="col-md-4 mb-2">
+                                        <span class="text-muted d-block">Espacio</span>
+                                        <strong t-esc="inventarioSeleccionado.espacio_id ? inventarioSeleccionado.espacio_id[1] : '-'"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Resumen -->
+                    <div class="row mb-3">
+
+                        <div class="col-md-4 mb-2">
+                            <div class="card shadow-sm border-start border-4 border-primary">
+                                <div class="card-body">
+                                    <span class="text-muted">Total de objetos</span>
+                                    <h3 class="mb-0" t-esc="totalObjetos"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <div class="card shadow-sm border-start border-4 border-success">
+                                <div class="card-body">
+                                    <span class="text-muted">Encontrados</span>
+                                    <h3 class="mb-0 text-success" t-esc="totalEncontrados"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <div class="card shadow-sm border-start border-4 border-warning">
+                                <div class="card-body">
+                                    <span class="text-muted">Pendientes</span>
+                                    <h3 class="mb-0 text-warning" t-esc="totalPendientes"/>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Progreso -->
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <strong>Progreso de revisión</strong>
+                                <strong t-esc="porcentajeEncontrados + '%'"/>
+                            </div>
+
+                            <div class="progress" style="height: 12px;">
+                                <div class="progress-bar bg-success"
+                                     role="progressbar"
+                                     t-att-style="'width: ' + porcentajeEncontrados + '%'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabla -->
+                    <div class="card shadow-sm">
+
+                        <div class="card-header bg-white py-3">
+                            <div class="row align-items-center">
+                                <div class="col-md-6 mb-2 mb-md-0">
+                                    <h5 class="mb-0">Objetos inventariados</h5>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <input type="text"
+                                           class="form-control"
+                                           placeholder="Buscar objeto..."
+                                           t-att-value="state.busqueda"
+                                           t-on-input="onBusqueda"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filtros -->
+                        <div class="px-3 py-2 border-bottom">
+                            <div class="btn-group btn-group-sm">
+
+                                <button t-att-class="state.filtro === 'todos' ? 'btn btn-primary' : 'btn btn-outline-primary'"
+                                        t-on-click="() => this.cambiarFiltro('todos')">
+                                    Todos
+                                </button>
+
+                                <button t-att-class="state.filtro === 'encontrados' ? 'btn btn-success' : 'btn btn-outline-success'"
+                                        t-on-click="() => this.cambiarFiltro('encontrados')">
+                                    Encontrados
+                                </button>
+
+                                <button t-att-class="state.filtro === 'pendientes' ? 'btn btn-warning' : 'btn btn-outline-warning'"
+                                        t-on-click="() => this.cambiarFiltro('pendientes')">
+                                    Pendientes
+                                </button>
+
+                            </div>
+                        </div>
+
+                        <!-- Cargando líneas -->
+                        <t t-if="state.cargandoLineas">
+                            <div class="text-center p-4">
+                                <i class="fa fa-spinner fa-spin"/>
+                                <span class="ms-2">Cargando objetos...</span>
+                            </div>
+                        </t>
+
+                        <!-- Sin líneas -->
+                        <t t-elif="!state.lineas.length">
+                            <div class="text-center p-4 text-muted">
+                                Este inventario no contiene objetos.
+                            </div>
+                        </t>
+
+                        <!-- Sin resultados -->
+                        <t t-elif="!lineasVisibles.length">
+                            <div class="text-center p-4 text-muted">
+                                No se encontraron objetos con esos criterios.
+                            </div>
+                        </t>
+
+                        <t t-else="">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Objeto</th>
+                                            <th>Tipo</th>
+                                            <th>Estado</th>
+                                            <th class="text-center">Encontrado</th>
+                                            <th>Observaciones</th>
+                                            <th class="text-center">Acción</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <t t-foreach="lineasVisibles"
+                                           t-as="linea"
+                                           t-key="linea.id">
+
+                                            <tr>
+                                                <td class="fw-bold">
+                                                    <t t-esc="linea.objetoNombre"/>
+                                                </td>
+
+                                                <td>
+                                                    <t t-esc="linea.tipoTexto"/>
+                                                </td>
+
+                                                <td>
+                                                    <t t-esc="linea.estadoTexto"/>
+                                                </td>
+
+                                                <td class="text-center">
+                                                    <input type="checkbox"
+                                                           class="form-check-input"
+                                                           t-att-checked="linea.bEncontrado"
+                                                           t-on-change="(ev) => this.cambiarEncontrado(linea, ev)"/>
+                                                </td>
+
+                                                <td style="min-width: 220px;">
+                                                    <textarea class="form-control form-control-sm"
+                                                              rows="2"
+                                                              placeholder="Observaciones..."
+                                                              t-att-value="linea.sObservaciones"
+                                                              t-on-input="(ev) => this.cambiarObservaciones(linea, ev)"/>
+                                                </td>
+
+                                                <td class="text-center">
+                                                    <button class="btn btn-sm btn-primary"
+                                                            t-on-click="() => this.guardarLinea(linea)"
+                                                            t-att-disabled="!linea.modificado || state.guardandoId === linea.id">
+
+                                                        <t t-if="state.guardandoId === linea.id">
+                                                            <i class="fa fa-spinner fa-spin"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <i class="fa fa-save"/>
+                                                            Guardar
+                                                        </t>
+
+                                                    </button>
+                                                </td>
+                                            </tr>
+
+                                        </t>
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        </t>
+
+                    </div>
+
+                </t>
+
+            </div>
+        </div>
+
+    </t>
+
+</templates>

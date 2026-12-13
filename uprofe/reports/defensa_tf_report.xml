@@ -10,7 +10,7 @@
                         <p><strong>Hora: </strong> <span t-field="doc.fHora" t-options='{"widget": "float_time"}' /></p>
                         <p>
                             <strong>Lugar: </strong>
-                            <span t-esc="doc.espacio_id.sCod_espacio" />
+                            <span t-esc="doc.espacio_id.name" />
                             <t t-if="doc.espacio_id.edificio_id">; Edificio: <span t-esc="doc.espacio_id.edificio_id.sNombre" /></t>
                         </p>
                         <p>
