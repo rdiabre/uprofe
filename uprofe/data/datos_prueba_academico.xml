@@ -43,19 +43,19 @@
 
         <!-- ============ Espacios donde se defiende ============ -->
         <record id="acad_espacio_01" model="uprofe.espacio">
-            <field name="sCod_espacio">SALA-DEF-01</field>
+            <field name="name">SALA-DEF-01</field>
             <field name="iCapacidad">40</field>
             <field name="iPlanta">0</field>
             <field name="edificio_id" ref="edificio_pru_01"/>
         </record>
         <record id="acad_espacio_02" model="uprofe.espacio">
-            <field name="sCod_espacio">SALA-DEF-02</field>
+            <field name="name">SALA-DEF-02</field>
             <field name="iCapacidad">30</field>
             <field name="iPlanta">1</field>
             <field name="edificio_id" ref="edificio_pru_01"/>
         </record>
         <record id="acad_espacio_03" model="uprofe.espacio">
-            <field name="sCod_espacio">SALA-DEF-03</field>
+            <field name="name">SALA-DEF-03</field>
             <field name="iCapacidad">25</field>
             <field name="iPlanta">1</field>
             <field name="edificio_id" ref="edificio_pru_01"/>

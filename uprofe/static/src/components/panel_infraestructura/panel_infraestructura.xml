@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="uprofe.PanelInfraestructura" owl="1">
+        <div class="o_panel_infraestructura">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h2 class="mb-1">Panel de infraestructura</h2>
+                    <p class="text-muted mb-0">Visión general de aulas, laboratorios, salas de estudio y espacios.</p>
+                </div>
+                <button class="btn btn-outline-primary" t-on-click="cargarDatos" t-att-disabled="state.cargando">
+                    <i class="fa fa-refresh me-1"/> Actualizar
+                </button>
+            </div>
+
+            <t t-if="state.error">
+                <div class="alert alert-danger" role="alert">
+                    <strong>No se ha podido cargar el panel.</strong>
+                    <div t-esc="state.error"/>
+                </div>
+            </t>
+            <t t-elif="state.cargando">
+                <div class="text-center text-muted py-5">
+                    <i class="fa fa-spinner fa-spin fa-2x mb-2"/>
+                    <div>Cargando infraestructura...</div>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="o_infra_kpis">
+                    <div class="o_infra_kpi">
+                        <span class="o_infra_kpi_label">Espacios registrados</span>
+                        <strong t-esc="state.espacios.length"/>
+                    </div>
+                    <div class="o_infra_kpi">
+                        <span class="o_infra_kpi_label">Capacidad total</span>
+                        <strong t-esc="totalCapacidad"/>
+                        <small>plazas</small>
+                    </div>
+                    <div class="o_infra_kpi">
+                        <span class="o_infra_kpi_label">Edificios</span>
+                        <strong t-esc="state.edificios.length"/>
+                    </div>
+                    <div class="o_infra_kpi">
+                        <span class="o_infra_kpi_label">Capacidad media</span>
+                        <strong t-esc="capacidadMedia"/>
+                        <small>plazas por espacio</small>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                    <div class="col-12 col-xl-5">
+                        <section class="o_infra_card h-100">
+                            <div class="o_infra_section_title">
+                                <h4>Distribución por tipo</h4>
+                                <span class="text-muted small">Según el modelo especializado</span>
+                            </div>
+                            <t t-foreach="resumenTipos" t-as="tipo" t-key="tipo.key">
+                                <div class="o_infra_bar_item">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span t-esc="tipo.nombre"/>
+                                        <strong t-esc="tipo.cantidad"/>
+                                    </div>
+                                    <div class="progress" role="progressbar" t-att-aria-valuenow="tipo.porcentaje" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar" t-att-style="'width: ' + tipo.porcentaje + '%'"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </section>
+                    </div>
+                    <div class="col-12 col-xl-7">
+                        <section class="o_infra_card h-100">
+                            <div class="o_infra_section_title">
+                                <h4>Espacios por edificio</h4>
+                                <span class="text-muted small">Número de espacios y capacidad acumulada</span>
+                            </div>
+                            <t t-if="state.edificios.length">
+                                <t t-foreach="state.edificios" t-as="edificio" t-key="edificio.id">
+                                    <div class="o_infra_building_item">
+                                        <div class="d-flex justify-content-between gap-2 mb-1">
+                                            <strong t-esc="edificio.nombre"/>
+                                            <span class="text-muted small">
+                                                <t t-esc="edificio.totalEspacios"/> espacios · <t t-esc="edificio.capacidadTotal"/> plazas
+                                            </span>
+                                        </div>
+                                        <div class="progress" role="progressbar" t-att-aria-valuenow="edificio.porcentaje" aria-valuemin="0" aria-valuemax="100">
+                                            <div class="progress-bar" t-att-style="'width: ' + edificio.porcentaje + '%'"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </t>
+                            <p t-else="" class="text-muted mb-0">No hay edificios registrados.</p>
+                        </section>
+                    </div>
+                </div>
+
+                <section class="o_infra_card mt-3">
+                    <div class="o_infra_section_title">
+                        <div>
+                            <h4>Listado de espacios</h4>
+                            <span class="text-muted small">
+                                Mostrando <t t-esc="espaciosFiltrados.length"/> de <t t-esc="state.espacios.length"/> espacios
+                            </span>
+                        </div>
+                    </div>
+                    <div class="o_infra_filters">
+                        <div class="o_infra_search">
+                            <i class="fa fa-search"/>
+                            <input type="text" class="form-control" placeholder="Buscar por código, edificio, planta o tipo..." t-model="state.busqueda"/>
+                        </div>
+                        <select class="form-select" t-model="state.tipoSeleccionado">
+                            <option value="todos">Todos los tipos</option>
+                            <option value="aula">Aulas</option>
+                            <option value="laboratorio">Laboratorios</option>
+                            <option value="sala">Salas de estudio</option>
+                            <option value="general">Espacios generales</option>
+                        </select>
+                        <select class="form-select" t-model="state.edificioSeleccionado">
+                            <option value="todos">Todos los edificios</option>
+                            <t t-foreach="state.edificios" t-as="edificio" t-key="edificio.id">
+                                <option t-att-value="edificio.id" t-esc="edificio.nombre"/>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Tipo</th>
+                                    <th>Detalle</th>
+                                    <th>Edificio</th>
+                                    <th class="text-center">Planta</th>
+                                    <th class="text-end">Capacidad</th>
+                                    <th class="text-end"> </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="espaciosFiltrados.length">
+                                    <t t-foreach="espaciosFiltrados" t-as="espacio" t-key="espacio.id">
+                                        <tr>
+                                            <td class="fw-semibold" t-esc="espacio.codigo"/>
+                                            <td>
+                                                <span t-att-class="'o_infra_badge o_infra_badge_' + espacio.tipo" t-esc="espacio.tipoTexto"/>
+                                            </td>
+                                            <td t-esc="espacio.detalle"/>
+                                            <td t-esc="espacio.edificio"/>
+                                            <td class="text-center" t-esc="espacio.planta"/>
+                                            <td class="text-end" t-esc="espacio.capacidad"/>
+                                            <td class="text-end">
+                                                <button class="btn btn-sm btn-light" t-on-click="() => this.abrirEspacio(espacio)" title="Abrir ficha">
+                                                    <i class="fa fa-external-link"/>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <tr t-else="">
+                                    <td colspan="7" class="text-center text-muted py-4">No hay espacios que coincidan con los filtros.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <p class="o_infra_footnote">
+                    Los datos comunes (código, capacidad, planta y edificio) se obtienen de <strong>Espacio</strong>.
+                    Los modelos especializados aportan únicamente su clasificación y sus atributos propios.
+                </p>
+            </t>
+        </div>
+    </t>
+</templates>

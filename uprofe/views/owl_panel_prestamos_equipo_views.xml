@@ -1,0 +1,17 @@
+<odoo>
+
+    <record id="action_owl_panel_prestamos_equipo"
+            model="ir.actions.client">
+        <field name="name">Panel de préstamos de equipos</field>
+        <field name="tag">uprofe.action_panel_prestamos_equipo</field>
+    </record>
+
+    <menuitem
+        id="menu_owl_panel_prestamos_equipo"
+        name="Panel de préstamos"
+        parent="menu_reservas"
+        action="action_owl_panel_prestamos_equipo"
+        sequence="40"
+    />
+
+</odoo>

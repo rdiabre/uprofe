@@ -1,0 +1,227 @@
+
+<templates xml:space="preserve">
+
+    <t t-name="uprofe.BuscadorObjetos" owl="1">
+
+        <div class="o_action h-100 overflow-auto uprofe-buscador-objetos">
+            <div class="container-fluid p-3">
+
+                <!-- Cabecera -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="mb-1">Buscador de objetos inventariables</h2>
+                        <p class="text-muted mb-0">
+                            Consulta y localización de mobiliario y equipos.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-outline-primary"
+                            t-on-click="cargarObjetos"
+                            t-att-disabled="state.cargando">
+                        <i class="fa fa-refresh me-1"/>
+                        Actualizar
+                    </button>
+                </div>
+
+                <t t-if="state.cargando">
+                    <div class="text-center p-5">
+                        <i class="fa fa-spinner fa-spin fa-2x"/>
+                        <p class="mt-2 text-muted">Cargando objetos...</p>
+                    </div>
+                </t>
+
+                <t t-else="">
+
+                    <!-- Resumen -->
+                    <div class="row mb-4">
+
+                        <div class="col-md-4 mb-2">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <span class="text-muted">
+                                        Total de objetos
+                                    </span>
+                                    <h3 t-esc="totalObjetos" class="mb-0"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <div class="card shadow-sm border-start border-4 border-primary">
+                                <div class="card-body">
+                                    <span class="text-muted">Mobiliario</span>
+                                    <h3 class="mb-0 text-primary"
+                                        t-esc="totalMobiliario"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <div class="card shadow-sm border-start border-4 border-success">
+                                <div class="card-body">
+                                    <span class="text-muted">Equipos</span>
+                                    <h3 class="mb-0 text-success"
+                                        t-esc="totalEquipos"/>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Filtros -->
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body">
+
+                            <h5 class="mb-3">Filtros de búsqueda</h5>
+
+                            <div class="row">
+
+                                <div class="col-lg-4 mb-3">
+                                    <label class="form-label fw-bold">
+                                        Buscar objeto
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           placeholder="Nombre, número de serie o categoría..."
+                                           t-att-value="state.busqueda"
+                                           t-on-input="onBusqueda"/>
+                                </div>
+
+                                <div class="col-lg-3 mb-3">
+                                    <label class="form-label fw-bold">
+                                        Tipo de objeto
+                                    </label>
+
+                                    <select class="form-select"
+                                            t-on-change="onTipoChange">
+
+                                        <option value="todos">Todos</option>
+                                        <option value="mobiliario">Mobiliario</option>
+                                        <option value="equipo">Equipo</option>
+
+                                    </select>
+                                </div>
+
+                                <div class="col-lg-3 mb-3">
+                                    <label class="form-label fw-bold">
+                                        Estado
+                                    </label>
+
+                                    <select class="form-select"
+                                            t-on-change="onEstadoChange">
+
+                                        <option value="todos">Todos</option>
+                                        <option value="nuevo">Nuevo</option>
+                                        <option value="seminuevo">Seminuevo</option>
+                                        <option value="desgastado">Desgastado</option>
+                                        <option value="averiado">Averiado</option>
+                                        <option value="desaparecido">Desaparecido</option>
+
+                                    </select>
+                                </div>
+
+                                <div class="col-lg-2 mb-3 d-flex align-items-end">
+                                    <button class="btn btn-outline-secondary w-100"
+                                            t-on-click="limpiarFiltros">
+                                        <i class="fa fa-eraser me-1"/>
+                                        Limpiar
+                                    </button>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Resultados -->
+                    <div class="card shadow-sm">
+
+                        <div class="card-header bg-white py-3 d-flex justify-content-between">
+                            <h5 class="mb-0">Resultados</h5>
+
+                            <span class="badge bg-primary">
+                                <t t-esc="objetosFiltrados.length"/> objetos
+                            </span>
+                        </div>
+
+                        <t t-if="!objetosFiltrados.length">
+                            <div class="text-center p-5 text-muted">
+                                <i class="fa fa-search fa-2x mb-3"/>
+                                <p class="mb-0">
+                                    No se han encontrado objetos con esos criterios.
+                                </p>
+                            </div>
+                        </t>
+
+                        <t t-else="">
+                            <div class="table-responsive">
+
+                                <table class="table table-hover align-middle mb-0">
+
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Nombre</th>
+                                            <th>Tipo</th>
+                                            <th>Estado</th>
+                                            <th>Número de serie</th>
+                                            <th>Categoría</th>
+                                            <th class="text-center">Acción</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        <tr t-foreach="objetosFiltrados"
+                                            t-as="objeto"
+                                            t-key="objeto.id">
+
+                                            <td class="fw-bold">
+                                                <t t-esc="objeto.name"/>
+                                            </td>
+
+                                            <td>
+                                                <t t-esc="obtenerTipo(objeto.sTipo_objeto)"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-att-class="'badge ' + claseEstado(objeto.state)">
+                                                    <t t-esc="obtenerEstado(objeto.state)"/>
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <t t-esc="objeto.serial_no || '-'"/>
+                                            </td>
+
+                                            <td>
+                                                <t t-esc="objeto.category_id ? objeto.category_id[1] : '-'"/>
+                                            </td>
+
+                                            <td class="text-center">
+                                                <button class="btn btn-sm btn-outline-primary"
+                                                        t-on-click="() => this.abrirFicha(objeto.id)">
+                                                    <i class="fa fa-external-link me-1"/>
+                                                    Abrir ficha
+                                                </button>
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        </t>
+
+                    </div>
+
+                </t>
+
+            </div>
+        </div>
+
+    </t>
+
+</templates>

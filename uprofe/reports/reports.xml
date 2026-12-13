@@ -39,7 +39,7 @@
         <field name="binding_model_id" ref="model_uprofe_tribunal_tf" />
         <field name="binding_type">report</field>
     </record>
-    
+
     <record id="action_acta_report" model="ir.actions.report">
         <field name="name">Acta de calificaciones</field>
         <field name="model">uprofe.acta</field>
@@ -69,6 +69,56 @@
         <field name="paperformat_id" ref="paperformat_uprofe_a4"/>
         <field name="print_report_name">'Encuesta - %s' % (object.sCod_encuesta)</field>
         <field name="binding_model_id" ref="model_uprofe_encuesta"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_uprofe_inventario_report" model="ir.actions.report">
+        <field name="name">Informe de inventario</field>
+        <field name="model">uprofe.inventario</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uprofe.uprofe_inventario_template</field>
+        <field name="print_report_name">'Inventario - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_uprofe_inventario" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_uprofe_prestamo_equipo_report" model="ir.actions.report">
+        <field name="name">Informe de préstamo de equipo</field>
+        <field name="model">uprofe.prestamo.equipo</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uprofe.uprofe_prestamo_equipo_template</field>
+        <field name="print_report_name">'Prestamo - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_uprofe_prestamo_equipo" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_uprofe_edificio_report" model="ir.actions.report">
+        <field name="name">Informe de infraestructura</field>
+        <field name="model">uprofe.edificio</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uprofe.uprofe_edificio_template</field>
+        <field name="print_report_name">'Infraestructura - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_uprofe_edificio" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_uprofe_incidencia_report" model="ir.actions.report">
+        <field name="name">Informe de incidencia</field>
+        <field name="model">maintenance.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uprofe.uprofe_incidencia_template</field>
+        <field name="print_report_name">'Incidencia - %s' % (object.codigo_incidencia)</field>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_request" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_uprofe_reserva_horario_report" model="ir.actions.report">
+        <field name="name">Informe de reserva</field>
+        <field name="model">uprofe.reserva.horario</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uprofe.uprofe_reserva_horario_template</field>
+        <field name="print_report_name">'Reserva - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_uprofe_reserva_horario" />
         <field name="binding_type">report</field>
     </record>
 </odoo>

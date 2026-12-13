@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.EspaciosCampus">
+        <div class="uprofe-espacios h-100 overflow-auto p-4">
+            <div class="panel-cabecera"><span>UPROFE · INFRAESTRUCTURA</span><h1>Espacios del campus</h1><p>Consulta las aulas y laboratorios disponibles.</p></div>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button t-attf-class="btn btn-sm {{ state.filtro == 'todos' ? 'btn-primary' : 'btn-outline-primary' }}" t-on-click="() => this.filtrar('todos')">Todos</button>
+                <button t-attf-class="btn btn-sm {{ state.filtro == 'aulas' ? 'btn-primary' : 'btn-outline-primary' }}" t-on-click="() => this.filtrar('aulas')">Aulas</button>
+                <button t-attf-class="btn btn-sm {{ state.filtro == 'laboratorios' ? 'btn-primary' : 'btn-outline-primary' }}" t-on-click="() => this.filtrar('laboratorios')">Laboratorios</button>
+            </div>
+            <div t-if="state.error" class="alert alert-danger" role="alert"><t t-esc="state.error"/></div>
+            <p t-elif="state.cargando">Cargando…</p>
+            <div t-else="" class="d-flex flex-wrap gap-3">
+                <t t-if="state.filtro != 'laboratorios'">
+                    <div t-foreach="state.aulas" t-as="aula" t-key="'a' + aula.id" class="panel-tarjeta" t-on-click="() => this.abrir('uprofe.aula', aula.id)">
+                        <h5><t t-esc="aula.name"/></h5>
+                        <p><t t-esc='aula.edificio_id ? aula.edificio_id[1] : "—"'/></p>
+                        <p>Planta <t t-esc="aula.iPlanta"/> · <t t-esc="aula.iCapacidad"/> plazas</p>
+                        <span class="badge text-bg-primary"><t t-esc="tipos[aula.tipo_aula]"/></span>
+                    </div>
+                </t>
+                <t t-if="state.filtro != 'aulas'">
+                    <div t-foreach="state.laboratorios" t-as="lab" t-key="'l' + lab.id" class="panel-tarjeta" t-on-click="() => this.abrir('uprofe.laboratorio', lab.id)">
+                        <h5><t t-esc="lab.name"/></h5>
+                        <p><t t-esc='lab.edificio_id ? lab.edificio_id[1] : "—"'/></p>
+                        <p>Planta <t t-esc="lab.iPlanta"/> · <t t-esc="lab.iCapacidad"/> plazas</p>
+                        <span class="badge text-bg-success"><t t-esc="lab.especialidad"/></span>
+                    </div>
+                </t>
+                <p t-if="!state.aulas.length and !state.laboratorios.length">No hay espacios registrados.</p>
+            </div>
+        </div>
+    </t>
+</templates>

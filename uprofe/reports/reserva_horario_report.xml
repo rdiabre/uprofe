@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="uprofe_reserva_horario_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; color: #333333;">
+
+                        <!-- Cabecera -->
+                        <div
+                            style="background-color: #1f3a5f; color: white; padding: 20px; margin-bottom: 20px;">
+                            <h2 style="margin: 0; color: white; font-size: 25px;">
+                                INFORME DE RESERVA DE ESPACIO
+                            </h2>
+                            <p style="margin: 5px 0 0 0; color: #dce6f1; font-size: 13px;">
+                                Gestión de reservas universitarias - UPO
+                            </p>
+                        </div>
+
+                        <!-- Identificación de la reserva -->
+                        <div
+                            style="border-left: 4px solid #2e86ab; background-color: #f4f8fb; padding: 12px; margin-bottom: 20px;">
+                            <h3 style="color: #1f3a5f; margin: 0 0 10px 0; font-size: 17px;">
+                                Datos de la reserva
+                            </h3>
+
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 50%; padding: 6px;">
+                                        <strong>Código de reserva:</strong>
+                                        <span t-field="doc.name" />
+                                    </td>
+                                    <td style="width: 50%; padding: 6px;">
+                                        <strong>Fecha de solicitud:</strong>
+                                        <span t-field="doc.dFecha_solicitud" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 6px;">
+                                        <strong>Solicitante:</strong>
+                                        <span t-field="doc.persona_id" />
+                                    </td>
+                                    <td style="padding: 6px;">
+                                        <strong>Fecha de uso:</strong>
+                                        <span t-field="doc.dFecha_uso" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Estado -->
+                        <div
+                            style="background-color: #e3eef6; padding: 15px; margin-bottom: 25px; text-align: center;">
+                            <strong style="color: #1f3a5f; font-size: 14px;">
+                                ESTADO DE LA RESERVA
+                            </strong>
+                            <div
+                                style="margin-top: 6px; font-size: 21px; font-weight: bold; color: #2e86ab;">
+                                <span t-field="doc.state" />
+                            </div>
+                        </div>
+
+                        <!-- Información del espacio -->
+                        <h3
+                            style="color: #1f3a5f; font-size: 18px; border-bottom: 2px solid #2e86ab; padding-bottom: 8px; margin-bottom: 12px;">
+                            Espacio reservado
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                            <tr style="background-color: #1f3a5f; color: white;">
+                                <th style="padding: 10px; text-align: left; color: white;">
+                                    Código del espacio
+                                </th>
+                                <th style="padding: 10px; text-align: center; color: white;">
+                                    Edificio
+                                </th>
+                                <th style="padding: 10px; text-align: center; color: white;">
+                                    Planta
+                                </th>
+                                <th style="padding: 10px; text-align: center; color: white;">
+                                    Capacidad
+                                </th>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #d9e2ea;">
+                                <td style="padding: 12px;">
+                                    <span t-field="doc.espacio_id.name" />
+                                </td>
+                                <td style="padding: 12px; text-align: center;">
+                                    <span t-field="doc.espacio_id.edificio_id.name" /> - <span
+                                        t-field="doc.espacio_id.edificio_id.sNombre" />
+                                </td>
+                                <td style="padding: 12px; text-align: center;">
+                                    <span t-field="doc.espacio_id.iPlanta" />
+                                </td>
+                                <td style="padding: 12px; text-align: center;">
+                                    <span t-field="doc.espacio_id.iCapacidad" /> personas </td>
+                            </tr>
+                        </table>
+
+                        <!-- Franjas horarias -->
+                        <h3
+                            style="color: #1f3a5f; font-size: 18px; border-bottom: 2px solid #2e86ab; padding-bottom: 8px; margin-top: 25px; margin-bottom: 12px;">
+                            Franjas horarias seleccionadas
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
+                            <thead>
+                                <tr style="background-color: #1f3a5f; color: white;">
+                                    <th style="padding: 10px; text-align: center; color: white;">
+                                        Día
+                                    </th>
+                                    <th style="padding: 10px; text-align: center; color: white;">
+                                        Hora de inicio
+                                    </th>
+                                    <th style="padding: 10px; text-align: center; color: white;">
+                                        Hora de fin
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <t t-foreach="doc.franja_ids" t-as="franja">
+                                    <tr style="border-bottom: 1px solid #d9e2ea;">
+                                        <td style="padding: 10px; text-align: center;">
+                                            <span t-field="franja.dayofweek" />
+                                        </td>
+                                        <td style="padding: 10px; text-align: center;">
+                                            <span t-field="franja.hour_from"
+                                                t-options='{"widget": "float_time"}' />
+                                        </td>
+                                        <td style="padding: 10px; text-align: center;">
+                                            <span t-field="franja.hour_to"
+                                                t-options='{"widget": "float_time"}' />
+                                        </td>
+                                    </tr>
+                                </t>
+
+                                <tr t-if="not doc.franja_ids">
+                                    <td colspan="3"
+                                        style="padding: 15px; text-align: center; color: #777777;">
+                                        No hay franjas horarias asociadas.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Periodo calculado -->
+                        <div
+                            style="margin-top: 25px; background-color: #f4f8fb; border: 1px solid #d9e2ea; padding: 15px;">
+                            <h3 style="color: #1f3a5f; font-size: 16px; margin: 0 0 10px 0;">
+                                Periodo reservado
+                            </h3>
+
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 50%; padding: 7px;">
+                                        <strong>Inicio:</strong>
+                                        <span t-field="doc.dFecha_inicio" />
+                                    </td>
+                                    <td style="width: 50%; padding: 7px;">
+                                        <strong>Fin:</strong>
+                                        <span t-field="doc.dFecha_fin" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Resumen -->
+                        <div
+                            style="margin-top: 25px; border-left: 4px solid #2e86ab; background-color: #e3eef6; padding: 15px; page-break-inside: avoid;">
+                            <h3 style="color: #1f3a5f; font-size: 16px; margin: 0 0 10px 0;">
+                                Resumen de la reserva
+                            </h3>
+
+                            <p style="margin: 5px 0;"> La reserva <strong>
+                                    <span t-field="doc.name" />
+                                </strong>
+                                ha sido solicitada por <strong>
+                                    <span t-field="doc.persona_id" />
+                                </strong>
+                                para utilizar el espacio <strong>
+                                    <span t-field="doc.espacio_id.name" />
+                                </strong>
+                                el día <strong>
+                                    <span t-field="doc.dFecha_uso" />
+                                </strong>
+                                .
+                            </p>
+
+                            <p style="margin: 5px 0;">
+                                <strong>Número de franjas seleccionadas:</strong>
+                                <span t-esc="len(doc.franja_ids)" />
+                            </p>
+                        </div>
+
+                        <!-- Pie -->
+                        <div
+                            style="margin-top: 30px; border-top: 1px solid #d9e2ea; padding-top: 8px; text-align: right; color: #777777; font-size: 10px;">
+                            Documento generado por el sistema UPROFE.
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

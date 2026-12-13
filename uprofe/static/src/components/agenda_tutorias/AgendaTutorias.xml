@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.AgendaTutorias">
+        <div class="uprofe-agenda h-100 overflow-auto p-4">
+            <div class="panel-cabecera"><span>UPROFE · TUTORÍAS</span><h1>Agenda de tutorías</h1><p>Consulta las tutorías sin asistencia y márcalas cuando se realicen.</p></div>
+            <div t-if="state.error" class="alert alert-danger" role="alert"><t t-esc="state.error"/></div>
+            <p t-elif="state.cargando">Cargando…</p>
+            <div t-else="" class="table-responsive panel-tabla">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Fecha</th><th>Hora</th><th>Profesor</th><th>Alumno</th><th>Modalidad</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="state.filas" t-as="fila" t-key="fila.id"><td><t t-esc='fila.dFecha || "—"'/></td>
+                            <td><t t-esc="hora(fila.fHoraIni)"/></td>
+                            <td><t t-esc='fila.sUsuProfesor || "—"'/></td>
+                            <td><t t-esc='fila.sUsuAlumno || "—"'/></td>
+                            <td>
+                                <a t-if="fila.bTelematico" t-att-href="fila.sEnlace" target="_blank">Telemática</a>
+                                <span t-else="">Presencial</span>
+                            </td>
+                            <td><t t-esc="fila.estado == 'no_asistida' ? 'No asistida' : 'Pendiente'"/></td>
+                            <td class="text-nowrap">
+                                <button t-if="fila.dFecha &lt;= hoy" class="btn btn-outline-primary btn-sm" t-on-click="() => this.marcarAsistencia(fila.id)">Marcar asistencia</button>
+                            </td>
+                        </tr>
+                        <tr t-if="!state.filas.length">
+                            <td colspan="7" class="text-center p-4">No hay tutorías pendientes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </t>
+</templates>

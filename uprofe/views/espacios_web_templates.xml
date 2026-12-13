@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="espacios_web_template" name="Catálogo de espacios UPO">
+        <t t-call="web.html_container">
+            <div style="max-width: 1100px; margin: 35px auto; padding: 20px; font-family: Arial, sans-serif; color: #333;">
+
+                <div style="background-color: #1f3a5f; color: white; padding: 22px; margin-bottom: 25px;">
+                    <h1 style="color: white; margin: 0;">Catálogo de espacios UPO</h1>
+                    <p style="color: #dce6f1; margin: 8px 0 0;">
+                        Consulta de edificios y espacios universitarios
+                    </p>
+                </div>
+
+                <div style="background-color: #f4f8fb; border: 1px solid #d9e2ea; padding: 18px; margin-bottom: 25px;">
+                    <form action="/uprofe/espacios" method="get">
+                        <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: end;">
+
+                            <div style="flex: 1; min-width: 200px;">
+                                <label for="edificio_id" style="display: block; font-weight: bold; margin-bottom: 6px;">
+                                    Edificio
+                                </label>
+                                <select name="edificio_id" id="edificio_id" style="width: 100%; padding: 9px;">
+                                    <option value="">Todos los edificios</option>
+                                    <t t-foreach="edificios" t-as="edificio">
+                                        <option t-att-value="edificio.id"
+                                                t-att-selected="edificio.id == edificio_actual">
+                                            <span t-out="edificio.name"/> -
+                                            <span t-out="edificio.sNombre"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <div style="flex: 1; min-width: 150px;">
+                                <label for="planta" style="display: block; font-weight: bold; margin-bottom: 6px;">
+                                    Planta
+                                </label>
+                                <input type="number" name="planta" id="planta"
+                                       t-att-value="planta_actual"
+                                       style="width: 100%; padding: 9px;"/>
+                            </div>
+
+                            <div>
+                                <button type="submit"
+                                        style="background-color: #2e86ab; color: white; border: none; padding: 10px 20px; cursor: pointer;">
+                                    Buscar
+                                </button>
+                                <a href="/uprofe/espacios"
+                                   style="margin-left: 8px; color: #1f3a5f;">
+                                    Limpiar
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div style="margin-bottom: 15px; color: #1f3a5f;">
+                    <strong>Espacios encontrados:</strong>
+                    <span t-out="len(espacios)"/>
+                </div>
+
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                    <thead>
+                        <tr style="background-color: #1f3a5f; color: white;">
+                            <th style="padding: 12px; text-align: left;">Código</th>
+                            <th style="padding: 12px; text-align: left;">Edificio</th>
+                            <th style="padding: 12px; text-align: center;">Planta</th>
+                            <th style="padding: 12px; text-align: center;">Capacidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="espacios" t-as="espacio">
+                            <tr style="border-bottom: 1px solid #d9e2ea;">
+                                <td style="padding: 11px;">
+                                    <span t-field="espacio.name"/>
+                                </td>
+                                <td style="padding: 11px;">
+                                    <span t-field="espacio.edificio_id.name"/>
+                                    -
+                                    <span t-field="espacio.edificio_id.sNombre"/>
+                                </td>
+                                <td style="padding: 11px; text-align: center;">
+                                    <span t-field="espacio.iPlanta"/>
+                                </td>
+                                <td style="padding: 11px; text-align: center;">
+                                    <span t-field="espacio.iCapacidad"/>
+                                    personas
+                                </td>
+                            </tr>
+                        </t>
+
+                        <tr t-if="not espacios">
+                            <td colspan="4" style="padding: 20px; text-align: center; color: #777;">
+                                No se han encontrado espacios con los filtros seleccionados.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 25px; padding-top: 10px; border-top: 1px solid #d9e2ea; text-align: right; color: #777; font-size: 11px;">
+                    Sistema de gestión UPROFE
+                </div>
+
+            </div>
+        </t>
+    </template>
+</odoo>

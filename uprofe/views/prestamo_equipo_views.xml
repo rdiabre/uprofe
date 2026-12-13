@@ -1,0 +1,157 @@
+<odoo>
+
+    <record id="view_prestamo_equipo_list" model="ir.ui.view">
+        <field name="name">uprofe.prestamo.equipo.list</field>
+        <field name="model">uprofe.prestamo.equipo</field>
+        <field name="arch" type="xml">
+            <list
+                default_order="dFecha_prestamo desc"
+                decoration-warning="not dFecha_devolucion"
+                decoration-success="dFecha_devolucion">
+
+                <field name="name" />
+                <field name="equipo_id" />
+                <field name="alumno_id" />
+                <field name="dFecha_prestamo" />
+                <field name="dFecha_devolucion" />
+
+            </list>
+        </field>
+    </record>
+
+    <record id="view_prestamo_equipo_form" model="ir.ui.view">
+        <field name="name">uprofe.prestamo.equipo.form</field>
+        <field name="model">uprofe.prestamo.equipo</field>
+        <field name="arch" type="xml">
+            <form string="Préstamo de equipo">
+
+                <header>
+                    <button
+                        name="action_registrar_devolucion"
+                        string="Registrar devolución"
+                        type="object"
+                        class="oe_highlight"
+                        invisible="dFecha_devolucion"
+                    />
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Código de prestamo" />
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Datos del préstamo">
+                            <field name="equipo_id"
+                                domain="[('sTipo_objeto', '=', 'equipo')]" />
+                            <field name="alumno_id" />
+                        </group>
+
+                        <group string="Fechas">
+                            <field name="dFecha_prestamo" />
+                            <field name="dFecha_devolucion"
+                                placeholder="Rellenar cuando se devuelva el equipo" />
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_prestamo_equipo_search" model="ir.ui.view">
+        <field name="name">uprofe.prestamo.equipo.search</field>
+        <field name="model">uprofe.prestamo.equipo</field>
+        <field name="arch" type="xml">
+            <search string="Buscar préstamos">
+
+                <!-- Campos de búsqueda -->
+                <field name="name" string="Código de préstamo" />
+                <field name="equipo_id" />
+                <field name="alumno_id" />
+
+                <!-- Filtros por fechas -->
+                <filter name="filter_fecha_prestamo"
+                    string="Fecha de préstamo"
+                    date="dFecha_prestamo" />
+
+                <filter name="filter_fecha_devolucion"
+                    string="Fecha de devolución"
+                    date="dFecha_devolucion" />
+
+                <separator />
+
+                <!-- Estado del préstamo -->
+                <filter name="prestamos_activos"
+                    string="Préstamos activos"
+                    domain="[('dFecha_devolucion', '=', False)]" />
+
+                <filter name="prestamos_devueltos"
+                    string="Préstamos devueltos"
+                    domain="[('dFecha_devolucion', '!=', False)]" />
+
+                <separator />
+
+                <!-- Agrupaciones -->
+                <group expand="0" string="Agrupar por">
+
+                    <filter name="group_by_equipo"
+                        string="Equipo"
+                        context="{'group_by': 'equipo_id'}" />
+
+                    <filter name="group_by_alumno"
+                        string="Alumno"
+                        context="{'group_by': 'alumno_id'}" />
+
+                    <filter name="group_by_fecha"
+                        string="Mes de préstamo"
+                        context="{'group_by': 'dFecha_prestamo:month'}" />
+
+                    <filter name="group_by_fecha_devolucion"
+                        string="Mes de devolución"
+                        context="{'group_by': 'dFecha_devolucion:month'}" />
+
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+    <record id="view_prestamo_equipo_graph" model="ir.ui.view">
+        <field name="name">uprofe.prestamo.equipo.graph</field>
+        <field name="model">uprofe.prestamo.equipo</field>
+        <field name="arch" type="xml">
+            <graph string="Préstamos por equipo" type="bar">
+                <field name="equipo_id" type="row" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_prestamo_equipo_pivot" model="ir.ui.view">
+        <field name="name">uprofe.prestamo.equipo.pivot</field>
+        <field name="model">uprofe.prestamo.equipo</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de préstamos"
+                display_quantity="1">
+
+                <field name="equipo_id" type="row" />
+                <field name="alumno_id" type="col" />
+                <field name="dFecha_prestamo"
+                    type="col"
+                    interval="month" />
+
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_prestamos_equipo" model="ir.actions.act_window">
+        <field name="name">Préstamos de equipos</field>
+        <field name="res_model">uprofe.prestamo.equipo</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_prestamo_equipo_search" />
+    </record>
+
+</odoo>

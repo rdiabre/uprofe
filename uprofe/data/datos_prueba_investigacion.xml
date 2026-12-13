@@ -20,18 +20,18 @@
 
         <!-- ============ Laboratorio (ubicación → edificio → laboratorio, que hereda de espacio) ============ -->
         <record id="ubicacion_pru_01" model="uprofe.ubicacion">
-            <field name="sCod_ubicacion">UBI-PRU-01</field>
+            <field name="name">UBI-PRU-01</field>
             <field name="fLatitud">37.3547</field>
             <field name="fLongitud">-5.9390</field>
         </record>
         <record id="edificio_pru_01" model="uprofe.edificio">
-            <field name="sNumero_edificio">PRU-01</field>
+            <field name="name">PRU-01</field>
             <field name="sNombre">Edificio de Investigación</field>
             <field name="ubicacion_id" ref="ubicacion_pru_01"/>
         </record>
         <record id="laboratorio_pru_01" model="uprofe.laboratorio">
             <!-- Campos heredados de espacio -->
-            <field name="sCod_espacio">LAB-INV-01</field>
+            <field name="name">LAB-INV-01</field>
             <field name="iCapacidad">20</field>
             <field name="iPlanta">1</field>
             <field name="edificio_id" ref="edificio_pru_01"/>

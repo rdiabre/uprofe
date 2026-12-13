@@ -34,6 +34,7 @@
     <menuitem name="Ubicaciones" id="ubicacion_menu" parent="menu_infraestructura" action="ubicacion_list_action" groups="group_uprofe_manager" sequence="1"/>
     <menuitem name="Edificios" id="edificio_menu" parent="menu_infraestructura" action="edificio_list_action" groups="group_uprofe_manager" sequence="2"/>
     <menuitem name="Espacios" id="espacio_menu" parent="menu_infraestructura" action="espacio_list_action" groups="group_uprofe_manager" sequence="3"/>
+    <menuitem id="menu_sala_estudio" name="Salas de estudio" parent="menu_infraestructura" action="sala_estudio_list_action" sequence="40"/>
 
     <!-- Recursos inventariables -->
     <menuitem name="Recursos inventariables" id="menu_recursos" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="3"/>
@@ -44,10 +45,12 @@
     <menuitem name="Mantenimiento" id="menu_mantenimiento" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="4"/>
     <menuitem id="menu_uprofe_incidencias" name="Incidencias" parent="menu_mantenimiento" action="action_uprofe_incidencias" groups="group_uprofe_manager" sequence="1"/>
 
-    <!-- Reservas -->
-    <menuitem name="Reservas" id="menu_reservas" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="5"/>
+    <!-- Reservas/Prestamos -->
+    <menuitem name="Reservas de espacios y préstamos de equipos" id="menu_reservas" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="5"/>
     <menuitem id="menu_uprofe_horarios" name="Horarios de disponibilidad" parent="menu_reservas" action="action_uprofe_horarios" groups="group_uprofe_manager" sequence="1"/>
     <menuitem id="menu_uprofe_reservas" name="Reservas" parent="menu_reservas" action="action_uprofe_reservas" groups="group_uprofe_manager" sequence="2"/>
+    <menuitem id="menu_uprofe_reservas_calendar" name="Calendario Reservas" parent="menu_reservas" action="action_reserva_horario_calendar" groups="group_uprofe_manager" sequence="2"/>
+    <menuitem id="menu_prestamos_equipo" name="Préstamos de equipos" parent="menu_reservas" action="action_prestamos_equipo" sequence="30"/>
 
     <!-- Investigación -->
     <menuitem name="Investigación" id="menu_investigacion" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="6"/>
@@ -94,8 +97,11 @@
 
 
     <menuitem name="Libros" id="menu_uprofe_libro" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_libro"/>
+    <menuitem name="Catálogo de biblioteca" id="menu_owl_catalogo_biblioteca" parent="uprofe_menu" groups="group_uprofe_manager" action="action_owl_catalogo_biblioteca"/>
     <menuitem name="Préstamos" id="menu_uprofe_prestamo" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_prestamo"/>
+    <menuitem name="Gestor de préstamos" id="menu_owl_gestor_prestamos" parent="uprofe_menu" groups="group_uprofe_manager" action="action_owl_gestor_prestamos"/>
     <menuitem name="Tutorías" id="menu_uprofe_tutoria" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_tutoria"/>
+    <menuitem name="Agenda de tutorías" id="menu_owl_agenda_tutorias" parent="uprofe_menu" groups="group_uprofe_manager" action="action_owl_agenda_tutorias"/>
     <menuitem name="Horarios de tutoría" id="menu_uprofe_horario_tutoria" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_horario_tutoria"/>
     <menuitem name="Profesores" id="profesor_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="profesor_list_action"/>
 
@@ -108,6 +114,7 @@
     <menuitem name="Estados de convenio" id="estado_convenio_menu" parent="uprofe_menu" groups="group_uprofe_manager" action="estado_convenio_list_action"/>
 
     <menuitem name="Laboratorios" id="menu_uprofe_laboratorio" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_laboratorio"/>
+    <menuitem name="Espacios del campus" id="menu_owl_espacios_campus" parent="uprofe_menu" groups="group_uprofe_manager" action="action_owl_espacios_campus"/>
 
     <menuitem name="Eventos" id="menu_uprofe_eventos_root" parent="uprofe_menu" groups="group_uprofe_manager"/>
     <menuitem name="Eventos" id="menu_uprofe_evento" parent="menu_uprofe_eventos_root" groups="group_uprofe_manager" action="action_uprofe_evento" sequence="1"/>

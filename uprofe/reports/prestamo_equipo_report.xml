@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="uprofe_prestamo_equipo_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; color: #333333;">
+
+                        <!-- Cabecera -->
+                        <div
+                            style="background-color: #1f3a5f; color: white; padding: 20px; margin-bottom: 20px;">
+                            <h2 style="margin: 0; color: white; font-size: 25px;">
+                                INFORME DE PRÉSTAMO DE EQUIPO
+                            </h2>
+                            <p style="margin: 5px 0 0 0; color: #dce6f1; font-size: 13px;">
+                                Gestión de recursos tecnológicos - UPO
+                            </p>
+                        </div>
+
+                        <!-- Identificación -->
+                        <div
+                            style="border-left: 4px solid #2e86ab; background-color: #f4f8fb; padding: 12px; margin-bottom: 20px;">
+                            <h3 style="color: #1f3a5f; margin: 0 0 10px 0; font-size: 17px;">
+                                Datos del préstamo
+                            </h3>
+
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 50%; padding: 6px;">
+                                        <strong>Código de préstamo:</strong>
+                                        <span t-field="doc.name" />
+                                    </td>
+                                    <td style="width: 50%; padding: 6px;">
+                                        <strong>Fecha de préstamo:</strong>
+                                        <span t-field="doc.dFecha_prestamo" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 6px;">
+                                        <strong>Alumno:</strong>
+                                        <span t-field="doc.alumno_id" />
+                                    </td>
+                                    <td style="padding: 6px;">
+                                        <strong>Fecha de devolución:</strong>
+                                        <span t-if="doc.dFecha_devolucion"
+                                            t-field="doc.dFecha_devolucion" />
+                                        <span t-else="" style="color: #dc3545;">
+                                            Pendiente
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Estado del préstamo -->
+                        <div
+                            style="padding: 15px; margin-bottom: 25px; text-align: center; background-color: #e3eef6;">
+                            <strong style="color: #1f3a5f; font-size: 15px;">
+                                Estado actual del préstamo:
+                            </strong>
+
+                            <t t-if="doc.dFecha_devolucion">
+                                <span
+                                    style="display: inline-block; margin-left: 8px; padding: 6px 14px; background-color: #d1e7dd; color: #0f5132; font-weight: bold; border-radius: 4px;">
+                                    DEVUELTO
+                                </span>
+                            </t>
+                            <t t-else="">
+                                <span
+                                    style="display: inline-block; margin-left: 8px; padding: 6px 14px; background-color: #fff3cd; color: #664d03; font-weight: bold; border-radius: 4px;">
+                                    PRÉSTAMO ACTIVO
+                                </span>
+                            </t>
+                        </div>
+
+                        <!-- Información del equipo -->
+                        <h3
+                            style="color: #1f3a5f; font-size: 18px; border-bottom: 2px solid #2e86ab; padding-bottom: 8px; margin-bottom: 12px;">
+                            Información del equipo
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                            <thead>
+                                <tr style="background-color: #1f3a5f; color: white;">
+                                    <th style="padding: 10px; text-align: left; color: white;">
+                                        Equipo
+                                    </th>
+                                    <th style="padding: 10px; text-align: center; color: white;">
+                                        Tipo
+                                    </th>
+                                    <th style="padding: 10px; text-align: center; color: white;">
+                                        Estado del equipo
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #d9e2ea;">
+                                    <td style="padding: 12px;">
+                                        <span t-field="doc.equipo_id" />
+                                    </td>
+                                    <td style="padding: 12px; text-align: center;">
+                                        <span t-field="doc.equipo_id.sTipo_objeto" />
+                                    </td>
+                                    <td style="padding: 12px; text-align: center;">
+                                        <span t-field="doc.equipo_id.state" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Resumen -->
+                        <div
+                            style="margin-top: 25px; border: 1px solid #d9e2ea; background-color: #f4f8fb; padding: 15px;">
+                            <h3 style="color: #1f3a5f; font-size: 16px; margin: 0 0 10px 0;">
+                                Resumen del préstamo
+                            </h3>
+
+                            <p style="margin: 5px 0;">
+                                <strong>Equipo entregado:</strong>
+                                <span t-field="doc.equipo_id" />
+                            </p>
+
+                            <p style="margin: 5px 0;">
+                                <strong>Persona responsable del préstamo:</strong>
+                                <span t-field="doc.alumno_id" />
+                            </p>
+
+                            <p style="margin: 5px 0;">
+                                <strong>Situación:</strong>
+                                <span t-if="doc.dFecha_devolucion">
+                                    El equipo ha sido devuelto correctamente.
+                                </span>
+                                <span t-else="">
+                                    El préstamo continúa activo y está pendiente de devolución.
+                                </span>
+                            </p>
+                        </div>
+
+                        <!-- Pie -->
+                        <div
+                            style="margin-top: 35px; border-top: 1px solid #d9e2ea; padding-top: 8px; text-align: right; color: #777777; font-size: 10px;">
+                            Documento generado por el sistema UPROFE.
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

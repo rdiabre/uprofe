@@ -8,8 +8,6 @@
 
                 <header>
                     <field name="state" widget="statusbar" />
-                    <button name="btn_submit_to_pendiente" string="Pendiente" type="object"
-                        class="oe_highlight" />
                     <button name="btn_submit_to_confirmado" string="Confirmada" type="object"
                         class="oe_highlight" />
                     <button name="btn_submit_to_rechazado" string="Rechazada" type="object"
@@ -21,7 +19,7 @@
                 <sheet>
                     <group>
                         <group>
-                            <field name="sNum_reserva" />
+                            <field name="name" />
                             <field name="dFecha_solicitud" />
                             <field name="dFecha_uso" />
                         </group>
@@ -50,7 +48,7 @@
         <field name="model">uprofe.reserva.horario</field>
         <field name="arch" type="xml">
             <list default_order="dFecha_uso asc">
-                <field name="sNum_reserva" />
+                <field name="name" />
                 <field name="persona_id" />
                 <field name="espacio_id" />
                 <field name="dFecha_uso" />
@@ -64,14 +62,21 @@
     </record>
 
 
-    <record id="view_reserva_horario_search" model="ir.ui.view">
+    <record id="view_reserva_horario_search"
+        model="ir.ui.view">
         <field name="name">uprofe.reserva.horario.search</field>
         <field name="model">uprofe.reserva.horario</field>
         <field name="arch" type="xml">
-            <search>
-                <field name="sNum_reserva" />
+            <search string="Buscar reservas">
+
+                <field name="name" />
                 <field name="persona_id" />
                 <field name="espacio_id" />
+                <field name="dFecha_uso" />
+                <field name="dFecha_solicitud" />
+                <field name="state" />
+
+                <separator />
 
                 <filter name="pendiente"
                     string="Pendientes"
@@ -81,7 +86,26 @@
                     string="Confirmadas"
                     domain="[('state', '=', 'confirmada')]" />
 
+                <filter name="rechazada"
+                    string="Rechazadas"
+                    domain="[('state', '=', 'rechazada')]" />
+
+                <filter name="cancelada"
+                    string="Canceladas"
+                    domain="[('state', '=', 'cancelada')]" />
+
+                <separator />
+
+                <filter name="fecha_uso"
+                    string="Fecha de uso"
+                    date="dFecha_uso" />
+
+                <filter name="fecha_solicitud"
+                    string="Fecha de solicitud"
+                    date="dFecha_solicitud" />
+
                 <group string="Agrupar por" expand="0">
+
                     <filter name="group_estado"
                         string="Estado"
                         context="{'group_by': 'state'}" />
@@ -89,7 +113,17 @@
                     <filter name="group_espacio"
                         string="Espacio"
                         context="{'group_by': 'espacio_id'}" />
+
+                    <filter name="group_persona"
+                        string="Solicitante"
+                        context="{'group_by': 'persona_id'}" />
+
+                    <filter name="group_fecha"
+                        string="Fecha de uso"
+                        context="{'group_by': 'dFecha_uso:month'}" />
+
                 </group>
+
             </search>
         </field>
     </record>
@@ -102,11 +136,8 @@
             <calendar string="Reservas"
                 date_start="dFecha_inicio"
                 date_stop="dFecha_fin"
-                color="state"
-                mode="week"
-                quick_create="false"
-                event_open_popup="true">
-                <field name="sNum_reserva" />
+                color="state">
+                <field name="name" />
                 <field name="persona_id" />
                 <field name="espacio_id" />
                 <field name="state" />
@@ -114,11 +145,69 @@
         </field>
     </record>
 
+    <record id="view_reserva_horario_graph"
+        model="ir.ui.view">
+        <field name="name">uprofe.reserva.horario.graph</field>
+        <field name="model">uprofe.reserva.horario</field>
+        <field name="arch" type="xml">
+            <graph string="Reservas por estado"
+                type="pie">
 
-    <record id="action_uprofe_reservas" model="ir.actions.act_window">
+                <field name="state" />
+
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_reserva_horario_pivot"
+        model="ir.ui.view">
+        <field name="name">uprofe.reserva.horario.pivot</field>
+        <field name="model">uprofe.reserva.horario</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de reservas"
+                display_quantity="1">
+
+                <field name="espacio_id" type="row" />
+
+                <field name="state" type="col" />
+
+                <field name="dFecha_uso"
+                    type="col"
+                    interval="month" />
+
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_uprofe_reservas"
+        model="ir.actions.act_window">
         <field name="name">Reservas</field>
         <field name="res_model">uprofe.reserva.horario</field>
-        <field name="view_mode">list,form,calendar</field>
-        <field name="search_view_id" ref="view_reserva_horario_search" />
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="search_view_id"
+            ref="view_reserva_horario_search" />
+    </record>
+
+    <record id="action_reserva_horario_graph"
+        model="ir.actions.act_window.view">
+        <field name="sequence" eval="3" />
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_reserva_horario_graph" />
+        <field name="act_window_id" ref="action_uprofe_reservas" />
+    </record>
+
+    <record id="action_reserva_horario_pivot"
+        model="ir.actions.act_window.view">
+        <field name="sequence" eval="4" />
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_reserva_horario_pivot" />
+        <field name="act_window_id" ref="action_uprofe_reservas" />
+    </record>
+
+    <record id="action_reserva_horario_calendar" model="ir.actions.act_window">
+        <field name="name">Calendario de reservas</field>
+        <field name="res_model">uprofe.reserva.horario</field>
+        <field name="view_mode">calendar,form</field>
+        <field name="domain">[('state', '=', 'confirmada')]</field>
     </record>
 </odoo>

@@ -1,0 +1,38 @@
+
+.uprofe-revision-inventario {
+    background-color: #f8f9fa;
+    min-height: 100%;
+
+    .card {
+        border-radius: 8px;
+        border-color: #e5e9ef;
+    }
+
+    .card-header {
+        border-bottom-color: #e5e9ef;
+    }
+
+    .progress {
+        border-radius: 10px;
+        background-color: #e9ecef;
+    }
+
+    .progress-bar {
+        border-radius: 10px;
+        transition: width 0.3s ease;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    .form-check-input {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    .table th {
+        white-space: nowrap;
+    }
+}

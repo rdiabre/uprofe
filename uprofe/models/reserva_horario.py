@@ -2,15 +2,14 @@ from datetime import datetime, time, timedelta
 import pytz
 
 from odoo import models, fields, api
-from odoo.exceptions import ValidationError
+from odoo.exceptions import ValidationError, UserError
 
 
 class ReservaHorario(models.Model):
     _name = "uprofe.reserva.horario"
     _description = "Reservas de horario UPO"
-    _rec_name = "sNum_reserva"
 
-    sNum_reserva = fields.Char(string="Número de reserva", required=True)
+    name = fields.Char(string="Número de reserva", required=True)
 
     dFecha_uso = fields.Date(string="Fecha de uso", required=True)
 
@@ -58,22 +57,30 @@ class ReservaHorario(models.Model):
     _sql_constraints = [
         (
             "num_reserva_unique",
-            'UNIQUE("sNum_reserva")',
+            "UNIQUE(name)",
             "El número de reserva ya existe.",
         )
     ]
 
-    def btn_submit_to_pendiente(self):
-        self.write({"state": "pendiente"})
-
     def btn_submit_to_confirmado(self):
-        self.write({"state": "confirmada"})
+        self._cambiar_estado("confirmada", ("pendiente",))
 
     def btn_submit_to_rechazado(self):
-        self.write({"state": "rechazada"})
+        self._cambiar_estado("rechazada", ("pendiente",))
 
     def btn_submit_to_cancelado(self):
-        self.write({"state": "cancelada"})
+        self._cambiar_estado("cancelada", ("pendiente", "confirmada"))
+
+    def _cambiar_estado(self, nuevo_estado, estados_permitidos):
+        for reserva in self:
+
+            if reserva.state not in estados_permitidos:
+                raise UserError(
+                    f"No se puede cambiar una reserva de "
+                    f"{reserva.state} a {nuevo_estado}."
+                )
+
+        self.write({"state": nuevo_estado})
 
     @api.depends(
         "dFecha_uso",
@@ -152,10 +159,11 @@ class ReservaHorario(models.Model):
                         raise ValidationError(
                             "La fecha de reserva supera el periodo de disponibilidad de una franja."
                         )
+
     @api.onchange("espacio_id")
     def _onchange_espacio_id(self):
         self.franja_ids = [(5, 0, 0)]
-    
+
     @api.constrains("espacio_id", "dFecha_uso", "franja_ids", "state")
     def _check_reserva_solapada(self):
         for reserva in self:
@@ -165,12 +173,14 @@ class ReservaHorario(models.Model):
             if not reserva.dFecha_inicio or not reserva.dFecha_fin:
                 continue
 
-            otras_reservas = self.search([
-                ("id", "!=", reserva.id),
-                ("espacio_id", "=", reserva.espacio_id.id),
-                ("dFecha_uso", "=", reserva.dFecha_uso),
-                ("state", "in", ["pendiente", "confirmada"]),
-            ])
+            otras_reservas = self.search(
+                [
+                    ("id", "!=", reserva.id),
+                    ("espacio_id", "=", reserva.espacio_id.id),
+                    ("dFecha_uso", "=", reserva.dFecha_uso),
+                    ("state", "in", ["pendiente", "confirmada"]),
+                ]
+            )
 
             for otra in otras_reservas:
                 if (
@@ -180,3 +190,15 @@ class ReservaHorario(models.Model):
                     raise ValidationError(
                         "Este espacio ya tiene una reserva para ese horario y fecha."
                     )
+
+    @api.constrains("dFecha_uso", "dFecha_solicitud")
+    def _check_fechas(self):
+        for reserva in self:
+            if (
+                reserva.dFecha_uso
+                and reserva.dFecha_solicitud
+                and reserva.dFecha_uso < reserva.dFecha_solicitud
+            ):
+                raise ValidationError(
+                    "La fecha de uso no puede ser anterior " "a la fecha de solicitud."
+                )

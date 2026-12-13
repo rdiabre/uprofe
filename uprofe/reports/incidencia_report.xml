@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="uprofe_incidencia_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; color: #333333;">
+
+                        <!-- Cabecera -->
+                        <div
+                            style="background-color: #1f3a5f; color: white; padding: 20px; margin-bottom: 20px;">
+                            <h2 style="margin: 0; color: white; font-size: 25px;">
+                                INFORME DE INCIDENCIA
+                            </h2>
+                            <p style="margin: 5px 0 0 0; color: #dce6f1; font-size: 13px;">
+                                Gestión de mantenimiento e incidencias - UPO
+                            </p>
+                        </div>
+
+                        <!-- Identificación -->
+                        <div
+                            style="border-left: 4px solid #2e86ab; background-color: #f4f8fb; padding: 12px; margin-bottom: 20px;">
+                            <h3 style="color: #1f3a5f; margin: 0 0 10px 0; font-size: 17px;">
+                                Datos de la incidencia
+                            </h3>
+
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 50%; padding: 6px;">
+                                        <strong>Código:</strong>
+                                        <span t-field="doc.codigo_incidencia" />
+                                    </td>
+                                    <td style="width: 50%; padding: 6px;">
+                                        <strong>Fecha de registro:</strong>
+                                        <span t-field="doc.create_date" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="padding: 6px;">
+                                        <strong>Asunto:</strong>
+                                        <span t-field="doc.name" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 6px;">
+                                        <strong>Etapa:</strong>
+                                        <span t-if="doc.stage_id" t-field="doc.stage_id" />
+                                        <span t-else="">Sin etapa asignada</span>
+                                    </td>
+                                    <td style="padding: 6px;">
+                                        <strong>Coste relacionado:</strong>
+                                        <span t-field="doc.fCoste_relacionado" /> € </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Estado -->
+                        <div
+                            style="background-color: #e3eef6; padding: 14px; margin-bottom: 25px; text-align: center;">
+                            <strong style="color: #1f3a5f; font-size: 14px;">
+                                SITUACIÓN DE LA INCIDENCIA
+                            </strong>
+                            <div
+                                style="margin-top: 6px; font-size: 20px; font-weight: bold; color: #2e86ab;">
+                                <span t-if="doc.stage_id" t-field="doc.stage_id.name" />
+                                <span t-else="">Sin etapa asignada</span>
+                            </div>
+                        </div>
+
+                        <!-- Objeto afectado -->
+                        <h3
+                            style="color: #1f3a5f; font-size: 18px; border-bottom: 2px solid #2e86ab; padding-bottom: 8px; margin-bottom: 12px;">
+                            Objeto inventariable afectado
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
+                            <thead>
+                                <tr style="background-color: #1f3a5f; color: white;">
+                                    <th style="padding: 10px; text-align: left; color: white;">
+                                        Objeto
+                                    </th>
+                                    <th style="padding: 10px; text-align: center; color: white;">
+                                        Tipo
+                                    </th>
+                                    <th style="padding: 10px; text-align: center; color: white;">
+                                        Estado actual
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #d9e2ea;">
+                                    <td style="padding: 12px;">
+                                        <span t-if="doc.equipment_id" t-field="doc.equipment_id" />
+                                        <span t-else="">Sin objeto asignado</span>
+                                    </td>
+                                    <td style="padding: 12px; text-align: center;">
+                                        <span t-if="doc.equipment_id"
+                                            t-field="doc.equipment_id.sTipo_objeto" />
+                                        <span t-else="">-</span>
+                                    </td>
+                                    <td style="padding: 12px; text-align: center;">
+                                        <span t-if="doc.equipment_id"
+                                            t-field="doc.equipment_id.state" />
+                                        <span t-else="">-</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Descripción -->
+                        <div style="margin-top: 25px; page-break-inside: avoid;">
+                            <h3
+                                style="color: #1f3a5f; font-size: 18px; border-bottom: 2px solid #2e86ab; padding-bottom: 8px; margin-bottom: 12px;">
+                                Descripción de la incidencia
+                            </h3>
+
+                            <div
+                                style="background-color: #f4f8fb; border: 1px solid #d9e2ea; padding: 15px; min-height: 80px;">
+                                <span t-if="doc.description" t-field="doc.description" />
+                                <span t-else="" style="color: #888888;">
+                                    No se ha proporcionado una descripción.
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Resumen económico -->
+                        <div
+                            style="margin-top: 25px; background-color: #f4f8fb; border: 1px solid #d9e2ea; padding: 15px; page-break-inside: avoid;">
+                            <h3 style="color: #1f3a5f; font-size: 16px; margin: 0 0 10px 0;">
+                                Resumen económico
+                            </h3>
+
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="padding: 7px;">
+                                        <strong>Coste relacionado con la incidencia:</strong>
+                                    </td>
+                                    <td
+                                        style="padding: 7px; text-align: right; color: #1f3a5f; font-size: 16px; font-weight: bold;">
+                                        <span t-field="doc.fCoste_relacionado" /> € </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Pie -->
+                        <div
+                            style="margin-top: 30px; border-top: 1px solid #d9e2ea; padding-top: 8px; text-align: right; color: #777777; font-size: 10px;">
+                            Documento generado por el sistema UPROFE.
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

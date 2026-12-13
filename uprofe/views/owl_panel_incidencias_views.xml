@@ -1,0 +1,18 @@
+
+<odoo>
+
+    <record id="action_owl_panel_incidencias" model="ir.actions.client">
+        <field name="name">Panel de incidencias</field>
+        <field name="tag">uprofe.action_panel_incidencias</field>
+    </record>
+
+    <menuitem
+        id="menu_owl_panel_incidencias"
+        name="Panel de incidencias"
+        parent="menu_mantenimiento"
+        action="action_owl_panel_incidencias"
+        groups="group_uprofe_manager"
+        sequence="2"
+    />
+
+</odoo>

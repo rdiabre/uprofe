@@ -81,17 +81,25 @@ Descripción del módulo
         'data/uprofe.aula.csv',
         #datos prueba paco: apartado trabajos finales
         'data/datos_prueba_academico.xml',
+        # Datos de prueba de Angelo
+        'data/datos_prueba_infraestructura.xml',
         #Informes
         'report/learning_agreement_report.xml',
         'reports/reports.xml',
+        'reports/inventario_report.xml',
         'reports/financiacion_report.xml',
         'reports/proyecto_investigacion_report.xml',
         'reports/defensa_tf_report.xml',
         'reports/tribunal_tf_report.xml',
         'reports/solicitud_report.xml',
+        'reports/libro_report.xml',
         'reports/acta_report.xml',
         'reports/acuerdo_report.xml',
         'reports/encuesta_report.xml',
+        'reports/prestamo_equipo_report.xml',
+        'reports/edificio_report.xml',
+        'reports/incidencia_report.xml',
+        'reports/reserva_horario_report.xml',
         #Vistas
         'views/titulacion_views.xml',
         'views/estado_convenio_views.xml',
@@ -112,8 +120,10 @@ Descripción del módulo
         'views/ubicacion_views.xml',
         'views/edificio_views.xml',
         'views/espacio_views.xml',
+        'views/sala_estudio_views.xml',
         'views/inventario_views.xml',
         'views/objeto_inventariable_views.xml',
+        'views/prestamo_equipo_views.xml',
         'views/incidencia_views.xml',
         'views/horario_disponibilidad_views.xml',
         'views/reserva_horario_views.xml',
@@ -182,7 +192,16 @@ Descripción del módulo
         'views/panel_views.xml',
         'views/menu.xml',
         'views/owl_panel_views.xml',
-        'views/owl_panel_academico_views.xml'
+        'views/owl_panel_academico_views.xml',
+        'views/owl_revision_inventario_views.xml',
+        'views/owl_buscador_objetos_views.xml',
+        'views/owl_consulta_disponibilidad_views.xml',
+        'views/owl_panel_incidencias_views.xml',
+        'views/owl_panel_recursos_views.xml',
+        'views/owl_panel_infraestructura_views.xml',
+        'views/owl_panel_prestamos_equipo_views.xml',
+        #Controlador Angelo
+        'views/espacios_web_templates.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
