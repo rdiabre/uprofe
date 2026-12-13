@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.GestorFinanciaciones" owl="1">
+        <div class="uprofe-owl gestor-financiaciones p-3">
+            <h3 class="uprofe-owl-titulo">Gestor de financiaciones</h3>
+
+            <div class="resumen row g-2 mb-3">
+                <div class="col-md-4">
+                    <div class="caja verde">
+                        <div class="numero" t-esc="moneda(total)"/>
+                        <div class="etiqueta">Total financiado</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="caja azul">
+                        <div class="numero" t-esc="filtradas.length"/>
+                        <div class="etiqueta">Financiaciones</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="caja naranja">
+                        <div class="numero" t-esc="moneda(mayor)"/>
+                        <div class="etiqueta">Mayor importe</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mb-3">
+                <input type="text" class="form-control" t-ref="caja" t-on-input="onBuscar"
+                       placeholder="Buscar por código, empresa o proyecto…"/>
+                <button class="btn btn-primary text-nowrap" t-on-click="nueva">
+                    <i class="fa fa-plus me-1"/>Nueva financiación
+                </button>
+            </div>
+
+            <FinFormulario t-if="state.formulario" t-key="state.claveFormulario"
+                           financiacion="state.formulario"
+                           empresas="state.empresas"
+                           proyectos="state.proyectos"
+                           onGuardar="(valores) => this.guardar(valores)"
+                           onCancelar="() => this.cancelar()"/>
+
+            <FinTabla financiaciones="filtradas"
+                      onEditar="(fin) => this.editar(fin)"
+                      onEliminar="(fin) => this.eliminar(fin)"
+                      onCambiarImporte="(fin, importe) => this.cambiarImporte(fin, importe)"/>
+        </div>
+    </t>
+</templates>

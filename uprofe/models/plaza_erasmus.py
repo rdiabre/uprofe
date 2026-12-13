@@ -10,24 +10,7 @@ NIVELES_IDIOMA = [('a1', 'A1'), ('a2', 'A2'), ('b1', 'B1'), ('b2', 'B2'), ('c1',
 
 
 class PlazaErasmus(models.Model):
-    """Plaza Erasmus ofertada en una universidad de destino.
 
-    Validaciones (5+):
-      1. La duración es de al menos 1 mes
-      2. La duración no supera los 12 meses de una movilidad Erasmus
-      3. Hay al menos una vacante
-      4. La ayuda mensual no puede ser negativa
-      5. El idioma requerido lo imparte la universidad (Many2many idioma_ids)
-      6. El código solo admite mayúsculas, números y guiones (+ SQL único)
-    Reglas de negocio ORM (5+):
-      1. Ayuda total = meses x ayuda mensual (compute)
-      2. Vacantes libres = vacantes - movilidades que la ocupan (compute con filtered)
-      3. create() genera el código automáticamente (PLZ-CIUDAD-NN) con search_count
-      4. write() pasa el código a mayúsculas
-      5. onchange de la universidad: propone un idioma que esa universidad imparte
-      6. onchange de la duración: avisa si supera 12 meses
-      7. Nombre a mostrar «código · universidad» (_compute_display_name)
-    """
     _name = 'uprofe.plaza_erasmus'
     _description = 'Plaza Erasmus'
     _rec_name = 'cod_plaza'
@@ -78,7 +61,7 @@ class PlazaErasmus(models.Model):
          'Ya existe una plaza con ese código.'),
     ]
 
-    # ------------------------------------------------------------------ validaciones
+    # validaciones
     @api.constrains('iDuracion_meses')
     def _check_duracion_meses(self):
         for record in self:
@@ -117,7 +100,7 @@ class PlazaErasmus(models.Model):
                 raise ValidationError("El código de la plaza solo admite mayúsculas, números y guiones "
                                       "(por ejemplo PLZ-ROMA-01).")
 
-    # ------------------------------------------------------------------ reglas de negocio
+    # reglas de negocio
     @api.depends('iDuracion_meses', 'fAyuda_mensual')
     def _compute_ayuda_total(self):
         for record in self:
@@ -171,3 +154,19 @@ class PlazaErasmus(models.Model):
         for record in self:
             record.display_name = "%s · %s" % (record.cod_plaza or '', record.universidad_id.sName or '') \
                 if record.universidad_id else (record.cod_plaza or '')
+
+    def datos_api(self):
+        return [{
+            'id': plaza.id,
+            'codigo': plaza.cod_plaza,
+            'universidad': plaza.universidad_id.sName,
+            'pais': plaza.pais_id.sName,
+            'nivel_estudios': plaza.nivel_estudios_id.sName,
+            'idioma': plaza.idioma_id.sName,
+            'nivel_idioma': dict(NIVELES_IDIOMA).get(plaza.sNivel_idioma),
+            'duracion_meses': plaza.iDuracion_meses,
+            'vacantes': plaza.iNum_vacantes,
+            'vacantes_libres': plaza.iVacantes_libres,
+            'ayuda_mensual': plaza.fAyuda_mensual,
+            'ayuda_total': plaza.fAyuda_total,
+        } for plaza in self]

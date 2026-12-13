@@ -14,13 +14,13 @@
       <field name="name">pruebas</field>
     </record>
     <record id="metodo_pago_demo_tarjeta" model="uprofe.metodo_pago">
-      <field name="name">Tarjeta </field>
+      <field name="name">Tarjeta</field>
     </record>
     <record id="metodo_pago_demo_transferencia" model="uprofe.metodo_pago">
-      <field name="name">Transferencia </field>
+      <field name="name">Transferencia</field>
     </record>
     <record id="metodo_pago_demo_domiciliacion" model="uprofe.metodo_pago">
-      <field name="name">Domiciliación </field>
+      <field name="name">Domiciliación</field>
     </record>
     <record id="tasa_demo_01" model="uprofe.tasa">
       <field name="name">LIQ-DEMO-2026-01</field>

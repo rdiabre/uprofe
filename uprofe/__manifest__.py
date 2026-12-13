@@ -47,6 +47,7 @@ Descripción del módulo
         'data/uprofe.solicitud.csv',
         'data/uprofe.doc_adjunta.csv',
         'data/uprofe.asignatura.csv',
+        'data/uprofe.convocatoria_asignatura.csv',
         'data/uprofe.ciudad.csv',
         'data/uprofe.universidad_destino.csv',
         'data/uprofe.plaza_erasmus.csv',
@@ -59,9 +60,13 @@ Descripción del módulo
         'data/uprofe.direccion.csv',
         'data/uprofe.departamento.csv',
         'data/uprofe.titulacion.csv',
+        'data/uprofe.tipo_evento.csv',
         'data/datos_prueba_docencia.xml',
+        'data/uprofe.evento.csv',
+        'data/uprofe.evento_inscripcion.csv',
         # Datos de prueba de Rodrigo: apartado investigacion
         'data/datos_prueba_investigacion.xml',
+        'data/uprofe.laboratorio.csv',
         'data/uprofe.libro.csv',
         'data/uprofe.prestamo.csv',
         'data/prestamo_cron.xml',
@@ -72,6 +77,9 @@ Descripción del módulo
         'data/datos_prueba_practicas.xml',
         'data/datos_prueba_tasas.xml',
         'data/datos_prueba_encuestas.xml',
+        'data/uprofe.aula.csv',
+        #datos prueba paco: apartado trabajos finales
+        'data/datos_prueba_academico.xml',
         #Informes
         'reports/reports.xml',
         'reports/financiacion_report.xml',
@@ -136,6 +144,7 @@ Descripción del módulo
         'views/plaza_erasmus_views.xml',
         'views/asignatura_destino_views.xml',
         'views/universidad_destino_views.xml',
+        'views/erasmus_web_templates.xml',
         'views/usuario_views.xml',
         'views/asignatura_views.xml',
         'views/guia_docente_views.xml',
@@ -150,6 +159,7 @@ Descripción del módulo
         'views/laboratorio_views.xml',
         'views/horario_tutoria_views.xml',
         'views/evento_views.xml',
+        'views/evento_inscripcion_views.xml',
         'views/convocatoria_asignatura_views.xml',
         'views/aula_views.xml',
         'views/libro_views.xml',
@@ -168,7 +178,8 @@ Descripción del módulo
         'views/owl_views.xml',
         'views/panel_views.xml',
         'views/menu.xml',
-        'views/owl_panel_views.xml'
+        'views/owl_panel_views.xml',
+        'views/owl_panel_academico_views.xml'
     ],
     # only loaded in demonstration mode
     'demo': [

@@ -10,6 +10,12 @@ MAX_CURSOS = 6       #mismo máximo que iCurso en Asignatura
 #letras mayúsculas, números y guiones, sin espacios
 REGEX_CODIGO = r'^[A-Z0-9-]+$'
 
+def cambia(record, campo, nuevo):
+    #True si el valor que llega en write es distinto del que ya tiene el registro (vale también para Many2one)
+    actual = record[campo]
+    if hasattr(actual, 'id'):
+        return nuevo != actual.id
+    return nuevo != actual
 
 class Titulacion(models.Model):
     _name = 'uprofe.titulacion'
@@ -113,3 +119,45 @@ class Titulacion(models.Model):
         if self.name:
             nombre = self.name.strip()
             self.name = nombre[:1].upper() + nombre[1:]
+
+    #regla 1: código y nombre siempre normalizados al guardar
+    @api.model
+    def _normalizar(self, vals):
+        if vals.get('sCod_titulacion'):
+            vals['sCod_titulacion'] = vals['sCod_titulacion'].replace(' ', '').upper()
+        if vals.get('name'):
+            nombre = vals['name'].strip()
+            vals['name'] = nombre[:1].upper() + nombre[1:]
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            self._normalizar(vals)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._normalizar(vals)
+        for record in self:
+            #regla 2: el código no se cambia si la titulación ya tiene planes de estudio
+            if 'sCod_titulacion' in vals and cambia(record, 'sCod_titulacion', vals['sCod_titulacion']) and record.plan_estudio_ids:
+                raise models.ValidationError(
+                    f"No se puede cambiar el código de {record.name}: ya tiene planes de estudio.")
+            #regla 3: créditos y duración no se tocan si ya hay trabajos finales de esta titulación
+            for campo in ('iCreditos_totales', 'iDuracion_cursos'):
+                if campo in vals and cambia(record, campo, vals[campo]):
+                    if self.env['uprofe.trabajo_final'].search_count([('titulacion_id', '=', record.id)]):
+                        raise models.ValidationError(
+                            f"No se pueden cambiar los créditos ni la duración de {record.name}: ya tiene trabajos finales.")
+        return super().write(vals)
+
+    def unlink(self):
+        for record in self:
+            #regla 4: no se borra una titulación con planes de estudio (se borrarían en cascada)
+            if record.plan_estudio_ids:
+                raise models.ValidationError(
+                    f"No se puede borrar {record.name}: tiene {len(record.plan_estudio_ids)} planes de estudio.")
+            #regla 5: ni con convenios asociados
+            if record.convenio_ids:
+                raise models.ValidationError(
+                    f"No se puede borrar {record.name}: tiene {len(record.convenio_ids)} convenios asociados.")
+        return super().unlink()
