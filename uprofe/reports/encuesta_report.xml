@@ -3,10 +3,10 @@
   <template id="uprofe_encuesta_template">
     <t t-call="web.html_container">
       <t t-foreach="docs" t-as="doc">
-        <t t-call="web.external_layout">
-          <div class="page" style="font-family:Arial,sans-serif; font-size:12px; line-height:1.45; color:#302b3b;">
-            <div style="padding:23px 24px; background-color:#195d64; color:#ffffff; border-bottom:5px solid #6eb7ac; margin-bottom:16px; page-break-inside:avoid;">
-              <p style="margin:0 0 8px; font-size:10px; letter-spacing:2px; color:#ffffff;">UPROFE / CALIDAD DOCENTE</p>
+        <div class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id" t-att-data-oe-lang="doc.env.context.get('lang')">
+          <div class="page" style="font-family:Arial,sans-serif; font-size:12px; line-height:1.45; color:#302b3b; margin:0; padding:0; word-wrap:break-word;">
+            <div style="padding:16px 20px; background-color:#195d64; color:#ffffff; border-bottom:5px solid #6eb7ac; margin-bottom:12px; page-break-inside:avoid;">
+              <p style="margin:0 0 8px; font-size:11px; letter-spacing:2px; color:#ffffff;">UPROFE / CALIDAD DOCENTE</p>
               <h1 style="margin:0 0 8px; font-size:27px; line-height:1.2; color:#ffffff;">Encuesta docente</h1>
               <p style="margin:0; font-size:12px; color:#ffffff;">
                 <span t-field="doc.sCod_encuesta"/>
@@ -15,41 +15,41 @@
             <h2 style="margin:0 0 14px; font-size:19px; line-height:1.3; color:#195d64;">
               <span t-field="doc.name"/>
             </h2>
-            <table style="width:100%; table-layout:fixed; border-collapse:collapse; margin-bottom:16px;">
+            <table style="border:0; width:100%; table-layout:fixed; border-collapse:collapse; margin-bottom:12px;">
               <tbody>
-                <tr>
-                  <td style="padding:12px 14px; background-color:#edf6f4; border-right:4px solid #ffffff; vertical-align:top;">
+                <tr style="page-break-inside:avoid;">
+                  <td style="border:0; padding:8px 12px; background-color:#edf6f4; border-right:4px solid #ffffff; vertical-align:top; word-wrap:break-word;">
                     <div style="font-size:21px; font-weight:bold; color:#195d64;">
                       <span t-field="doc.sCurso_academico"/>
                     </div>
-                    <div style="font-size:10px; margin-top:3px; color:#625c6b;">CURSO ACADÉMICO</div>
+                    <div style="font-size:11px; margin-top:3px; color:#625c6b;">CURSO ACADÉMICO</div>
                   </td>
-                  <td style="padding:12px 14px; background-color:#edf6f4; border-right:4px solid #ffffff; vertical-align:top;">
+                  <td style="border:0; padding:8px 12px; background-color:#edf6f4; border-right:4px solid #ffffff; vertical-align:top; word-wrap:break-word;">
                     <div style="font-size:21px; font-weight:bold; color:#195d64;">
                       <span t-esc="len(doc.pregunta_ids)"/>
                     </div>
-                    <div style="font-size:10px; margin-top:3px; color:#625c6b;">PREGUNTAS</div>
+                    <div style="font-size:11px; margin-top:3px; color:#625c6b;">PREGUNTAS</div>
                   </td>
-                  <td style="padding:12px 14px; background-color:#edf6f4; border-right:4px solid #ffffff; vertical-align:top;">
+                  <td style="border:0; padding:8px 12px; background-color:#edf6f4; border-right:4px solid #ffffff; vertical-align:top; word-wrap:break-word;">
                     <div style="font-size:21px; font-weight:bold; color:#195d64;">
                       <span t-esc="len(doc.asignatura_ids)"/>
                     </div>
-                    <div style="font-size:10px; margin-top:3px; color:#625c6b;">ASIGNATURAS</div>
+                    <div style="font-size:11px; margin-top:3px; color:#625c6b;">ASIGNATURAS</div>
                   </td>
                 </tr>
               </tbody>
             </table>
-            <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
+            <table style="border:0; width:100%; border-collapse:collapse; table-layout:fixed;">
               <tbody>
-                <tr>
-                  <td style="width:50%; padding:11px 15px; border:1px solid #e6e2eb; vertical-align:top;">
-                    <div style="font-size:10px; font-weight:bold; letter-spacing:1px; color:#746d80; margin-bottom:5px;">PROFESOR REVISOR</div>
+                <tr style="page-break-inside:avoid;">
+                  <td style="border:0; width:50%; padding:11px 15px; border:1px solid #e6e2eb; vertical-align:top; word-wrap:break-word;">
+                    <div style="font-size:11px; font-weight:bold; letter-spacing:1px; color:#746d80; margin-bottom:5px;">PROFESOR REVISOR</div>
                     <div style="font-size:14px; font-weight:bold;">
                       <span t-field="doc.profesor_id"/>
                     </div>
                   </td>
-                  <td style="width:50%; padding:11px 15px; border:1px solid #e6e2eb; vertical-align:top;">
-                    <div style="font-size:10px; font-weight:bold; letter-spacing:1px; color:#746d80; margin-bottom:5px;">PERIODO DE LA ENCUESTA</div>
+                  <td style="border:0; width:50%; padding:11px 15px; border:1px solid #e6e2eb; vertical-align:top; word-wrap:break-word;">
+                    <div style="font-size:11px; font-weight:bold; letter-spacing:1px; color:#746d80; margin-bottom:5px;">PERIODO DE LA ENCUESTA</div>
                     <div style="font-size:14px; font-weight:bold;">
                       <span t-field="doc.dtFecha_inicio" t-options="{'format': 'dd/MM/yyyy'}"/>
                       <span style="font-weight:normal;">—</span>
@@ -59,7 +59,7 @@
                 </tr>
               </tbody>
             </table>
-            <h3 style="font-size:16px; color:#195d64; margin:20px 0 10px; page-break-after:avoid;"><span style="color:#195d64; font-size:12px; margin-right:12px;">01</span>Finalidad y asignaturas</h3>
+            <h3 style="font-size:16px; color:#195d64; margin:14px 0 8px; page-break-after:avoid;"><span style="color:#195d64; font-size:12px; margin-right:12px;">01</span> Finalidad y asignaturas</h3>
             <div t-if="doc.sDescripcion" style="margin:0 0 10px;  word-wrap:break-word;">
               <span t-esc="doc.sDescripcion.strip()" style="white-space:pre-line;"/>
             </div>
@@ -70,28 +70,27 @@
               </t>
               <span t-if="not doc.asignatura_ids" style="color:#746d80;">Sin asignaturas asociadas.</span>
             </div>
-            <h3 style="font-size:16px; color:#195d64; margin:20px 0 10px; page-break-after:avoid;"><span style="color:#195d64; font-size:12px; margin-right:12px;">02</span>Cuestionario</h3>
+            <h3 style="font-size:16px; color:#195d64; margin:14px 0 8px; page-break-after:avoid;"><span style="color:#195d64; font-size:12px; margin-right:12px;">02</span> Cuestionario</h3>
             <t t-if="doc.pregunta_ids">
               <div t-foreach="doc.pregunta_ids.sorted('iNum_pregunta')" t-as="pregunta" style="margin-bottom:12px; border:1px solid #d5e8e3; page-break-inside:avoid;">
-                <table style="width:100%; border-collapse:collapse;">
+                <table style="border:0; width:100%; border-collapse:collapse;">
                   <tbody>
-                    <tr>
-                      <td style="width:48px; padding:10px 6px; background-color:#195d64; color:#ffffff; text-align:center; font-size:19px; font-weight:bold; vertical-align:top;">
+                    <tr style="page-break-inside:avoid;">
+                      <td style="border:0; width:48px; padding:10px 6px; background-color:#195d64; color:#ffffff; text-align:center; font-size:19px; font-weight:bold; vertical-align:top; word-wrap:break-word;">
                         <span t-field="pregunta.iNum_pregunta"/>
                       </td>
-                      <td style="padding:10px 12px; background-color:#edf6f4; font-weight:bold; color:#195d64; font-size:13px;">
+                      <td style="border:0; padding:8px 10px; background-color:#edf6f4; font-weight:bold; color:#195d64; font-size:13px; word-wrap:break-word;">
                         <span t-field="pregunta.name"/>
                       </td>
                     </tr>
                   </tbody>
                 </table>
-                <div style="padding:9px 12px;">
-                  <p style="margin:0 0 7px; font-size:10px; color:#746d80;">Tipo de respuesta: <span t-field="pregunta.tipo_respuesta_id"/></p>
+                <div style="padding:8px 12px;">
+                  <p style="margin:0 0 7px; font-size:11px; color:#746d80;">Tipo de respuesta: <span t-field="pregunta.tipo_respuesta_id"/></p>
                   <t t-if="pregunta.tipo_respuesta_id.bCon_opciones">
-                    <!-- Cada línea es una opción: evita conservar la sangría del XML en el PDF. -->
                     <div t-if="pregunta.sOpciones">
                       <t t-foreach="pregunta.sOpciones.splitlines()" t-as="opcion">
-                        <div t-if="opcion.strip()" style="margin:0; padding:3px 0; font-size:11px;">
+                        <div t-if="opcion.strip()" style="margin:0; padding:2px 0; font-size:11px; display:inline-block; margin-right:14px;">
                           <span style="display:inline-block; width:8px; height:8px; border:1px solid #6b9e96; margin-right:8px;"/>
                           <span t-esc="opcion.strip()"/>
                         </div>
@@ -100,16 +99,20 @@
                     <p t-else="" style="margin:0; font-size:11px; color:#746d80;">No hay opciones registradas.</p>
                   </t>
                   <div t-else="" style="font-size:11px; color:#746d80;">
-                    <p style="margin:0 0 8px;">Respuesta sin opciones predefinidas.</p>
-                    <div style="height:12px; border-bottom:1px solid #d5e8e3;"/>
+                    <p style="margin:0 0 8px;">Respuesta libre</p>
+                    <div style="height:24px; border-bottom:1px solid #d5e8e3;"/>
                   </div>
                 </div>
               </div>
             </t>
             <div t-else="" style="padding:14px; background-color:#edf6f4; color:#195d64;">Esta encuesta todavía no tiene preguntas registradas.</div>
-            <p style="margin:16px 0 0; padding-top:9px; border-top:1px solid #d5e8e3; color:#746d80; font-size:10px;">UPROFE · Ficha del cuestionario. No incluye respuestas individuales ni resultados estadísticos.</p>
+            <p style="margin:16px 0 0; padding-top:9px; border-top:1px solid #d5e8e3; color:#746d80; font-size:11px;">UPROFE · Ficha del cuestionario. No incluye respuestas individuales ni resultados estadísticos.</p>
           </div>
-        </t>
+        </div>
+        <div class="footer" style="border-top:1px solid #ccc; padding-top:5px; font:10px Arial; color:#5b6073;">
+          UPROFE · <span t-field="doc.sCod_encuesta"/>
+          <span t-if="report_type == 'pdf'" style="float:right;">Página <span class="page"/> de <span class="topage"/></span>
+        </div>
       </t>
     </t>
   </template>
