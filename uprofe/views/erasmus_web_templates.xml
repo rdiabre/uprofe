@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autor: Isabel Cherino -->
+<!-- Plantillas QWeb que devuelven los controladores de controllers/erasmus.py -->
+<odoo>
+
+    <!-- Cabecera común: estilos y barra superior -->
+    <template id="erasmus_web_layout" name="Erasmus web: estructura">
+        <html lang="es">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title t-esc="titulo or 'Movilidad Erasmus'"/>
+                <style>
+                    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f6f9; color: #222; }
+                    .barra { background: #003399; color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+                    .barra a { color: #ffcc00; text-decoration: none; font-weight: bold; }
+                    .contenido { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+                    h1 { color: #003399; margin-top: 0; }
+                    .filtros a { display: inline-block; margin: 0 6px 6px 0; padding: 4px 10px; border-radius: 12px; background: #e3e8f4; color: #003399; text-decoration: none; font-size: 13px; }
+                    .filtros a.activo { background: #003399; color: #fff; }
+                    .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+                    .tarjeta { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+                    .tarjeta h3 { margin: 0 0 6px; font-size: 17px; }
+                    .tarjeta h3 a { color: #003399; text-decoration: none; }
+                    .gris { color: #666; font-size: 13px; }
+                    .cifras { display: flex; gap: 14px; margin-top: 10px; font-size: 13px; }
+                    .cifras b { display: block; font-size: 18px; color: #003399; }
+                    table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+                    th { background: #003399; color: #fff; text-align: left; padding: 8px 10px; font-size: 13px; }
+                    td { padding: 8px 10px; border-bottom: 1px solid #e5e5e5; font-size: 14px; }
+                    .libre { color: #1e7e34; font-weight: bold; }
+                    .completa { color: #b02a37; font-weight: bold; }
+                    .etiqueta { display: inline-block; padding: 2px 8px; border-radius: 10px; background: #ffcc00; font-size: 12px; margin-right: 4px; }
+                    .vacio { background: #fff; padding: 24px; border-radius: 8px; text-align: center; color: #666; }
+                </style>
+            </head>
+            <body>
+                <div class="barra">
+                    <span>UPROFE · Movilidad Erasmus</span>
+                    <span>
+                        <a href="/uprofe/erasmus/universidades">Universidades</a> ·
+                        <a href="/uprofe/erasmus/api/plazas">API de plazas</a> ·
+                        <a href="/odoo">Volver a Odoo</a>
+                    </span>
+                </div>
+                <div class="contenido">
+                    <t t-out="0"/>
+                </div>
+            </body>
+        </html>
+    </template>
+
+    <!-- 1. Listado de universidades con filtro por país -->
+    <template id="erasmus_web_universidades" name="Erasmus web: universidades">
+        <t t-call="uprofe.erasmus_web_layout">
+            <t t-set="titulo">Universidades de destino</t>
+            <h1>Universidades de destino</h1>
+            <p class="gris">Hola, <t t-esc="usuario.name"/>. Hay <t t-esc="len(universidades)"/> universidades
+                <t t-if="pais_actual"> en el país <b t-esc="pais_actual"/></t>.</p>
+
+            <div class="filtros">
+                <a href="/uprofe/erasmus/universidades" t-att-class="'activo' if not pais_actual else ''">Todos</a>
+                <t t-foreach="paises" t-as="pais">
+                    <a t-att-href="'/uprofe/erasmus/universidades?pais=%s' % pais.sCodigo_iso"
+                       t-att-class="'activo' if pais.sCodigo_iso == pais_actual else ''"
+                       t-esc="pais.sName"/>
+                </t>
+            </div>
+
+            <div t-if="not universidades" class="vacio">No hay universidades con este filtro.</div>
+            <div class="rejilla">
+                <div class="tarjeta" t-foreach="universidades" t-as="uni">
+                    <h3><a t-att-href="'/uprofe/erasmus/universidad/%s' % uni.id" t-esc="uni.sName"/></h3>
+                    <div class="gris"><t t-esc="uni.cod_erasmus"/> · <t t-esc="uni.ciudad_id.sName"/> (<t t-esc="uni.pais_id.sName"/>)</div>
+                    <div style="margin-top: 8px;">
+                        <span class="etiqueta" t-foreach="uni.idioma_ids" t-as="idioma" t-esc="idioma.sName"/>
+                    </div>
+                    <div class="cifras">
+                        <div><b t-esc="uni.iNum_plazas"/>plazas</div>
+                        <div><b t-esc="sum(uni.plaza_ids.mapped('iVacantes_libres'))"/>vacantes libres</div>
+                        <div><b t-esc="uni.iNum_asignaturas"/>asignaturas</div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- 2. Ficha de una universidad: plazas y asignaturas -->
+    <template id="erasmus_web_universidad" name="Erasmus web: ficha de universidad">
+        <t t-call="uprofe.erasmus_web_layout">
+            <t t-set="titulo" t-value="universidad.sName"/>
+            <p><a href="/uprofe/erasmus/universidades">← Todas las universidades</a></p>
+            <h1 t-esc="universidad.sName"/>
+            <p class="gris">
+                <t t-esc="universidad.cod_erasmus"/> · <t t-esc="universidad.ciudad_id.sName"/> (<t t-esc="universidad.pais_id.sName"/>)
+                <t t-if="universidad.sWeb"> · <a t-att-href="universidad.sWeb" target="_blank" t-esc="universidad.sWeb"/></t>
+                <t t-if="universidad.sEmail_contacto"> · <a t-att-href="'mailto:%s' % universidad.sEmail_contacto" t-esc="universidad.sEmail_contacto"/></t>
+            </p>
+            <p>Idiomas: <span class="etiqueta" t-foreach="universidad.idioma_ids" t-as="idioma" t-esc="idioma.sName"/></p>
+
+            <h2>Plazas (<t t-esc="len(plazas)"/>)</h2>
+            <div t-if="not plazas" class="vacio">Esta universidad no tiene plazas.</div>
+            <table t-if="plazas">
+                <tr><th>Código</th><th>Nivel</th><th>Idioma</th><th>Meses</th><th>Ayuda total</th><th>Vacantes libres</th></tr>
+                <tr t-foreach="plazas" t-as="plaza">
+                    <td t-esc="plaza.cod_plaza"/>
+                    <td t-esc="plaza.nivel_estudios_id.sName"/>
+                    <td><t t-esc="plaza.idioma_id.sName"/> <t t-esc="(plaza.sNivel_idioma or '').upper()"/></td>
+                    <td t-esc="plaza.iDuracion_meses"/>
+                    <td><t t-esc="'%.2f' % plaza.fAyuda_total"/> €</td>
+                    <td t-att-class="'libre' if plaza.iVacantes_libres &gt; 0 else 'completa'">
+                        <t t-esc="plaza.iVacantes_libres"/> / <t t-esc="plaza.iNum_vacantes"/>
+                    </td>
+                </tr>
+            </table>
+
+            <h2>Asignaturas (<t t-esc="len(asignaturas)"/>)</h2>
+            <div t-if="not asignaturas" class="vacio">Esta universidad no tiene asignaturas.</div>
+            <table t-if="asignaturas">
+                <tr><th>Código</th><th>Asignatura</th><th>ECTS</th><th>Semestre</th><th>Idioma</th></tr>
+                <tr t-foreach="asignaturas" t-as="asig">
+                    <td t-esc="asig.cod_asig_destino"/>
+                    <td t-esc="asig.sName"/>
+                    <td t-esc="asig.fCreditos_ects"/>
+                    <td t-esc="dict(asig._fields['sSemestre'].selection).get(asig.sSemestre)"/>
+                    <td t-esc="asig.idioma_id.sName"/>
+                </tr>
+            </table>
+        </t>
+    </template>
+
+</odoo>
