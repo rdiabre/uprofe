@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.GestorPrestamos">
+        <div class="uprofe-prestamos h-100 overflow-auto p-4">
+            <div class="panel-cabecera"><span>UPROFE · BIBLIOTECA</span><h1>Gestor de préstamos</h1><p>Consulta los préstamos pendientes y registra sus devoluciones.</p></div>
+            <div class="d-flex flex-wrap gap-3 mb-3">
+                <div class="panel-contador"><strong><t t-esc="state.activos"/></strong><span>En préstamo</span></div>
+                <div class="panel-contador"><strong><t t-esc="state.devueltos"/></strong><span>Devueltos</span></div>
+                <div class="panel-contador panel-contador-retraso"><strong><t t-esc="state.retrasados"/></strong><span>Con retraso</span></div>
+            </div>
+            <div t-if="state.error" class="alert alert-danger" role="alert"><t t-esc="state.error"/></div>
+            <p t-elif="state.cargando">Cargando…</p>
+            <div t-else="" class="table-responsive panel-tabla">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Préstamo</th><th>Alumno</th><th>Libro</th><th>Fecha límite</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="state.filas" t-as="fila" t-key="fila.id" t-att-class="fila.estado == 'retrasado' ? 'table-danger' : ''"><td><t t-esc='fila.sNumPrestamo || "—"'/></td>
+                            <td><t t-esc='fila.alumno_id ? fila.alumno_id[1] : "—"'/></td>
+                            <td><t t-esc='fila.libro_id ? fila.libro_id[1] : "—"'/></td>
+                            <td><t t-esc='fila.dFechaLimite || "—"'/></td>
+                            <td><t t-esc="fila.estado == 'retrasado' ? 'Con retraso' : 'En préstamo'"/></td>
+                            <td class="text-nowrap">
+                                <button class="btn btn-outline-primary btn-sm" t-on-click="() => this.devolver(fila.id)">Registrar devolución</button>
+                            </td>
+                        </tr>
+                        <tr t-if="!state.filas.length">
+                            <td colspan="6" class="text-center p-4">No hay préstamos pendientes de devolución.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </t>
+</templates>
