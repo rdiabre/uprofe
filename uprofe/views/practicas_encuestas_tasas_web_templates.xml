@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="practicas_encuestas_tasas_layout" name="UPROFE · Consultas web">
+        <html lang="es">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title t-esc="titulo"/>
+                <style>
+                    body { margin:0; background:#f6f7fa; color:#273550; font:16px/1.5 Arial,sans-serif; }
+                    nav { background:#352b4c; padding:16px 5%; color:white; }
+                    nav a { display:inline-block; margin:4px 14px; color:white; }
+                    main { max-width:1050px; margin:30px auto; padding:0 5%; }
+                    form,article,details { background:white; padding:18px; border:1px solid #dedde9; border-radius:10px; margin:12px 0; }
+                    article { border-left:5px solid #156369; }
+                    h1,h2,p { margin:6px 0 12px; }
+                    h2,summary { font-size:18px; font-weight:bold; }
+                    summary { cursor:pointer; }
+                    input,button,select { font:inherit; border:1px solid #bac0d2; border-radius:5px; padding:7px; margin:5px; max-width:90%; }
+                    button { background:#51416f; color:white; cursor:pointer; }
+                    a { color:#51416f; }
+                    section { overflow:auto; }
+                    table { width:100%; border-collapse:collapse; background:white; }
+                    th,td { text-align:left; padding:12px; border-bottom:1px solid #e6e8ed; }
+                    th { background:#294976; color:white; }
+                    .texto { white-space:pre-line; overflow-wrap:anywhere; }
+                </style>
+            </head>
+            <body>
+                <nav><strong>UPROFE</strong>
+                    <a href="/uprofe/practicas/ofertas">Prácticas</a>
+                    <a href="/uprofe/encuestas">Encuestas</a>
+                    <a href="/uprofe/tasas">Tasas</a>
+                </nav>
+                <main><h1 t-esc="titulo"/><t t-out="0"/></main>
+            </body>
+        </html>
+    </template>
+
+    <template id="web_ofertas_practicas">
+        <t t-call="uprofe.practicas_encuestas_tasas_layout">
+            <t t-set="titulo" t-value="'Ofertas abiertas con plazas'"/>
+            <form method="get" action="/uprofe/practicas/ofertas">
+                <label>Empresa <input name="empresa" t-att-value="empresa" placeholder="Nombre de la empresa"/></label>
+                <button type="submit">Buscar</button><a href="/uprofe/practicas/ofertas">Ver todas</a>
+            </form>
+            <p><strong t-esc="len(ofertas)"/> ofertas · <strong t-esc="plazas"/> plazas disponibles</p>
+            <p t-if="not ofertas">No hay ofertas abiertas con plazas para esta búsqueda.</p>
+            <article t-foreach="ofertas" t-as="oferta">
+                <h2 t-field="oferta.name"/>
+                <p><strong t-field="oferta.empresa_id"/> · <span t-field="oferta.iPlazas_disp"/> plazas · <span t-field="oferta.iHoras"/> horas</p>
+                <p>Del <span t-field="oferta.dFecha_inicio"/> al <span t-field="oferta.dFecha_fin"/></p>
+                <p t-if="oferta.sDescripcion" class="texto" t-field="oferta.sDescripcion"/>
+            </article>
+        </t>
+    </template>
+
+    <template id="web_encuestas_docentes">
+        <t t-call="uprofe.practicas_encuestas_tasas_layout">
+            <t t-set="titulo" t-value="'Encuestas por curso académico'"/>
+            <form method="get" action="/uprofe/encuestas">
+                <label>Curso <input name="curso" placeholder="2026/2027" t-att-value="curso"/></label>
+                <button type="submit">Filtrar</button><a href="/uprofe/encuestas">Ver todas</a>
+            </form>
+            <p t-if="not encuestas">No hay encuestas para este curso.</p>
+            <details t-foreach="encuestas" t-as="encuesta">
+                <summary><span t-field="encuesta.name"/> · <span t-field="encuesta.sCurso_academico"/></summary>
+                <p>Del <span t-field="encuesta.dtFecha_inicio"/> al <span t-field="encuesta.dtFecha_fin"/></p>
+                <p t-if="not encuesta.pregunta_ids">Sin preguntas registradas.</p>
+                <ol>
+                    <li t-foreach="encuesta.pregunta_ids.sorted('iNum_pregunta')" t-as="pregunta">
+                        <strong t-field="pregunta.name"/>
+                        <p t-if="pregunta.sOpciones" class="texto" t-esc="pregunta.sOpciones"/>
+                        <p t-else="">Respuesta libre</p>
+                    </li>
+                </ol>
+            </details>
+        </t>
+    </template>
+
+    <template id="web_tasas">
+        <t t-call="uprofe.practicas_encuestas_tasas_layout">
+            <t t-set="titulo" t-value="'Tasas de los alumnos'"/>
+            <form method="get" action="/uprofe/tasas">
+                <label>Estado del pago
+                    <select name="estado">
+                        <option value="">Todos</option>
+                        <option value="pendiente" t-att-selected="estado == 'pendiente'">Pendiente de pago</option>
+                        <option value="pagada" t-att-selected="estado == 'pagada'">Pagada</option>
+                    </select>
+                </label>
+                <button type="submit">Filtrar</button>
+            </form>
+            <p><strong t-esc="len(tasas)"/> liquidaciones · Importe nominal
+                <strong t-esc="('%.2f' % total).replace('.', ',')"/> €. No descuenta pagos parciales.</p>
+            <p t-if="not tasas">No hay tasas con este estado.</p>
+            <section t-if="tasas">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Liquidación</th>
+                            <th>Alumno</th>
+                            <th>Tipo de tasa</th>
+                            <th>Estado del pago</th>
+                            <th>Importe</th>
+                            <th>Recibos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="tasas" t-as="tasa">
+                            <td><span t-field="tasa.name"/></td>
+                            <td>
+                                <span t-field="tasa.alumno_id.name"/>
+                                <span t-field="tasa.alumno_id.sApellidos"/>
+                            </td>
+                            <td><span t-field="tasa.tipo_tasa_id.name"/></td>
+                            <td>
+                                <span t-if="tasa.sEstado == 'pagada'" style="color:#146c43; font-weight:bold;">Pagada</span>
+                                <span t-else="" style="color:#995900; font-weight:bold;">Pendiente de pago</span>
+                            </td>
+                            <td><span t-field="tasa.fImporte" t-options="{'precision': 2}"/> €</td>
+                            <td><span t-esc="len(tasa.recibo_ids)"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </t>
+    </template>
+</odoo>
