@@ -96,6 +96,7 @@
     <menuitem name="Libros" id="menu_uprofe_libro" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_libro"/>
     <menuitem name="Catálogo de biblioteca" id="menu_owl_catalogo_biblioteca" parent="uprofe_menu" groups="group_uprofe_manager" action="action_owl_catalogo_biblioteca"/>
     <menuitem name="Préstamos" id="menu_uprofe_prestamo" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_prestamo"/>
+    <menuitem name="Gestor de préstamos" id="menu_owl_gestor_prestamos" parent="uprofe_menu" groups="group_uprofe_manager" action="action_owl_gestor_prestamos"/>
     <menuitem name="Tutorías" id="menu_uprofe_tutoria" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_tutoria"/>
     <menuitem name="Agenda de tutorías" id="menu_owl_agenda_tutorias" parent="uprofe_menu" groups="group_uprofe_manager" action="action_owl_agenda_tutorias"/>
     <menuitem name="Horarios de tutoría" id="menu_uprofe_horario_tutoria" parent="uprofe_menu" groups="group_uprofe_manager" action="action_uprofe_horario_tutoria"/>
