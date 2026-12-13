@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="uprofe.AforoEventoField">
+        <div t-attf-class="o_uprofe_aforo o_uprofe_aforo_{{ nivel }}">
+            <div class="o_uprofe_aforo_pista">
+                <div class="o_uprofe_aforo_relleno" t-attf-style="width: {{ porcentaje }}%"/>
+            </div>
+            <span class="o_uprofe_aforo_texto">
+                <t t-esc="confirmados"/> / <t t-esc="aforo"/>
+                <span class="o_uprofe_aforo_pct">(<t t-esc="porcentaje"/>%)</span>
+            </span>
+        </div>
+    </t>
+</templates>
