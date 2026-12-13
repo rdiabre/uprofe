@@ -1,132 +1,116 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
-    <template id="uprofe_encuesta_template">
-        <t t-call="web.html_container">
-            <t t-foreach="docs" t-as="doc">
-                <t t-call="web.external_layout">
-                    <div class="page" style="font-size:13px; color:#263248;">
-
-                        <p>UPROFE · ENCUESTAS DOCENTES</p>
-
-                        <h2 style="color:#1f6173; font-size:26px; border-bottom:3px solid #1f6173; padding-bottom:10px;">
-                            <span t-field="doc.name"/>
-                        </h2>
-
-                        <div style="background-color:#edf5f8; padding:16px; border-left:4px solid #1f6173;">
-                            <p>
-                                <strong>Código: </strong>
-                                <span t-field="doc.sCod_encuesta"/>
-                            </p>
-                            <p>
-                                <strong>Curso académico: </strong>
-                                <span t-field="doc.sCurso_academico"/>
-                            </p>
-                            <p>
-                                <strong>Profesor revisor: </strong>
-                                <span t-field="doc.profesor_id"/>
-                            </p>
-                            <p>
-                                <strong>Fecha de inicio: </strong>
-                                <span t-field="doc.dtFecha_inicio"/>
-                            </p>
-                            <p>
-                                <strong>Fecha de fin: </strong>
-                                <span t-field="doc.dtFecha_fin"/>
-                            </p>
-                        </div>
-
-                        <h3 style="color:#1f6173; margin-top:24px;">
-                            Descripción
-                        </h3>
-
-                        <p t-if="doc.sDescripcion"
-                           style="white-space:pre-wrap; overflow-wrap:break-word;">
-                            <span t-field="doc.sDescripcion"/>
-                        </p>
-                        <p t-else="" style="color:#657187; font-style:italic;">
-                            Sin descripción registrada.
-                        </p>
-
-                        <h3 style="color:#1f6173; margin-top:24px;">
-                            Asignaturas asociadas
-                        </h3>
-
-                        <t t-if="doc.asignatura_ids">
-                            <ul style="padding-left:22px;">
-                                <t t-foreach="doc.asignatura_ids" t-as="asignatura">
-                                    <li style="margin-bottom:6px;">
-                                        <span t-esc="asignatura.display_name"/>
-                                    </li>
-                                </t>
-                            </ul>
-                        </t>
-                        <p t-else="" style="color:#657187; font-style:italic;">
-                            No hay asignaturas asociadas.
-                        </p>
-
-                        <h3 style="color:#1f6173; margin-top:24px; border-bottom:1px solid #cbdde5; padding-bottom:8px;">
-                            Preguntas de la encuesta
-                        </h3>
-
-                        <p>
-                            Número de preguntas:
-                            <strong t-esc="len(doc.pregunta_ids)"/>
-                        </p>
-
-                        <t t-if="doc.pregunta_ids">
-                            <t t-foreach="doc.pregunta_ids.sorted('iNum_pregunta')"
-                               t-as="pregunta">
-
-                                <div style="margin-top:16px; padding:14px; border:1px solid #cbdde5; page-break-inside:avoid;">
-                                    <p style="font-size:15px; color:#1f6173; margin-top:0;">
-                                        <strong>
-                                            Pregunta
-                                            <span t-field="pregunta.iNum_pregunta"/>
-                                        </strong>
-                                    </p>
-
-                                    <p style="font-weight:bold;">
-                                        <span t-field="pregunta.name"/>
-                                    </p>
-
-                                    <p style="font-size:12px; color:#657187;">
-                                        <strong>Tipo de respuesta: </strong>
-                                        <span t-field="pregunta.tipo_respuesta_id"/>
-                                    </p>
-
-                                    <t t-if="pregunta.tipo_respuesta_id.bCon_opciones">
-                                        <p><strong>Opciones disponibles:</strong></p>
-
-                                        <p t-if="pregunta.sOpciones"
-                                           style="white-space:pre-wrap; overflow-wrap:break-word; background-color:#f5f8fa; padding:10px;">
-                                            <span t-field="pregunta.sOpciones"/>
-                                        </p>
-                                        <p t-else=""
-                                           style="color:#657187; font-style:italic;">
-                                            No hay opciones registradas.
-                                        </p>
-                                    </t>
-                                    <p t-else=""
-                                       style="color:#657187; font-style:italic;">
-                                        Pregunta sin opciones predefinidas.
-                                    </p>
-                                </div>
-
-                            </t>
-                        </t>
-                        <p t-else=""
-                           style="padding:14px; background-color:#f5f8fa; color:#657187;">
-                            Esta encuesta no tiene preguntas registradas.
-                        </p>
-
-                        <p style="margin-top:24px; font-size:11px; color:#657187;">
-                            Ficha del contenido de la encuesta docente.
-                            No incluye respuestas individuales ni resultados estadísticos.
-                        </p>
-
+  <template id="uprofe_encuesta_template">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+        <t t-call="web.external_layout">
+          <div class="page" style="font-family:Arial,sans-serif; font-size:12px; line-height:1.45; color:#302b3b;">
+            <div style="padding:23px 24px; background-color:#195d64; color:#ffffff; border-bottom:5px solid #6eb7ac; margin-bottom:16px; page-break-inside:avoid;">
+              <p style="margin:0 0 8px; font-size:10px; letter-spacing:2px; color:#ffffff;">UPROFE / CALIDAD DOCENTE</p>
+              <h1 style="margin:0 0 8px; font-size:27px; line-height:1.2; color:#ffffff;">Encuesta docente</h1>
+              <p style="margin:0; font-size:12px; color:#ffffff;">
+                <span t-field="doc.sCod_encuesta"/>
+              </p>
+            </div>
+            <h2 style="margin:0 0 14px; font-size:19px; line-height:1.3; color:#195d64;">
+              <span t-field="doc.name"/>
+            </h2>
+            <table style="width:100%; table-layout:fixed; border-collapse:collapse; margin-bottom:16px;">
+              <tbody>
+                <tr>
+                  <td style="padding:12px 14px; background-color:#edf6f4; border-right:4px solid #ffffff; vertical-align:top;">
+                    <div style="font-size:21px; font-weight:bold; color:#195d64;">
+                      <span t-field="doc.sCurso_academico"/>
                     </div>
-                </t>
+                    <div style="font-size:10px; margin-top:3px; color:#625c6b;">CURSO ACADÉMICO</div>
+                  </td>
+                  <td style="padding:12px 14px; background-color:#edf6f4; border-right:4px solid #ffffff; vertical-align:top;">
+                    <div style="font-size:21px; font-weight:bold; color:#195d64;">
+                      <span t-esc="len(doc.pregunta_ids)"/>
+                    </div>
+                    <div style="font-size:10px; margin-top:3px; color:#625c6b;">PREGUNTAS</div>
+                  </td>
+                  <td style="padding:12px 14px; background-color:#edf6f4; border-right:4px solid #ffffff; vertical-align:top;">
+                    <div style="font-size:21px; font-weight:bold; color:#195d64;">
+                      <span t-esc="len(doc.asignatura_ids)"/>
+                    </div>
+                    <div style="font-size:10px; margin-top:3px; color:#625c6b;">ASIGNATURAS</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
+              <tbody>
+                <tr>
+                  <td style="width:50%; padding:11px 15px; border:1px solid #e6e2eb; vertical-align:top;">
+                    <div style="font-size:10px; font-weight:bold; letter-spacing:1px; color:#746d80; margin-bottom:5px;">PROFESOR REVISOR</div>
+                    <div style="font-size:14px; font-weight:bold;">
+                      <span t-field="doc.profesor_id"/>
+                    </div>
+                  </td>
+                  <td style="width:50%; padding:11px 15px; border:1px solid #e6e2eb; vertical-align:top;">
+                    <div style="font-size:10px; font-weight:bold; letter-spacing:1px; color:#746d80; margin-bottom:5px;">PERIODO DE LA ENCUESTA</div>
+                    <div style="font-size:14px; font-weight:bold;">
+                      <span t-field="doc.dtFecha_inicio" t-options="{'format': 'dd/MM/yyyy'}"/>
+                      <span style="font-weight:normal;">—</span>
+                      <span t-field="doc.dtFecha_fin" t-options="{'format': 'dd/MM/yyyy'}"/>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <h3 style="font-size:16px; color:#195d64; margin:20px 0 10px; page-break-after:avoid;"><span style="color:#195d64; font-size:12px; margin-right:12px;">01</span>Finalidad y asignaturas</h3>
+            <div t-if="doc.sDescripcion" style="margin:0 0 10px;  word-wrap:break-word;">
+              <span t-esc="doc.sDescripcion.strip()" style="white-space:pre-line;"/>
+            </div>
+            <p t-else="" style="margin:0 0 10px; color:#746d80;">Sin descripción registrada.</p>
+            <div style="margin-bottom:12px;">
+              <t t-foreach="doc.asignatura_ids" t-as="asignatura">
+                <span style="display:inline-block; padding:4px 9px; margin:0 5px 5px 0; background-color:#edf6f4; color:#195d64; border:1px solid #d5e8e3; font-size:11px;" t-esc="asignatura.display_name"/>
+              </t>
+              <span t-if="not doc.asignatura_ids" style="color:#746d80;">Sin asignaturas asociadas.</span>
+            </div>
+            <h3 style="font-size:16px; color:#195d64; margin:20px 0 10px; page-break-after:avoid;"><span style="color:#195d64; font-size:12px; margin-right:12px;">02</span>Cuestionario</h3>
+            <t t-if="doc.pregunta_ids">
+              <div t-foreach="doc.pregunta_ids.sorted('iNum_pregunta')" t-as="pregunta" style="margin-bottom:12px; border:1px solid #d5e8e3; page-break-inside:avoid;">
+                <table style="width:100%; border-collapse:collapse;">
+                  <tbody>
+                    <tr>
+                      <td style="width:48px; padding:10px 6px; background-color:#195d64; color:#ffffff; text-align:center; font-size:19px; font-weight:bold; vertical-align:top;">
+                        <span t-field="pregunta.iNum_pregunta"/>
+                      </td>
+                      <td style="padding:10px 12px; background-color:#edf6f4; font-weight:bold; color:#195d64; font-size:13px;">
+                        <span t-field="pregunta.name"/>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div style="padding:9px 12px;">
+                  <p style="margin:0 0 7px; font-size:10px; color:#746d80;">Tipo de respuesta: <span t-field="pregunta.tipo_respuesta_id"/></p>
+                  <t t-if="pregunta.tipo_respuesta_id.bCon_opciones">
+                    <!-- Cada línea es una opción: evita conservar la sangría del XML en el PDF. -->
+                    <div t-if="pregunta.sOpciones">
+                      <t t-foreach="pregunta.sOpciones.splitlines()" t-as="opcion">
+                        <div t-if="opcion.strip()" style="margin:0; padding:3px 0; font-size:11px;">
+                          <span style="display:inline-block; width:8px; height:8px; border:1px solid #6b9e96; margin-right:8px;"/>
+                          <span t-esc="opcion.strip()"/>
+                        </div>
+                      </t>
+                    </div>
+                    <p t-else="" style="margin:0; font-size:11px; color:#746d80;">No hay opciones registradas.</p>
+                  </t>
+                  <div t-else="" style="font-size:11px; color:#746d80;">
+                    <p style="margin:0 0 8px;">Respuesta sin opciones predefinidas.</p>
+                    <div style="height:12px; border-bottom:1px solid #d5e8e3;"/>
+                  </div>
+                </div>
+              </div>
             </t>
+            <div t-else="" style="padding:14px; background-color:#edf6f4; color:#195d64;">Esta encuesta todavía no tiene preguntas registradas.</div>
+            <p style="margin:16px 0 0; padding-top:9px; border-top:1px solid #d5e8e3; color:#746d80; font-size:10px;">UPROFE · Ficha del cuestionario. No incluye respuestas individuales ni resultados estadísticos.</p>
+          </div>
         </t>
-    </template>
+      </t>
+    </t>
+  </template>
 </odoo>
