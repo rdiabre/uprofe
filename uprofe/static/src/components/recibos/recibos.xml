@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<templates xml:space="preserve">
+    <t t-name="owl.RecibosComponente">
+        <div class="up-recibos h-100 overflow-auto p-4">
+            <div class="cab">
+                <div>
+                    <small>UPROFE · PANEL DOCENTE</small>
+                    <h1>Recibos</h1>
+                    <p>Consulta los pagos por método y detecta los registrados después de la fecha límite.</p>
+                </div>
+                <button class="btn btn-light" t-on-click="cargar" t-att-disabled="state.cargando">
+                    <i class="fa fa-refresh me-1"/> Actualizar</button>
+            </div>
+            <div t-if="state.error" role="alert" class="alert alert-danger" t-esc="state.error"/>
+            <p t-elif="state.cargando" role="status">Cargando…</p>
+            <div t-else="">
+                <div class="filtros">
+                    <label>Buscar<input type="search" class="form-control" t-model="state.texto" placeholder="Recibo o liquidación"/>
+                    </label>
+                    <label>Método de pago<select class="form-select" t-model="state.metodo">
+                            <option value="">Todos</option>
+                            <option t-foreach="state.metodos" t-as="item" t-key="item.id" t-att-value="'' + item.id" t-esc="item.name"/>
+                        </select>
+                    </label>
+                    <label class="marca">
+                        <input type="checkbox" t-model="state.tarde"/> Pagos fuera de plazo</label>
+                    <button class="btn btn-outline-secondary" t-on-click="limpiar">Limpiar filtros</button>
+                </div>
+                <t t-set="lista" t-value="resultados"/>
+                <div class="cifras">
+                    <div>Importe de los recibos filtrados<strong t-esc="this.total(lista)"/>
+                    </div>
+                </div>
+                <p class="contador" aria-live="polite">Resultados · <strong t-esc="lista.length"/>
+                </p>
+                <div class="table-responsive tabla">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Recibo</th>
+                                <th>Liquidación</th>
+                                <th>Plazo</th>
+                                <th>Pago</th>
+                                <th>Límite</th>
+                                <th>Método</th>
+                                <th>Importe</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="lista" t-as="fila" t-key="fila.id">
+                                <td>
+                                    <t t-esc="fila.name"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.nombre(fila.tasa_id)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.iNumero_plazo"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.fecha(fila.dFecha)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.fecha(fila.dFecha_limite)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.nombre(fila.metodo_pago_id)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.euros(fila.fImporte)"/>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrir('recibo', fila.id)">Abrir</button>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrir('tasa', fila.tasa_id[0])">Tasa</button>
+                                </td>
+                            </tr>
+                            <tr t-if="!lista.length">
+                                <td colspan="8" class="text-center p-4">No hay registros con estos filtros.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

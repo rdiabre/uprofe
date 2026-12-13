@@ -77,6 +77,7 @@ Descripción del módulo
         'data/datos_prueba_practicas.xml',
         'data/datos_prueba_tasas.xml',
         'data/datos_prueba_encuestas.xml',
+        'data/datos_prueba_filtros.xml',
         'data/uprofe.aula.csv',
         #datos prueba paco: apartado trabajos finales
         'data/datos_prueba_academico.xml',
@@ -145,6 +146,7 @@ Descripción del módulo
         'views/asignatura_destino_views.xml',
         'views/universidad_destino_views.xml',
         'views/erasmus_web_templates.xml',
+        'views/practicas_encuestas_tasas_web_templates.xml',
         'views/usuario_views.xml',
         'views/asignatura_views.xml',
         'views/guia_docente_views.xml',
@@ -176,6 +178,7 @@ Descripción del módulo
         'views/linea_acta_views.xml',
         'views/reclamacion_views.xml',
         'views/owl_views.xml',
+        'views/practicas_encuestas_tasas_owl_views.xml',
         'views/panel_views.xml',
         'views/menu.xml',
         'views/owl_panel_views.xml',

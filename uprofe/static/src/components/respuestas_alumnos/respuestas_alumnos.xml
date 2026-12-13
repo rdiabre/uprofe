@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<templates xml:space="preserve">
+    <t t-name="owl.RespuestasAlumnosComponente">
+        <div class="up-respuestas-alumnos h-100 overflow-auto p-4">
+            <div class="cab">
+                <div>
+                    <small>UPROFE · PANEL DOCENTE</small>
+                    <h1>Respuestas de alumnos</h1>
+                    <p>Elige una encuesta para ver sus preguntas y consultar las respuestas.</p>
+                </div>
+                <button class="btn btn-light" t-on-click="cargar" t-att-disabled="state.cargando">
+                    <i class="fa fa-refresh me-1"/> Actualizar</button>
+            </div>
+            <div t-if="state.error" role="alert" class="alert alert-danger" t-esc="state.error"/>
+            <p t-elif="state.cargando" role="status">Cargando…</p>
+            <div t-else="">
+                <div class="filtros">
+                    <label>Buscar<input type="search" class="form-control" t-model="state.texto" placeholder="Alumno o texto de la respuesta"/>
+                    </label>
+                    <label>Encuesta<select class="form-select" t-on-change="cambiarEncuesta">
+                            <option value="">Todos</option>
+                            <option t-foreach="state.encuestas" t-as="item" t-key="item.id" t-att-value="'' + item.id" t-att-selected="state.encuesta === ('' + item.id)" t-esc="item.sCod_encuesta + ' · ' + item.name"/>
+                        </select>
+                    </label>
+                    <label>Pregunta<select class="form-select" t-model="state.pregunta">
+                            <option value="">Todos</option>
+                            <option t-foreach="disponibles" t-as="item" t-key="item.id" t-att-value="'' + item.id" t-esc="this.nombre(item.encuesta_id) + ' · ' + item.name"/>
+                        </select>
+                    </label>
+                    <button class="btn btn-outline-secondary" t-on-click="limpiar">Limpiar filtros</button>
+                </div>
+                <t t-set="lista" t-value="resultados"/>
+                <p class="contador" aria-live="polite">Resultados · <strong t-esc="lista.length"/>
+                </p>
+                <div class="table-responsive tabla">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Alumno</th>
+                                <th>Encuesta</th>
+                                <th>Pregunta</th>
+                                <th>Respuesta</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="lista" t-as="fila" t-key="fila.id">
+                                <td>
+                                    <t t-esc="this.nombre(fila.alumno_id)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.encuestaDe(fila)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.nombre(fila.pregunta_id)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.name"/>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrir('respuesta_alumno', fila.id)">Abrir</button>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrir('pregunta', fila.pregunta_id[0])">Pregunta</button>
+                                </td>
+                            </tr>
+                            <tr t-if="!lista.length">
+                                <td colspan="5" class="text-center p-4">No hay registros con estos filtros.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

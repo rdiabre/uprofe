@@ -160,7 +160,19 @@
     <!-- Componente OWL -->
     <menuitem name="Panel docente" id="menu_uprofe_owl_root" parent="main_uprofe_menu" groups="group_uprofe_manager" sequence="10"/>
     <menuitem name="Calificar acta" id="owl_calificar_menu" parent="menu_uprofe_owl_root" groups="group_uprofe_manager" action="action_owl_calificar" sequence="1"/>
+    
     <menuitem name="Panel de prácticas" id="menu_owl_panel_practicas" parent="menu_uprofe_owl_root" action="action_owl_panel_practicas" groups="group_uprofe_manager" sequence="25"/>
-
+    <menuitem id="menu_owl_panel_encuestas" name="Panel de encuestas" parent="menu_uprofe_owl_root" action="action_owl_panel_encuestas" groups="group_uprofe_manager" sequence="6"/>
+    <menuitem id="menu_owl_panel_tasas" name="Panel de tasas" parent="menu_uprofe_owl_root" action="action_owl_panel_tasas" groups="group_uprofe_manager" sequence="31"/>
+    
     <menuitem id="menu_owl_encuestas" name="Encuestas" parent="menu_uprofe_owl_root" action="action_owl_encuestas" groups="group_uprofe_manager" sequence="5"/>
+    <menuitem id="menu_owl_preguntas" name="Preguntas" parent="menu_uprofe_owl_root" action="action_owl_preguntas" groups="group_uprofe_manager" sequence="7"/>
+    <menuitem id="menu_owl_respuestas_alumnos" name="Respuestas de alumnos" parent="menu_uprofe_owl_root" action="action_owl_respuestas_alumnos" groups="group_uprofe_manager" sequence="8"/>
+    <menuitem id="menu_owl_tasas" name="Tasas" parent="menu_uprofe_owl_root" action="action_owl_tasas" groups="group_uprofe_manager" sequence="32"/>
+    <menuitem id="menu_owl_recibos" name="Recibos" parent="menu_uprofe_owl_root" action="action_owl_recibos" groups="group_uprofe_manager" sequence="33"/>
+    <menuitem id="menu_owl_ofertas_practicas" name="Ofertas de prácticas" parent="menu_uprofe_owl_root" action="action_owl_ofertas_practicas" groups="group_uprofe_manager" sequence="26"/>
+    <menuitem id="menu_owl_seguimientos_practicas" name="Seguimientos de prácticas" parent="menu_uprofe_owl_root" action="action_owl_seguimientos_practicas" groups="group_uprofe_manager" sequence="27"/>
+    
+
+
 </odoo>

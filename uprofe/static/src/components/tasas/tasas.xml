@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<templates xml:space="preserve">
+    <t t-name="owl.TasasComponente">
+        <div class="up-tasas h-100 overflow-auto p-4">
+            <div class="cab">
+                <div>
+                    <small>UPROFE · PANEL DOCENTE</small>
+                    <h1>Tasas</h1>
+                    <p>El pendiente se calcula con los recibos registrados. El estado es el guardado en la ficha.</p>
+                </div>
+                <button class="btn btn-light" t-on-click="cargar" t-att-disabled="state.cargando">
+                    <i class="fa fa-refresh me-1"/> Actualizar</button>
+            </div>
+            <div t-if="state.error" role="alert" class="alert alert-danger" t-esc="state.error"/>
+            <p t-elif="state.cargando" role="status">Cargando…</p>
+            <div t-else="">
+                <div class="filtros">
+                    <label>Buscar<input type="search" class="form-control" t-model="state.texto" placeholder="Liquidación o alumno"/>
+                    </label>
+                    <label>Estado<select class="form-select" t-model="state.estado">
+                            <option value="">Todos</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="pagada">Pagada</option>
+                        </select>
+                    </label>
+                    <label>Tipo de tasa<select class="form-select" t-model="state.tipo">
+                            <option value="">Todos</option>
+                            <option t-foreach="state.tipos" t-as="item" t-key="item.id" t-att-value="'' + item.id" t-esc="this.tipoTasa([item.id, item.name])"/>
+                        </select>
+                    </label>
+                    <button class="btn btn-outline-secondary" t-on-click="limpiar">Limpiar filtros</button>
+                </div>
+                <t t-set="lista" t-value="resultados"/>
+                <p class="contador" aria-live="polite">Resultados · <strong t-esc="lista.length"/>
+                </p>
+                <div class="table-responsive tabla">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Liquidación</th>
+                                <th>Alumno</th>
+                                <th>Tipo</th>
+                                <th>Importe</th>
+                                <th>Pagado</th>
+                                <th>Pendiente</th>
+                                <th>Estado</th>
+                                <th>Plazos</th>
+                                <th>Recibos</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="lista" t-as="fila" t-key="fila.id">
+                                <td>
+                                    <t t-esc="fila.name"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.nombre(fila.alumno_id)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.tipoTasa(fila.tipo_tasa_id)"/>
+                                </td>
+                                <td>
+                                    <t t-esc="this.euros(fila.fImporte)"/>
+                                </td>
+                                <td class="importe" t-esc="this.euros(fila.pagado)"/>
+                                <td class="importe">
+                                    <strong t-att-class="fila.pendiente > 0 ? 'por-pagar' : 'cubierta'"
+                                            t-esc="this.euros(fila.pendiente)"/>
+                                    <small t-if="fila.exceso">Exceso de <t t-esc="this.euros(fila.exceso)"/></small>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.sEstado === 'pagada' ? 'Pagada' : 'Pendiente'"/>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.iCantidad_plazos"/>
+                                </td>
+                                <td>
+                                    <t t-esc="fila.recibo_ids.length"/>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrir('tasa', fila.id)">Abrir</button>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.relacionados('recibo', 'tasa_id', fila.id)">Recibos</button>
+                                </td>
+                            </tr>
+                            <tr t-if="!lista.length">
+                                <td colspan="10" class="text-center p-4">No hay registros con estos filtros.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
