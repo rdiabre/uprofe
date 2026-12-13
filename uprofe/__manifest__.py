@@ -188,7 +188,7 @@ Descripción del módulo
         'views/panel_views.xml',
         'views/menu.xml',
         'views/owl_panel_views.xml',
-        'views/owl_panel_academico_views.xml'
+        'views/owl_panel_academico_views.xml',
         'views/owl_revision_inventario_views.xml',
         'views/owl_buscador_objetos_views.xml',
         'views/owl_consulta_disponibilidad_views.xml',

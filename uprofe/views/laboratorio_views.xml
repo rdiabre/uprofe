@@ -9,9 +9,9 @@
             <form string="Laboratorio">
                 <sheet>
                     <div class="oe_title">
-                        <label for="sCod_espacio"/>
+                        <label for="name"/>
                         <h1>
-                            <field name="sCod_espacio" placeholder="Ej. LAB-01, LAB-QUIM..."/>
+                            <field name="name" placeholder="Ej. LAB-01, LAB-QUIM..."/>
                         </h1>
                     </div>
                     <group>
@@ -47,7 +47,7 @@
         <field name="model">uprofe.laboratorio</field>
         <field name="arch" type="xml">
             <list string="Laboratorios">
-                <field name="sCod_espacio"/>
+                <field name="name"/>
                 <field name="edificio_id"/>
                 <field name="especialidad"/>
                 <field name="iPlanta"/>
@@ -62,7 +62,7 @@
         <field name="model">uprofe.laboratorio</field>
         <field name="arch" type="xml">
             <search string="Buscar Laboratorio">
-                <field name="sCod_espacio"/>
+                <field name="name"/>
                 <field name="especialidad"/>
                 <group expand="0" string="Agrupar por">
                     <filter string="Planta" name="group_by_planta" context="{'group_by': 'iPlanta'}"/>

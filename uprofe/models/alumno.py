@@ -31,10 +31,6 @@ class Alumno(models.Model):
     iNum_sesiones = fields.Integer(string="Nº de sesiones", compute="_compute_num_sesiones")
     fHoras_matriculadas = fields.Float(string="Horas matriculadas", compute='_compute_horas_matriculadas')
 
-    prestamo_ids = fields.One2many(
-        "uprofe.prestamo.equipo", "equipo_id", string="Historial de préstamos"
-    )
-
     _sql_constraints = [
         ('persona_unique', 'unique(persona_id)','Esta persona ya está registrada como alumno'),
         ('usuario_unique', 'unique(usuario_id)', 'Este usuario ya está asociado a otro alumno')
