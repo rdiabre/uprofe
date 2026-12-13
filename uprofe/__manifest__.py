@@ -82,6 +82,7 @@ Descripción del módulo
         #datos prueba paco: apartado trabajos finales
         'data/datos_prueba_academico.xml',
         #Informes
+        'report/learning_agreement_report.xml',
         'reports/reports.xml',
         'reports/financiacion_report.xml',
         'reports/proyecto_investigacion_report.xml',
@@ -137,7 +138,6 @@ Descripción del módulo
         'views/financiacion_views.xml',
         'views/catalogos_views.xml',
         'views/movilidad_views.xml',
-        'report/learning_agreement_report.xml',
         'report/learning_agreement_templates.xml',
         'report/oferta_erasmus.xml',
         'views/learning_agreement_views.xml',
