@@ -196,6 +196,8 @@ Descripción del módulo
         'views/owl_panel_recursos_views.xml',
         'views/owl_panel_infraestructura_views.xml',
         'views/owl_panel_prestamos_equipo_views.xml',
+        #Controlador Angelo
+        'views/espacios_web_templates.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
