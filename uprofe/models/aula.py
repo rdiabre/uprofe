@@ -54,10 +54,10 @@ class Aula(models.Model):
             if record.iCapacidad <= 0:
                 raise ValidationError('La capacidad debe ser mayor que 0.')
 
-    @api.constrains('sCod_espacio')
+    @api.constrains('name')
     def _check_cod_espacio(self):
         for record in self:
-            if not record.sCod_espacio or not record.sCod_espacio.strip():
+            if not record.name or not record.name.strip():
                 raise ValidationError('El código de espacio no puede estar vacío.')
 
     _sql_constraints = [

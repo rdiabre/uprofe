@@ -6,10 +6,6 @@
         <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form" />
         <field name="arch" type="xml">
 
-            <field name="name" position="after">
-                <field name="name" required="1" />
-                <attribute name="string">Número incidencia</attribute>
-            </field>
 
             <field name="equipment_id" position="attributes">
                 <attribute name="string">Objeto inventariable</attribute>
@@ -18,6 +14,7 @@
             </field>
 
             <field name="equipment_id" position="after">
+                <field name="codigo_incidencia" />
                 <field name="fCoste_relacionado" />
             </field>
 
@@ -35,8 +32,12 @@
         <field name="inherit_id" ref="maintenance.hr_equipment_request_view_tree" />
         <field name="arch" type="xml">
 
+            <field name="name" position="attributes">
+                <attribute name="string">Asunto</attribute>
+            </field>
+
             <field name="name" position="before">
-                <field name="name" />
+                <field name="codigo_incidencia" />
             </field>
 
             <field name="name" position="after">
@@ -50,6 +51,45 @@
             <field name="owner_user_id" position="replace" />
             <field name="user_id" position="replace" />
             <field name="category_id" position="replace" />
+
+        </field>
+    </record>
+
+    <record id="view_incidencia_search" model="ir.ui.view">
+        <field name="name">maintenance.request.search.uprofe</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id"
+            ref="maintenance.hr_equipment_request_view_search" />
+        <field name="arch" type="xml">
+
+            <xpath expr="//search" position="inside">
+
+                <field name="codigo_incidencia" />
+                <field name="fCoste_relacionado" />
+
+                <separator />
+
+                <filter name="filter_con_coste"
+                    string="Con coste asociado"
+                    domain="[('fCoste_relacionado', '>', 0)]" />
+
+                <filter name="filter_sin_coste"
+                    string="Sin coste asociado"
+                    domain="[('fCoste_relacionado', '=', 0)]" />
+
+                <group expand="0" string="Agrupar por">
+
+                    <filter name="group_by_equipment"
+                        string="Objeto inventariable"
+                        context="{'group_by': 'equipment_id'}" />
+
+                    <filter name="group_by_stage"
+                        string="Etapa"
+                        context="{'group_by': 'stage_id'}" />
+
+                </group>
+
+            </xpath>
 
         </field>
     </record>
@@ -70,9 +110,7 @@
         <field name="name">Incidencias</field>
         <field name="res_model">maintenance.request</field>
         <field name="view_mode">list,form,graph</field>
-
-        <field name="search_view_id"
-            ref="maintenance.hr_equipment_request_view_search" />
+        <field name="search_view_id" ref="view_incidencia_search" />
     </record>
 
     <record id="action_uprofe_incidencias_graph" model="ir.actions.act_window.view">

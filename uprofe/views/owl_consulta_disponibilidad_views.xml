@@ -1,0 +1,18 @@
+
+<odoo>
+
+    <record id="action_owl_consulta_disponibilidad" model="ir.actions.client">
+        <field name="name">Disponibilidad de espacios</field>
+        <field name="tag">uprofe.action_consulta_disponibilidad</field>
+    </record>
+
+    <menuitem
+        id="menu_owl_consulta_disponibilidad"
+        name="Disponibilidad de espacios"
+        parent="menu_reservas"
+        action="action_owl_consulta_disponibilidad"
+        groups="group_uprofe_manager"
+        sequence="3"
+    />
+
+</odoo>

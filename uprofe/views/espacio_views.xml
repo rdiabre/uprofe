@@ -1,4 +1,6 @@
 <odoo>
+
+    <!-- VISTA LISTA -->
     <record id="view_espacio_list" model="ir.ui.view">
         <field name="name">uprofe.espacio.list</field>
         <field name="model">uprofe.espacio</field>
@@ -13,24 +15,56 @@
     </record>
 
 
+    <!-- VISTA FORMULARIO -->
     <record id="view_espacio_form" model="ir.ui.view">
         <field name="name">uprofe.espacio.form</field>
         <field name="model">uprofe.espacio</field>
         <field name="arch" type="xml">
             <form>
                 <sheet>
+
                     <notebook>
+
+                        <!-- DATOS GENERALES -->
                         <page string="Datos generales">
                             <group>
-                                <field name="name" />
-                                <field name="iCapacidad" />
-                                <field name="iPlanta" />
-                            </group>
-                            <group>
-                                <field name="edificio_id" />
+                                <group>
+                                    <field name="name" />
+                                    <field name="iCapacidad" />
+                                    <field name="iPlanta" />
+                                </group>
+
+                                <group>
+                                    <field name="edificio_id" />
+                                </group>
                             </group>
                         </page>
-                        <page string="Sala de estudio">
+
+
+                        <!-- AULAS -->
+                        <page string="Aulas">
+                            <field name="aula_ids">
+                                <list>
+                                    <field name="tipo_aula" />
+                                    <field name="calendario_academico" />
+                                </list>
+                            </field>
+                        </page>
+
+
+                        <!-- LABORATORIOS -->
+                        <page string="Laboratorios">
+                            <field name="laboratorio_ids">
+                                <list>
+                                    <field name="especialidad" />
+                                    <field name="normas_seguridad" />
+                                </list>
+                            </field>
+                        </page>
+
+
+                        <!-- SALAS DE ESTUDIO -->
+                        <page string="Salas de estudio">
                             <field name="sala_estudio_ids">
                                 <list>
                                     <field name="sTipo" />
@@ -38,32 +72,115 @@
                                 </list>
                             </field>
                         </page>
+
+
+                        <!-- INVENTARIOS -->
                         <page string="Historial de inventarios">
-                            <field name="inventario_ids" widget="one2many" />
+                            <field name="inventario_ids">
+                                <list>
+                                    <field name="name" />
+                                    <field name="dFecha_inventariado" />
+                                    <field name="responsable_id" />
+                                </list>
+                            </field>
                         </page>
+
                     </notebook>
+
                 </sheet>
             </form>
         </field>
     </record>
 
 
+    <!-- VISTA DE BÚSQUEDA -->
     <record id="view_espacio_search" model="ir.ui.view">
         <field name="name">uprofe.espacio.search</field>
         <field name="model">uprofe.espacio</field>
         <field name="arch" type="xml">
-            <search>
-                <field name="name" />
+            <search string="Buscar espacios">
+
+                <!-- Campos de búsqueda -->
+                <field name="name" string="Código" />
                 <field name="edificio_id" />
+                <field name="iPlanta" />
+                <field name="iCapacidad" />
+
+                <separator />
+
+                <!-- Filtros por tipo de espacio -->
+                <filter name="filter_aulas"
+                    string="Aulas"
+                    domain="[('aula_ids', '!=', False)]" />
+
+                <filter name="filter_laboratorios"
+                    string="Laboratorios"
+                    domain="[('laboratorio_ids', '!=', False)]" />
+
+                <filter name="filter_salas"
+                    string="Salas de estudio"
+                    domain="[('sala_estudio_ids', '!=', False)]" />
+
+                <filter name="filter_generales"
+                    string="Espacios generales"
+                    domain="[
+                        ('aula_ids', '=', False),
+                        ('laboratorio_ids', '=', False),
+                        ('sala_estudio_ids', '=', False)
+                    ]" />
+
+                <separator />
+
+                <!-- Filtros de inventario -->
+                <filter name="filter_con_inventario"
+                    string="Con inventario"
+                    domain="[('inventario_ids', '!=', False)]" />
+
+                <filter name="filter_sin_inventario"
+                    string="Sin inventario"
+                    domain="[('inventario_ids', '=', False)]" />
+
+                <separator />
+
+                <!-- Agrupaciones -->
+                <group expand="0" string="Agrupar por">
+
+                    <filter name="group_by_edificio"
+                        string="Edificio"
+                        context="{'group_by': 'edificio_id'}" />
+
+                    <filter name="group_by_planta"
+                        string="Planta"
+                        context="{'group_by': 'iPlanta'}" />
+
+                </group>
+
             </search>
         </field>
     </record>
 
+    <record id="view_espacio_graph" model="ir.ui.view">
+        <field name="name">uprofe.espacio.graph</field>
+        <field name="model">uprofe.espacio</field>
+        <field name="arch" type="xml">
+            <graph string="Capacidad de los espacios"
+                type="bar">
 
+                <field name="edificio_id" />
+                <field name="iPlanta" />
+                <field name="iCapacidad" type="measure" />
+
+            </graph>
+        </field>
+    </record>
+
+
+    <!-- ACCIÓN -->
     <record id="espacio_list_action" model="ir.actions.act_window">
         <field name="name">Espacios</field>
         <field name="res_model">uprofe.espacio</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_espacio_search" />
     </record>
 
 </odoo>

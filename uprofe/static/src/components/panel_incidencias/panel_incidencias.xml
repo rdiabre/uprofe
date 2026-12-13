@@ -1,0 +1,281 @@
+<templates xml:space="preserve">
+
+    <t t-name="uprofe.PanelIncidencias" owl="1">
+
+        <div class="o_action h-100 overflow-auto uprofe-panel-incidencias">
+            <div class="container-fluid p-3">
+
+                <!-- Cabecera -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="mb-1">Panel de incidencias</h2>
+                        <p class="text-muted mb-0">
+                            Seguimiento y análisis de incidencias de UPROFE.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-outline-primary"
+                            t-on-click="actualizar"
+                            t-att-disabled="state.cargando">
+                        <i class="fa fa-refresh me-1"/>
+                        Actualizar
+                    </button>
+                </div>
+
+                <!-- Cargando -->
+                <t t-if="state.cargando">
+                    <div class="text-center p-5">
+                        <i class="fa fa-spinner fa-spin fa-2x"/>
+                        <p class="mt-2 text-muted">
+                            Cargando incidencias...
+                        </p>
+                    </div>
+                </t>
+
+                <t t-else="">
+
+                    <!-- Indicadores -->
+                    <div class="row mb-4">
+
+                        <div class="col-md-4 mb-2">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <span class="text-muted">
+                                        Total de incidencias
+                                    </span>
+                                    <h3 class="mb-0"
+                                        t-esc="totalIncidencias"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <div class="card shadow-sm border-start border-4 border-primary">
+                                <div class="card-body">
+                                    <span class="text-muted">
+                                        Coste acumulado
+                                    </span>
+                                    <h3 class="mb-0 text-primary"
+                                        t-esc="formatearMoneda(costeTotal)"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <div class="card shadow-sm border-start border-4 border-success">
+                                <div class="card-body">
+                                    <span class="text-muted">
+                                        Coste medio por incidencia
+                                    </span>
+                                    <h3 class="mb-0 text-success"
+                                        t-esc="formatearMoneda(costeMedio)"/>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Distribución por etapa -->
+                    <div class="card shadow-sm mb-3">
+
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0">
+                                Distribución por etapa
+                            </h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <t t-if="!resumenEtapas.length">
+                                <p class="text-muted mb-0">
+                                    No hay incidencias registradas.
+                                </p>
+                            </t>
+
+                            <t t-else="">
+                                <div class="row">
+
+                                    <div t-foreach="resumenEtapas"
+                                         t-as="etapa"
+                                         t-key="etapa.id"
+                                         class="col-md-4 mb-3">
+
+                                        <div class="incidencia-etapa h-100 p-3">
+                                            <strong t-esc="etapa.nombre"/>
+
+                                            <h3 class="my-2"
+                                                t-esc="etapa.cantidad"/>
+
+                                            <span class="text-muted">
+                                                <t t-esc="formatearMoneda(etapa.coste)"/>
+                                            </span>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </t>
+
+                        </div>
+                    </div>
+
+                    <!-- Filtros -->
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body">
+
+                            <h5 class="mb-3">Buscar incidencias</h5>
+
+                            <div class="row">
+
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label fw-bold">
+                                        Buscar
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           placeholder="Número de incidencia u objeto..."
+                                           t-att-value="state.busqueda"
+                                           t-on-input="onBusqueda"/>
+                                </div>
+
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label fw-bold">
+                                        Etapa
+                                    </label>
+
+                                    <select class="form-select"
+                                            t-att-value="state.etapaId"
+                                            t-on-change="onEtapaChange">
+
+                                        <option value="todas">
+                                            Todas las etapas
+                                        </option>
+
+                                        <t t-foreach="resumenEtapas"
+                                           t-as="etapa"
+                                           t-key="etapa.id">
+                                            <option t-att-value="etapa.id">
+                                                <t t-esc="etapa.nombre"/>
+                                            </option>
+                                        </t>
+
+                                    </select>
+                                </div>
+
+                                <div class="col-md-2 d-flex align-items-end mb-2">
+                                    <button class="btn btn-outline-secondary w-100"
+                                            t-on-click="limpiarFiltros">
+                                        <i class="fa fa-eraser me-1"/>
+                                        Limpiar
+                                    </button>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Tabla -->
+                    <div class="card shadow-sm">
+
+                        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Listado de incidencias</h5>
+
+                            <span class="badge bg-primary">
+                                <t t-esc="incidenciasFiltradas.length"/>
+                                resultados
+                            </span>
+                        </div>
+
+                        <t t-if="!state.incidencias.length">
+                            <div class="text-center p-5 text-muted">
+                                <i class="fa fa-check-circle fa-2x mb-3"/>
+                                <p class="mb-0">
+                                    No hay incidencias registradas para objetos UPROFE.
+                                </p>
+                            </div>
+                        </t>
+
+                        <t t-elif="!incidenciasFiltradas.length">
+                            <div class="text-center p-5 text-muted">
+                                No se encontraron incidencias con esos filtros.
+                            </div>
+                        </t>
+
+                        <t t-else="">
+                            <div class="table-responsive">
+
+                                <table class="table table-hover align-middle mb-0">
+
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Código</th>
+                                            <th>Asunto</th>
+                                            <th>Fecha</th>
+                                            <th>Objeto inventariable</th>
+                                            <th>Etapa</th>
+                                            <th class="text-end">Coste</th>
+                                            <th class="text-center">Acción</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        <tr t-foreach="incidenciasFiltradas"
+                                            t-as="incidencia"
+                                            t-key="incidencia.id">
+
+                                            <td class="fw-bold">
+                                                <t t-esc="incidencia.nombre"/>
+                                            </td>
+
+                                            <td>
+                                                <t t-esc="incidencia.asunto"/>
+                                            </td>
+
+                                            <td>
+                                                <t t-esc="formatearFecha(incidencia.fecha)"/>
+                                            </td>
+
+                                            <td>
+                                                <t t-esc="incidencia.objeto"/>
+                                            </td>
+
+                                            <td>
+                                                <span class="badge bg-secondary">
+                                                    <t t-esc="incidencia.etapa"/>
+                                                </span>
+                                            </td>
+
+                                            <td class="text-end fw-bold">
+                                                <t t-esc="formatearMoneda(incidencia.coste)"/>
+                                            </td>
+
+                                            <td class="text-center">
+                                                <button class="btn btn-sm btn-outline-primary"
+                                                        t-on-click="() => this.abrirIncidencia(incidencia.id)">
+                                                    <i class="fa fa-external-link me-1"/>
+                                                    Abrir
+                                                </button>
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        </t>
+
+                    </div>
+
+                </t>
+
+            </div>
+        </div>
+
+    </t>
+
+</templates>

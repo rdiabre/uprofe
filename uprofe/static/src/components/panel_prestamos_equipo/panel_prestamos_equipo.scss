@@ -1,0 +1,126 @@
+.o_panel_prestamos_equipo {
+    padding: 24px;
+
+    .o_prestamos_kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .o_prestamos_kpi {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 22px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        strong {
+            font-size: 30px;
+            line-height: 1.2;
+            color: #495057;
+        }
+
+        small {
+            color: #6c757d;
+        }
+    }
+
+    .o_prestamos_kpi_label {
+        font-size: 14px;
+        color: #6c757d;
+    }
+
+    .o_prestamos_kpi_activos {
+        border-left: 4px solid #d99a32;
+    }
+
+    .o_prestamos_kpi_devueltos {
+        border-left: 4px solid #3b9b70;
+    }
+
+    .o_prestamos_card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .o_prestamos_section_title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+
+        h4 {
+            margin: 0 0 4px;
+        }
+    }
+
+    .o_prestamos_filters {
+        display: grid;
+        grid-template-columns: minmax(250px, 2fr) minmax(180px, 1fr);
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .o_prestamos_search {
+        position: relative;
+
+        i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+
+        input {
+            padding-left: 38px;
+        }
+    }
+
+    .o_prestamos_badge {
+        display: inline-block;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .o_prestamos_badge_activo {
+        background: #fff3d9;
+        color: #946200;
+    }
+
+    .o_prestamos_badge_devuelto {
+        background: #e1f4e9;
+        color: #24784d;
+    }
+
+    .o_prestamos_footnote {
+        margin-top: 16px;
+        color: #6c757d;
+        font-size: 13px;
+    }
+
+    @media (max-width: 1000px) {
+        .o_prestamos_kpis {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        padding: 14px;
+
+        .o_prestamos_kpis {
+            grid-template-columns: 1fr;
+        }
+
+        .o_prestamos_filters {
+            grid-template-columns: 1fr;
+        }
+    }
+}

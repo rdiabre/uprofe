@@ -58,33 +58,83 @@
         <field name="name">uprofe.inventario.search</field>
         <field name="model">uprofe.inventario</field>
         <field name="arch" type="xml">
-            <search>
-                <field name="name" />
+            <search string="Buscar inventarios">
+
+                <field name="name" string="Número de inventario" />
                 <field name="espacio_id" />
+                <field name="responsable_id" />
                 <field name="dFecha_inventariado" />
 
-                <group>
-                    <filter
-                        string="Espacio"
-                        name="group_by_espacio"
-                        context="{'group_by': 'espacio_id'}"
-                    />
+                <separator />
 
-                    <filter
+                <filter name="con_objetos"
+                    string="Con objetos inventariados"
+                    domain="[('linea_ids', '!=', False)]" />
+
+                <filter name="sin_objetos"
+                    string="Sin objetos inventariados"
+                    domain="[('linea_ids', '=', False)]" />
+
+                <separator />
+
+                <group expand="0" string="Agrupar por">
+
+                    <filter name="group_by_espacio"
+                        string="Espacio"
+                        context="{'group_by': 'espacio_id'}" />
+
+                    <filter name="group_by_responsable"
+                        string="Responsable"
+                        context="{'group_by': 'responsable_id'}" />
+
+                    <filter name="group_by_fecha"
                         string="Mes de inventariado"
-                        name="group_by_fecha"
-                        context="{'group_by': 'dFecha_inventariado:month'}"
-                    />
+                        context="{'group_by': 'dFecha_inventariado:month'}" />
+
                 </group>
+
             </search>
         </field>
     </record>
 
+    <record id="view_inventario_graph" model="ir.ui.view">
+        <field name="name">uprofe.inventario.graph</field>
+        <field name="model">uprofe.inventario</field>
+        <field name="arch" type="xml">
+            <graph string="Inventarios por espacio"
+                type="bar">
+
+                <field name="espacio_id" />
+                <field name="dFecha_inventariado"
+                    interval="month" />
+
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_inventario_pivot" model="ir.ui.view">
+        <field name="name">uprofe.inventario.pivot</field>
+        <field name="model">uprofe.inventario</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de inventarios"
+                display_quantity="1">
+
+                <field name="espacio_id" type="row" />
+                <field name="responsable_id" type="row" />
+
+                <field name="dFecha_inventariado"
+                    type="col"
+                    interval="month" />
+
+            </pivot>
+        </field>
+    </record>
 
     <record id="inventario_list_action" model="ir.actions.act_window">
         <field name="name">Inventarios</field>
         <field name="res_model">uprofe.inventario</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_inventario_search" />
     </record>
 
 </odoo>

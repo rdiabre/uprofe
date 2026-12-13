@@ -1,0 +1,280 @@
+
+<templates xml:space="preserve">
+
+    <t t-name="uprofe.ConsultaDisponibilidad" owl="1">
+
+        <div class="o_action h-100 overflow-auto uprofe-consulta-disponibilidad">
+            <div class="container-fluid p-3">
+
+                <!-- Cabecera -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="mb-1">Disponibilidad de espacios</h2>
+                        <p class="text-muted mb-0">
+                            Consulta los horarios y las reservas de cada espacio.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-outline-primary"
+                            t-on-click="actualizar"
+                            t-att-disabled="state.cargando || !state.espacioId">
+                        <i class="fa fa-refresh me-1"/>
+                        Actualizar
+                    </button>
+                </div>
+
+                <!-- Cargando espacios -->
+                <t t-if="state.cargandoEspacios">
+                    <div class="text-center p-5">
+                        <i class="fa fa-spinner fa-spin fa-2x"/>
+                        <p class="text-muted mt-2">Cargando espacios...</p>
+                    </div>
+                </t>
+
+                <!-- Sin espacios -->
+                <t t-elif="!state.espacios.length">
+                    <div class="alert alert-info">
+                        No existen espacios registrados.
+                    </div>
+                </t>
+
+                <t t-else="">
+
+                    <!-- Selección -->
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body">
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <label class="form-label fw-bold">
+                                        Espacio
+                                    </label>
+
+                                    <select class="form-select"
+                                            t-att-value="state.espacioId || ''"
+                                            t-on-change="onEspacioChange">
+
+                                        <option value="">
+                                            Selecciona un espacio...
+                                        </option>
+
+                                        <t t-foreach="state.espacios"
+                                           t-as="espacio"
+                                           t-key="espacio.id">
+
+                                            <option t-att-value="espacio.id">
+                                                <t t-esc="espacio.name"/>
+                                                <t t-if="espacio.edificio_id">
+                                                    - <t t-esc="espacio.edificio_id[1]"/>
+                                                </t>
+                                            </option>
+
+                                        </t>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">
+                                        Fecha de consulta
+                                    </label>
+
+                                    <input type="date"
+                                           class="form-control"
+                                           t-att-value="state.fecha"
+                                           t-on-change="onFechaChange"/>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Información del espacio -->
+                    <t t-if="espacioSeleccionado">
+
+                        <div class="card shadow-sm mb-3">
+                            <div class="card-body">
+                                <div class="row">
+
+                                    <div class="col-md-6">
+                                        <span class="text-muted d-block">
+                                            Espacio seleccionado
+                                        </span>
+                                        <strong t-esc="espacioSeleccionado.name"/>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <span class="text-muted d-block">
+                                            Fecha consultada
+                                        </span>
+                                        <strong t-esc="formatearFecha(state.fecha)"/>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cargando disponibilidad -->
+                        <t t-if="state.cargando">
+                            <div class="text-center p-5">
+                                <i class="fa fa-spinner fa-spin fa-2x"/>
+                                <p class="text-muted mt-2">
+                                    Consultando disponibilidad...
+                                </p>
+                            </div>
+                        </t>
+
+                        <t t-else="">
+
+                            <!-- Mensajes -->
+                            <t t-if="state.mensaje">
+                                <div class="alert alert-info">
+                                    <i class="fa fa-info-circle me-2"/>
+                                    <t t-esc="state.mensaje"/>
+                                </div>
+                            </t>
+
+                            <t t-else="">
+
+                                <!-- Resumen -->
+                                <div class="row mb-3">
+
+                                    <div class="col-md-4 mb-2">
+                                        <div class="card shadow-sm">
+                                            <div class="card-body">
+                                                <span class="text-muted">
+                                                    Total de franjas
+                                                </span>
+                                                <h3 class="mb-0"
+                                                    t-esc="totalFranjas"/>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 mb-2">
+                                        <div class="card shadow-sm border-start border-4 border-success">
+                                            <div class="card-body">
+                                                <span class="text-muted">
+                                                    Disponibles
+                                                </span>
+                                                <h3 class="mb-0 text-success"
+                                                    t-esc="totalDisponibles"/>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 mb-2">
+                                        <div class="card shadow-sm border-start border-4 border-danger">
+                                            <div class="card-body">
+                                                <span class="text-muted">
+                                                    Ocupadas
+                                                </span>
+                                                <h3 class="mb-0 text-danger"
+                                                    t-esc="totalOcupadas"/>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!-- Tabla de disponibilidad -->
+                                <div class="card shadow-sm">
+
+                                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0">
+                                            Franjas horarias
+                                        </h5>
+
+                                        <div>
+                                            <span class="badge bg-success me-1">
+                                                Disponible
+                                            </span>
+                                            <span class="badge bg-danger">
+                                                Ocupada
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0">
+
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Horario</th>
+                                                    <th>Franja</th>
+                                                    <th>Hora de inicio</th>
+                                                    <th>Hora de fin</th>
+                                                    <th>Disponibilidad</th>
+                                                    <th>Reserva</th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+
+                                                <tr t-foreach="state.franjas"
+                                                    t-as="franja"
+                                                    t-key="franja.id">
+
+                                                    <td>
+                                                        <t t-esc="franja.calendario"/>
+                                                    </td>
+
+                                                    <td class="fw-bold">
+                                                        <t t-esc="franja.nombre"/>
+                                                    </td>
+
+                                                    <td>
+                                                        <t t-esc="franja.horaInicio"/>
+                                                    </td>
+
+                                                    <td>
+                                                        <t t-esc="franja.horaFin"/>
+                                                    </td>
+
+                                                    <td>
+                                                        <span t-att-class="franja.disponible ? 'badge bg-success' : 'badge bg-danger'">
+                                                            <t t-esc="franja.disponible ? 'Disponible' : 'Ocupada'"/>
+                                                        </span>
+                                                    </td>
+
+                                                    <td>
+                                                        <t t-if="franja.reservaId">
+                                                            <button class="btn btn-sm btn-outline-primary"
+                                                                    t-on-click="() => this.abrirReserva(franja.reservaId)">
+                                                                <i class="fa fa-external-link me-1"/>
+                                                                <t t-esc="franja.reservaNombre"/>
+                                                            </button>
+                                                        </t>
+
+                                                        <span t-else="" class="text-muted">
+                                                            -
+                                                        </span>
+                                                    </td>
+
+                                                </tr>
+
+                                            </tbody>
+
+                                        </table>
+                                    </div>
+
+                                </div>
+
+                            </t>
+                        </t>
+
+                    </t>
+
+                    <t t-else="">
+                        <div class="alert alert-secondary mt-3">
+                            Selecciona un espacio para consultar sus franjas horarias.
+                        </div>
+                    </t>
+
+                </t>
+
+            </div>
+        </div>
+
+    </t>
+
+</templates>

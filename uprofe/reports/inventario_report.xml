@@ -1,0 +1,150 @@
+
+<odoo>
+    <template id="uprofe_inventario_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; color: #333333;">
+
+                        <!-- Cabecera -->
+                        <div
+                            style="background-color: #1f3a5f; color: white; padding: 20px; margin-bottom: 20px;">
+                            <h2 style="margin: 0; color: white; font-size: 25px;">
+                                INFORME DE INVENTARIO
+                            </h2>
+                            <p style="margin: 5px 0 0 0; color: #dce6f1; font-size: 13px;">
+                                Gestión de espacios y recursos inventariables - UPO
+                            </p>
+                        </div>
+
+                        <!-- Identificación -->
+                        <div
+                            style="border-left: 4px solid #2e86ab; background-color: #f4f8fb; padding: 12px; margin-bottom: 20px;">
+                            <h3 style="color: #1f3a5f; margin: 0 0 10px 0; font-size: 17px;">
+                                Datos del inventario
+                            </h3>
+
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 50%; padding: 5px;">
+                                        <strong>Número de inventario:</strong>
+                                        <span t-field="doc.name" />
+                                    </td>
+                                    <td style="width: 50%; padding: 5px;">
+                                        <strong>Fecha de inventariado:</strong>
+                                        <span t-field="doc.dFecha_inventariado" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px;">
+                                        <strong>Responsable:</strong>
+                                        <span t-field="doc.responsable_id" />
+                                    </td>
+                                    <td style="padding: 5px;">
+                                        <strong>Espacio:</strong>
+                                        <span t-field="doc.espacio_id" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="padding: 5px;">
+                                        <strong>Edificio:</strong>
+                                        <span t-field="doc.espacio_id.edificio_id" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Resumen -->
+                        <div
+                            style="background-color: #e3eef6; padding: 12px; margin-bottom: 25px; text-align: center;">
+                            <strong style="color: #1f3a5f; font-size: 15px;">
+                                Total de objetos registrados:
+                            </strong>
+                            <span t-esc="len(doc.linea_ids)"
+                                style="font-size: 20px; font-weight: bold; color: #2e86ab; margin-left: 8px;" />
+                        </div>
+
+                        <!-- Objetos inventariados -->
+                        <h3
+                            style="color: #1f3a5f; font-size: 18px; border-bottom: 2px solid #2e86ab; padding-bottom: 8px; margin-bottom: 12px;">
+                            Relación de objetos inventariados
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
+                            <thead>
+                                <tr style="background-color: #1f3a5f; color: white;">
+                                    <th style="padding: 9px; text-align: left; color: white;">Objeto</th>
+                                    <th style="padding: 9px; text-align: center; color: white;">Tipo</th>
+                                    <th style="padding: 9px; text-align: center; color: white;">Estado</th>
+                                    <th style="padding: 9px; text-align: center; color: white;">Encontrado</th>
+                                    <th style="padding: 9px; text-align: left; color: white;">Observaciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <t t-foreach="doc.linea_ids" t-as="linea">
+                                    <tr style="border-bottom: 1px solid #d9e2ea;">
+                                        <td style="padding: 9px;">
+                                            <span t-field="linea.objeto_id" />
+                                        </td>
+                                        <td style="padding: 9px; text-align: center;">
+                                            <span t-field="linea.objeto_id.sTipo_objeto" />
+                                        </td>
+                                        <td style="padding: 9px; text-align: center;">
+                                            <span t-field="linea.objeto_id.state" />
+                                        </td>
+                                        <td style="padding: 9px; text-align: center;">
+                                            <span t-if="linea.bEncontrado"
+                                                style="color: #198754; font-weight: bold;">
+                                                Sí
+                                            </span>
+                                            <span t-else=""
+                                                style="color: #dc3545; font-weight: bold;">
+                                                No
+                                            </span>
+                                        </td>
+                                        <td style="padding: 9px;">
+                                            <span t-if="linea.sObservaciones"
+                                                t-field="linea.sObservaciones" />
+                                            <span t-else="">-</span>
+                                        </td>
+                                    </tr>
+                                </t>
+
+                                <tr t-if="not doc.linea_ids">
+                                    <td colspan="5"
+                                        style="padding: 15px; text-align: center; color: #777777;">
+                                        No hay objetos registrados en este inventario.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Observaciones generales -->
+                        <div style="margin-top: 25px; page-break-inside: avoid;">
+                            <h3
+                                style="color: #1f3a5f; font-size: 16px; border-bottom: 2px solid #2e86ab; padding-bottom: 7px;">
+                                Observaciones generales
+                            </h3>
+
+                            <div
+                                style="background-color: #f4f8fb; border: 1px solid #d9e2ea; padding: 12px; min-height: 45px;">
+                                <span t-if="doc.sObservaciones" t-field="doc.sObservaciones" />
+                                <span t-else="" style="color: #888888;">
+                                    Sin observaciones generales.
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Pie del cuerpo -->
+                        <div
+                            style="margin-top: 30px; border-top: 1px solid #d9e2ea; padding-top: 8px; text-align: right; color: #777777; font-size: 10px;">
+                            Documento generado por el sistema UPROFE.
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,243 @@
+<templates xml:space="preserve">
+
+    <t t-name="uprofe.PanelPrestamosEquipo" owl="1">
+
+        <div class="o_panel_prestamos_equipo">
+
+            <!-- Cabecera -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h2 class="mb-1">Panel de préstamos de equipos</h2>
+                    <p class="text-muted mb-0">
+                        Gestión de préstamos, disponibilidad y devoluciones.
+                    </p>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary"
+                            t-on-click="cargarDatos"
+                            t-att-disabled="state.cargando">
+                        <i class="fa fa-refresh me-1"/> Actualizar
+                    </button>
+
+                    <button class="btn btn-primary"
+                            t-on-click="nuevoPrestamo">
+                        <i class="fa fa-plus me-1"/> Nuevo préstamo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error -->
+            <t t-if="state.error">
+                <div class="alert alert-danger" role="alert">
+                    <strong>No se han podido cargar los datos.</strong>
+                    <div t-esc="state.error"/>
+                </div>
+            </t>
+
+            <!-- Cargando -->
+            <t t-elif="state.cargando">
+                <div class="text-center text-muted py-5">
+                    <i class="fa fa-spinner fa-spin fa-2x mb-2"/>
+                    <div>Cargando préstamos...</div>
+                </div>
+            </t>
+
+            <!-- Contenido -->
+            <t t-else="">
+
+                <!-- Indicadores -->
+                <div class="o_prestamos_kpis">
+
+                    <div class="o_prestamos_kpi">
+                        <span class="o_prestamos_kpi_label">
+                            Equipos registrados
+                        </span>
+                        <strong t-esc="state.totalEquipos"/>
+                    </div>
+
+                    <div class="o_prestamos_kpi">
+                        <span class="o_prestamos_kpi_label">
+                            Equipos disponibles
+                        </span>
+                        <strong t-esc="state.equiposDisponibles"/>
+                    </div>
+
+                    <div class="o_prestamos_kpi o_prestamos_kpi_activos">
+                        <span class="o_prestamos_kpi_label">
+                            Préstamos activos
+                        </span>
+                        <strong t-esc="state.prestamosActivos"/>
+                    </div>
+
+                    <div class="o_prestamos_kpi o_prestamos_kpi_devueltos">
+                        <span class="o_prestamos_kpi_label">
+                            Préstamos devueltos
+                        </span>
+                        <strong t-esc="state.prestamosDevueltos"/>
+                    </div>
+
+                </div>
+
+                <!-- Listado -->
+                <section class="o_prestamos_card mt-3">
+
+                    <div class="o_prestamos_section_title">
+                        <div>
+                            <h4>Registro de préstamos</h4>
+                            <span class="text-muted small">
+                                Mostrando
+                                <t t-esc="prestamosFiltrados.length"/>
+                                de
+                                <t t-esc="state.prestamos.length"/>
+                                préstamos
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Filtros -->
+                    <div class="o_prestamos_filters">
+
+                        <div class="o_prestamos_search">
+                            <i class="fa fa-search"/>
+                            <input
+                                type="text"
+                                class="form-control"
+                                placeholder="Buscar por código, equipo o alumno..."
+                                t-model="state.busqueda"
+                            />
+                        </div>
+
+                        <select class="form-select"
+                                t-model="state.filtroEstado">
+
+                            <option value="todos">Todos los préstamos</option>
+                            <option value="activo">Préstamos activos</option>
+                            <option value="devuelto">Préstamos devueltos</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Tabla -->
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle mb-0">
+
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Equipo</th>
+                                    <th>Alumno</th>
+                                    <th>Fecha de préstamo</th>
+                                    <th>Fecha de devolución</th>
+                                    <th>Estado</th>
+                                    <th class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <t t-if="prestamosFiltrados.length">
+
+                                    <t t-foreach="prestamosFiltrados"
+                                       t-as="prestamo"
+                                       t-key="prestamo.id">
+
+                                        <tr>
+
+                                            <td class="fw-semibold"
+                                                t-esc="prestamo.codigo"/>
+
+                                            <td>
+                                                <div t-esc="prestamo.equipoNombre"/>
+                                                <small class="text-muted"
+                                                       t-esc="prestamo.equipoEstadoTexto"/>
+                                            </td>
+
+                                            <td t-esc="prestamo.alumnoNombre"/>
+
+                                            <td t-esc="prestamo.fechaPrestamo"/>
+
+                                            <td>
+                                                <t t-if="prestamo.fechaDevolucion">
+                                                    <span t-esc="prestamo.fechaDevolucion"/>
+                                                </t>
+                                                <span t-else="" class="text-muted">
+                                                    Pendiente
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <span t-if="prestamo.activo"
+                                                      class="o_prestamos_badge o_prestamos_badge_activo">
+                                                    Activo
+                                                </span>
+
+                                                <span t-else=""
+                                                      class="o_prestamos_badge o_prestamos_badge_devuelto">
+                                                    Devuelto
+                                                </span>
+                                            </td>
+
+                                            <td class="text-end">
+
+                                                <button
+                                                    t-if="prestamo.activo"
+                                                    class="btn btn-sm btn-outline-success me-1"
+                                                    t-on-click="() => this.registrarDevolucion(prestamo)"
+                                                    t-att-disabled="state.devolviendoId === prestamo.id"
+                                                    title="Registrar devolución">
+
+                                                    <i t-if="state.devolviendoId === prestamo.id"
+                                                       class="fa fa-spinner fa-spin"/>
+
+                                                    <i t-else="" class="fa fa-check me-1"/>
+
+                                                    Devolver
+                                                </button>
+
+                                                <button
+                                                    class="btn btn-sm btn-light"
+                                                    t-on-click="() => this.abrirPrestamo(prestamo)"
+                                                    title="Abrir ficha">
+
+                                                    <i class="fa fa-external-link"/>
+
+                                                </button>
+
+                                            </td>
+
+                                        </tr>
+
+                                    </t>
+
+                                </t>
+
+                                <tr t-else="">
+                                    <td colspan="7"
+                                        class="text-center text-muted py-4">
+                                        No hay préstamos que coincidan con los filtros.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <p class="o_prestamos_footnote">
+                    Los préstamos activos son aquellos que todavía no tienen
+                    registrada una fecha de devolución.
+                </p>
+
+            </t>
+
+        </div>
+
+    </t>
+
+</templates>

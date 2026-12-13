@@ -1,63 +1,154 @@
-
-
 <odoo>
 
     <record id="view_sala_estudio_list" model="ir.ui.view">
-        <field name="name">uprofe.sala_estudio.list</field>
+        <field name="name">uprofe.sala.estudio.list</field>
         <field name="model">uprofe.sala_estudio</field>
         <field name="arch" type="xml">
             <list>
-                <field name="sCod_espacio"/>
-                <field name="sTipo"/>
-                <field name="iCapacidad"/>
-                <field name="iPlanta"/>
-                <field name="edificio_id"/>
+                <field name="name" />
+                <field name="sTipo" />
+                <field name="iCapacidad" />
+                <field name="iPlanta" />
+                <field name="edificio_id" />
             </list>
         </field>
     </record>
 
     <record id="view_sala_estudio_form" model="ir.ui.view">
-        <field name="name">uprofe.sala_estudio.form</field>
+        <field name="name">uprofe.sala.estudio.form</field>
         <field name="model">uprofe.sala_estudio</field>
         <field name="arch" type="xml">
             <form>
                 <sheet>
+
                     <group>
-                        <group string="Datos de la sala">
-                            <field name="espacio_id"/>
-                            <field name="sTipo"/>
-                            <field name="sRequisitos"/>
+                        <group string="Identificación">
+                            <field name="name" />
+                            <field name="sTipo" />
                         </group>
 
-                        <group string="Datos del espacio">
-                            <field name="iCapacidad" readonly="1"/>
-                            <field name="iPlanta" readonly="1"/>
-                            <field name="edificio_id" readonly="1"/>
+                        <group string="Localización y capacidad">
+                            <field name="edificio_id" />
+                            <field name="iPlanta" />
+                            <field name="iCapacidad" />
                         </group>
                     </group>
+
+                    <notebook>
+
+                        <page string="Requisitos">
+                            <field name="sRequisitos"
+                                placeholder="Requisitos de acceso y utilización de la sala..." />
+                        </page>
+
+                        <page string="Horarios disponibles">
+                            <field name="horario_disponibilidad_ids"
+                                widget="many2many_tags" />
+                        </page>
+
+                        <page string="Reservas">
+                            <field name="reserva_ids">
+                                <list>
+                                    <field name="name" />
+                                    <field name="dFecha_uso" />
+                                    <field name="state" />
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Historial de inventarios">
+                            <field name="inventario_ids">
+                                <list>
+                                    <field name="name" />
+                                    <field name="dFecha_inventariado" />
+                                    <field name="responsable_id" />
+                                </list>
+                            </field>
+                        </page>
+
+                    </notebook>
+
                 </sheet>
             </form>
         </field>
     </record>
 
-
     <record id="view_sala_estudio_search" model="ir.ui.view">
-        <field name="name">uprofe.sala_estudio.search</field>
+        <field name="name">uprofe.sala.estudio.search</field>
         <field name="model">uprofe.sala_estudio</field>
         <field name="arch" type="xml">
-            <search>
-                <field name="sCod_espacio"/>
-                <field name="sTipo"/>
-                <field name="edificio_id"/>
+            <search string="Buscar salas de estudio">
+
+                <field name="name" />
+                <field name="sTipo" />
+                <field name="edificio_id" />
+                <field name="iPlanta" />
+                <field name="iCapacidad" />
+
+                <separator />
+
+                <filter name="con_requisitos"
+                    string="Con requisitos"
+                    domain="[('sRequisitos', '!=', False)]" />
+
+                <filter name="sin_requisitos"
+                    string="Sin requisitos"
+                    domain="[('sRequisitos', '=', False)]" />
+
+                <group expand="0" string="Agrupar por">
+
+                    <filter name="group_by_tipo"
+                        string="Tipo"
+                        context="{'group_by': 'sTipo'}" />
+
+                    <filter name="group_by_edificio"
+                        string="Edificio"
+                        context="{'group_by': 'edificio_id'}" />
+
+                    <filter name="group_by_planta"
+                        string="Planta"
+                        context="{'group_by': 'iPlanta'}" />
+
+                </group>
+
             </search>
         </field>
     </record>
 
+    <record id="view_sala_estudio_graph" model="ir.ui.view">
+        <field name="name">uprofe.sala.estudio.graph</field>
+        <field name="model">uprofe.sala_estudio</field>
+        <field name="arch" type="xml">
+            <graph string="Capacidad de salas de estudio por tipo"
+                type="bar">
+
+                <field name="sTipo" type="row" />
+                <field name="iCapacidad" type="measure" />
+
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_sala_estudio_pivot" model="ir.ui.view">
+        <field name="name">uprofe.sala.estudio.pivot</field>
+        <field name="model">uprofe.sala_estudio</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de salas de estudio">
+
+                <field name="edificio_id" type="row" />
+                <field name="sTipo" type="col" />
+
+                <field name="iCapacidad" type="measure" />
+
+            </pivot>
+        </field>
+    </record>
 
     <record id="sala_estudio_list_action" model="ir.actions.act_window">
         <field name="name">Salas de estudio</field>
         <field name="res_model">uprofe.sala_estudio</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_sala_estudio_search" />
     </record>
 
 </odoo>

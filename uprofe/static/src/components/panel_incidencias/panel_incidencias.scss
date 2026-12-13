@@ -1,0 +1,34 @@
+
+.uprofe-panel-incidencias {
+    background-color: #f8f9fa;
+    min-height: 100%;
+
+    .card {
+        border-radius: 8px;
+        border-color: #e5e9ef;
+    }
+
+    .card-header {
+        border-bottom-color: #e5e9ef;
+    }
+
+    .incidencia-etapa {
+        background-color: #f4f8fb;
+        border-left: 4px solid #2e86ab;
+        border-radius: 6px;
+
+        h3 {
+            color: #1f3a5f;
+        }
+    }
+
+    .table th {
+        white-space: nowrap;
+    }
+
+    .badge {
+        font-size: 0.8rem;
+        padding: 6px 9px;
+        font-weight: 500;
+    }
+}

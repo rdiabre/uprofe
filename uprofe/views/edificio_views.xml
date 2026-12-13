@@ -9,6 +9,7 @@
                 <field name="sNombre" />
                 <field name="ubicacion_id" />
                 <field name="iNumero_de_espacios" />
+                <field name="iCapacidad_total" />
             </list>
         </field>
     </record>
@@ -28,6 +29,7 @@
                         <group>
                             <field name="ubicacion_id" />
                             <field name="iNumero_de_espacios" />
+                            <field name="iCapacidad_total" />
                         </group>
                     </group>
 
@@ -47,23 +49,73 @@
         </field>
     </record>
 
-
     <record id="view_edificio_search" model="ir.ui.view">
         <field name="name">uprofe.edificio.search</field>
         <field name="model">uprofe.edificio</field>
         <field name="arch" type="xml">
-            <search>
+            <search string="Buscar edificios">
+
                 <field name="name" />
                 <field name="sNombre" />
                 <field name="ubicacion_id" />
+
+                <separator />
+
+                <filter name="con_espacios"
+                    string="Con espacios"
+                    domain="[('espacio_ids', '!=', False)]" />
+
+                <filter name="sin_espacios"
+                    string="Sin espacios"
+                    domain="[('espacio_ids', '=', False)]" />
+
+                <group expand="0" string="Agrupar por">
+
+                    <filter name="group_by_ubicacion"
+                        string="Ubicación"
+                        context="{'group_by': 'ubicacion_id'}" />
+
+                </group>
+
             </search>
+        </field>
+    </record>
+
+    <record id="view_edificio_graph" model="ir.ui.view">
+        <field name="name">uprofe.edificio.graph</field>
+        <field name="model">uprofe.edificio</field>
+        <field name="arch" type="xml">
+            <graph string="Número de espacios por edificio"
+                type="bar">
+
+                <field name="name" type="row" />
+                <field name="iNumero_de_espacios" type="measure" />
+
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_edificio_pivot" model="ir.ui.view">
+        <field name="name">uprofe.edificio.pivot</field>
+        <field name="model">uprofe.edificio</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de edificios">
+
+                <field name="ubicacion_id" type="row" />
+                <field name="name" type="row" />
+
+                <field name="iNumero_de_espacios" type="measure" />
+
+            </pivot>
         </field>
     </record>
 
     <record id="edificio_list_action" model="ir.actions.act_window">
         <field name="name">Edificios</field>
         <field name="res_model">uprofe.edificio</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_edificio_search" />
+
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Crea el primer edificio
