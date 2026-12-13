@@ -125,4 +125,9 @@
         </field>
     </record>
 
+    <record id="action_owl_espacios_campus" model="ir.actions.client">
+        <field name="name">Espacios del campus</field>
+        <field name="tag">owl.action_EspaciosCampus_js</field>
+    </record>
+
 </odoo>
